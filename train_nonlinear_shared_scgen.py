@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train four perturbation heads on a frozen shared scGen Z200 VAE.
+"""Train four perturbation heads on a frozen shared scGen VAE (Z200 by default; --vae-run for another latent size).
 """
 from __future__ import annotations
 import argparse
@@ -173,8 +173,58 @@ def train_epoch(module, head, groups, optimizer, rng, args):
     return np.mean(losses, axis=0)
 
 
+def validation_gene_mse(module, head, groups, args):
+    """Gene MSE on complete validation groups (all PBS cells, dropout off)."""
+    losses = []
+    for g in groups:
+        pred, zmean = group_predict(module, head, g['pbs_z'], g['cytokine_idx'], args.eval_batch_size)
+        losses.append(group_loss(pred, zmean, g, 0.)[1].item())
+    return float(np.mean(losses))
+
+
 def fit_head(module, groups, latent_dim, ncyt, sources, kind, args):
-    """Fit once on all source groups for exactly args.epochs epochs."""
+    """Fixed mode (no --val-types): train once on all groups for args.epochs.
+
+    Source-validation mode: train on non-validation source types, pick the epoch
+    with minimum validation gene MSE (early stopping, --patience), then
+    reinitialize and refit on ALL source groups for that many epochs.
+    """
+    if not args.val_types:
+        return fit_fixed(module, groups, latent_dim, ncyt, sources, kind, args, args.epochs, 'training')
+    tr_groups = [g for g in groups if g['cell_type'] not in args.val_types]
+    va_groups = [g for g in groups if g['cell_type'] in args.val_types]
+    seed_all(args.seed)
+    head = PerturbationHead(latent_dim, ncyt, args.embedding_dim, args.hidden,
+                            args.dropout, kind).to(args.device)
+    optimizer = torch.optim.AdamW(head.parameters(), lr=args.lr, weight_decay=args.weight_decay)
+    rng = np.random.default_rng(args.seed + 1)
+    history, best, best_epoch, wait = [], np.inf, 0, 0
+    print(f'{kind}: selection on {len(tr_groups)} groups, validation on {len(va_groups)} '
+          f'({", ".join(args.val_types)}); max {args.epochs} epochs, patience {args.patience}.')
+    for epoch in range(1, args.epochs + 1):
+        tr = train_epoch(module, head, tr_groups, optimizer, rng, args)
+        va = validation_gene_mse(module, head, va_groups, args)
+        history.append(dict(head=kind, phase='selection', epoch=epoch, train_loss=tr[0],
+                            train_gene_mse=tr[1], train_latent_mse=tr[2], val_gene_mse=va))
+        if va < best:
+            best, best_epoch, wait = va, epoch, 0
+        else:
+            wait += 1
+        if epoch == 1 or epoch % args.log_every == 0:
+            print(f'{kind:9s} sel epoch {epoch:3d} | train gene MSE={tr[1]:.6f} | val gene MSE={va:.6f} | best {best_epoch}', flush=True)
+        if wait >= args.patience:
+            print(f'{kind}: early stop at epoch {epoch}; best epoch {best_epoch} (val gene MSE={best:.6f}).')
+            break
+    head, refit_hist, design = fit_fixed(module, groups, latent_dim, ncyt, sources, kind, args, best_epoch, 'refit')
+    design.update(training_mode='source_validation_refit', validation_cell_types=list(args.val_types),
+                  selection_training_groups=len(tr_groups), validation_groups=len(va_groups),
+                  selection_epochs_run=len(history), selected_epochs=best_epoch,
+                  best_validation_gene_mse=best, patience=args.patience)
+    return head, history + refit_hist, design
+
+
+def fit_fixed(module, groups, latent_dim, ncyt, sources, kind, args, epochs, phase):
+    """Fit once on all source groups for exactly `epochs` epochs."""
     seed_all(args.seed)
     head = PerturbationHead(latent_dim, ncyt, args.embedding_dim, args.hidden,
                             args.dropout, kind).to(args.device)
@@ -182,18 +232,18 @@ def fit_head(module, groups, latent_dim, ncyt, sources, kind, args):
                                   weight_decay=args.weight_decay)
     rng = np.random.default_rng(args.seed + 1)
     history = []
-    print(f'{kind}: training once for {args.epochs} epochs on all {len(groups)} source groups.')
-    for epoch in range(1, args.epochs + 1):
+    print(f'{kind}: training ({phase}) for {epochs} epochs on all {len(groups)} source groups.')
+    for epoch in range(1, epochs + 1):
         tr = train_epoch(module, head, groups, optimizer, rng, args)
-        history.append(dict(head=kind, phase='training', epoch=epoch,
+        history.append(dict(head=kind, phase=phase, epoch=epoch,
                             train_loss=tr[0], train_gene_mse=tr[1],
                             train_latent_mse=tr[2]))
-        if epoch == 1 or epoch % args.log_every == 0 or epoch == args.epochs:
-            print(f'{kind:9s} epoch {epoch:3d}/{args.epochs} | train gene MSE={tr[1]:.6f}', flush=True)
+        if epoch == 1 or epoch % args.log_every == 0 or epoch == epochs:
+            print(f'{kind:9s} {phase} epoch {epoch:3d}/{epochs} | train gene MSE={tr[1]:.6f}', flush=True)
     head.eval()
     return head, history, dict(head=kind, training_mode='fixed_epochs',
                                final_training_cell_types=list(sources),
-                               training_epochs=args.epochs,
+                               training_epochs=epochs,
                                trainable_parameters=sum(p.numel() for p in head.parameters()))
 
 
@@ -279,11 +329,16 @@ def write_plots(scores, summary, history, args):
         save(fig,f'02_per_cytokine_{ref}')
     fig, ax = plt.subplots(figsize=(8, 4.8), layout='constrained')
     for kind, d in history.groupby('head', sort=False):
-        ax.plot(d.epoch, d.train_gene_mse, label=LABELS['learned_'+kind],
-                color=palette['learned_'+kind])
+        col = palette['learned_'+kind]
+        final = d[d.phase.ne('selection')]
+        ax.plot(final.epoch, final.train_gene_mse, label=LABELS['learned_'+kind], color=col)
+        sel = d[d.phase.eq('selection')]
+        if len(sel):
+            ax.plot(sel.epoch, sel.val_gene_mse, ls='--', color=col, alpha=.8)
+            ax.axvline(final.epoch.max(), color=col, ls=':', lw=.8)
     ax.set_xlabel('Epoch'); ax.set_ylabel('Group-mean gene MSE')
     ax.legend(frameon=False); ax.grid(alpha=.2)
-    ax.set_title('Perturbation-head training | frozen VAE', fontweight='bold')
+    ax.set_title('Perturbation-head training | frozen VAE' + ('\nsolid: refit train; dashed: source validation; dotted: selected epoch' if args.val_types else ''), fontweight='bold')
     save(fig,'03_training_curves')
 
 
@@ -300,7 +355,7 @@ def load_data(args):
         return o
     SCGENVAE.inference = inference_fixed
     tag = 'shared__' + args.holdout.replace(' ', '_').replace('/', '-')
-    checkpoint = args.run / tag
+    checkpoint = args.vae_run / tag
     if not (checkpoint / 'model.pt').is_file():
         raise FileNotFoundError(f'Missing frozen model: {checkpoint}')
     data = ad.read_h5ad(args.data)
@@ -328,8 +383,10 @@ def load_data(args):
     for p in model.module.parameters(): p.requires_grad_(False)
     with torch.inference_mode():
         z = np.asarray(model.get_latent_representation(give_mean=True,batch_size=args.eval_batch_size), dtype=np.float32)
-    if z.shape != (train.n_obs,200) or not np.isfinite(z).all():
-        raise ValueError(f'Expected frozen Z200 checkpoint, received {z.shape}')
+    if z.ndim != 2 or z.shape[0] != train.n_obs or not np.isfinite(z).all():
+        raise ValueError(f'Bad latent from frozen checkpoint: {z.shape}')
+    args.latent_dim = int(z.shape[1])
+    print(f'Frozen VAE latent dimension: {args.latent_dim}')
     tc, c0 = train.obs.cell_type.to_numpy(), train.obs.condition.to_numpy()
     assert not np.any((tc==args.holdout)&(c0!='PBS'))
     return data, ct, cc, train, tc, c0, z, sources, model, checkpoint
@@ -339,6 +396,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--data',type=Path,default=Path('data/hcd_subset.h5ad'))
     p.add_argument('--run',type=Path,default=Path('data/shared_CD14_Mono_Z200'))
+    p.add_argument('--vae-run',type=Path,default=None,help='Saved shared scGen run whose frozen VAE the heads use (default: --run).')
     p.add_argument('--shared-z100',type=Path,default=Path('data/shared_CD14_Mono'))
     p.add_argument('--historical-csv',type=Path,default=Path('analysis/results_L2_vs_L4_H800_Z100.csv'))
     p.add_argument('--historical-run',default='scgen_runs_L2_H800_Z100')
@@ -349,7 +407,9 @@ def main():
     p.add_argument('--embedding-dim',type=int,default=32)
     p.add_argument('--hidden',type=int,default=256)
     p.add_argument('--dropout',type=float,default=.1)
-    p.add_argument('--epochs',type=int,default=100,help='Fixed training epochs per head on all source cell types.')
+    p.add_argument('--epochs',type=int,default=100,help='Fixed training epochs per head on all source cell types (max epochs with --val-types).')
+    p.add_argument('--val-types',nargs='+',default=[],help='Source cell types held out for epoch selection (documentation: "B Naive" NKT). Omit for fixed-epoch training.')
+    p.add_argument('--patience',type=int,default=15,help='Early-stopping patience on source-validation gene MSE.')
     p.add_argument('--batch-size',type=int,default=128,help='PBS cells sampled per source group per optimizer step.')
     p.add_argument('--eval-batch-size',type=int,default=256)
     p.add_argument('--lr',type=float,default=1e-3)
@@ -363,11 +423,12 @@ def main():
     p.add_argument('--dpi',type=int,default=300)
     p.add_argument('--log-every',type=int,default=5)
     args=p.parse_args()
+    if args.vae_run is None: args.vae_run = args.run
     if 'PBS' in args.cytokines or len(set(args.cytokines))!=len(args.cytokines) or len(set(args.heads))!=len(args.heads): p.error('Use unique treated cytokines and heads.')
     if min(args.embedding_dim,args.hidden,args.epochs,args.batch_size,args.eval_batch_size,args.log_every,args.dpi)<1 or args.seed<0 or not 0<=args.dropout<1 or args.lr<=0 or args.grad_clip<=0 or min(args.weight_decay,args.latent_loss_weight)<0: p.error('Invalid hyperparameters.')
     if args.device=='cuda' and not torch.cuda.is_available(): p.error('CUDA unavailable; use --device cpu.')
     if args.outdir.exists() and (not args.outdir.is_dir() or any(args.outdir.iterdir())): p.error('Use a new or empty --outdir.')
-    for path in [args.run,args.shared_z100]:
+    for path in [args.run,args.shared_z100,args.vae_run]:
         if args.outdir.resolve()==path.resolve() or path.resolve() in args.outdir.resolve().parents: p.error('Keep output separate from saved model runs.')
     # Require the three saved baseline tables before launching training.
     benchmark_specs = [
@@ -398,14 +459,16 @@ def main():
                                pbs_mean_x=tensor(xp,args.device),treated_mean_x=tensor(mx(t,c),args.device),
                                treated_mean_z=tensor(zm,args.device)))
     assert {g['cell_type'] for g in groups}==set(sources) and args.holdout not in sources
+    if set(args.val_types)-set(sources) or len(set(args.val_types))>=len(sources):
+        raise ValueError(f'--val-types must be a proper subset of the source types: {sources}')
     print(f'Head training: {len(sources)} source cell types x {len(args.cytokines)} cytokines = {len(groups)} unpaired groups.')
     heads={}; histories=[]; designs=[]
     genes=np.asarray(data.var_names.astype(str),dtype=str)
     for kind in args.heads:
-        h, hist, design=fit_head(module,groups,200,len(args.cytokines),sources,kind,args)
+        h, hist, design=fit_head(module,groups,args.latent_dim,len(args.cytokines),sources,kind,args)
         heads[kind]=h; histories.extend(hist); designs.append(design)
         checkpoint_head=dict(state_dict={k:v.detach().cpu() for k,v in h.state_dict().items()},
-            kind=kind,latent_dim=200,embedding_dim=args.embedding_dim,hidden=args.hidden,dropout=args.dropout,
+            kind=kind,latent_dim=args.latent_dim,embedding_dim=args.embedding_dim,hidden=args.hidden,dropout=args.dropout,
             cytokines=args.cytokines,genes=genes.tolist(),frozen_vae=str(checkpoint.resolve()),vae_state_sha256=before,
             source_types=sources,holdout=args.holdout,training_design=design)
         torch.save(checkpoint_head,args.outdir/f'head_{kind}.pt')
@@ -437,7 +500,7 @@ def main():
                 m=table.loc[(c,method),METRICS].astype(float).to_dict()
                 scores.append(dict(cytokine=c,holdout=args.holdout,family=label,reference=ref,origin='historical' if label=='original_scgen_Z100' else 'saved',**m))
         # Confirm reconstruction against checkpoint's saved output where available.
-        recon_file=args.run/f'{c}__{args.holdout.replace(" ","_").replace("/","-")}_recon.h5ad'
+        recon_file=args.vae_run/f'{c}__{args.holdout.replace(" ","_").replace("/","-")}_recon.h5ad'
         if recon_file.is_file():
             import anndata as ad
             ar=ad.read_h5ad(recon_file)
@@ -532,10 +595,10 @@ def main():
         try: config.setdefault('versions',{})[pkg]=version(pkg)
         except PackageNotFoundError: pass
     (args.outdir/'run_config.json').write_text(json.dumps(config,indent=2)+'\n')
-    (args.outdir/'METHODS.txt').write_text('''Frozen shared Z200 scGen: only the residual head and cytokine embedding are trained. No target treated cells, donor split, cell-type embedding or KNN enter head training. The target PBS cells were seen by the original VAE but are not head-training examples. Source groups contribute equally, one optimizer step per cell type/cytokine per epoch. Unpaired measured treated means are targets. Gene loss is MSE of predicted mean expression minus real PBS versus observed treated mean minus real PBS (equivalent to MSE of treated means). A random PBS subset approximates the full group mean during training. Optional latent centroid loss is controlled by --latent-loss-weight (default zero). Each head is initialized once and trained for the specified fixed number of epochs on all source groups. There is no source-validation split, epoch selection or refit. Group means do not establish accurate single-cell response distributions. Only the original naive and three saved scGen baselines are retained. CD14 Mono has been used for model development, so the comparison remains exploratory; independent holdouts and seeds are needed. Naive is shown only with real PBS.\n''')
+    (args.outdir/'METHODS.txt').write_text(f'Frozen shared Z{args.latent_dim} scGen ({args.vae_run}): only'+''' the residual head and cytokine embedding are trained. No target treated cells, donor split, cell-type embedding or KNN enter head training. The target PBS cells were seen by the original VAE but are not head-training examples. Source groups contribute equally, one optimizer step per cell type/cytokine per epoch. Unpaired measured treated means are targets. Gene loss is MSE of predicted mean expression minus real PBS versus observed treated mean minus real PBS (equivalent to MSE of treated means). A random PBS subset approximates the full group mean during training. Optional latent centroid loss is controlled by --latent-loss-weight (default zero). ''' + ('Each head is initialized once and trained for the specified fixed number of epochs on all source groups. There is no source-validation split, epoch selection or refit. ' if not args.val_types else f'Source validation: each head is trained on the non-validation source types; the epoch with minimum gene MSE on the complete validation groups ({", ".join(args.val_types)}; patience {args.patience}, max {args.epochs}) is selected; the head is then reinitialized with the same seed and refit on all source groups for that many epochs. Validation types were seen by the VAE, so this is head-level validation only. ') + '''Group means do not establish accurate single-cell response distributions. Only the original naive and three saved scGen baselines are retained. CD14 Mono has been used for model development, so the comparison remains exploratory; independent holdouts and seeds are needed. Naive is shown only with real PBS.\n''')
     if 'hybrid' in args.heads:
         with (args.outdir/'METHODS.txt').open('a') as f:
-            f.write('Hybrid head: a single learned cytokine embedding is shared between a linear global branch and a two-hidden-layer GELU correction branch. The total shift is their sum. Both branches start with zero output and train jointly from scratch under the same loss, fixed-epoch training procedure as the other heads. The correction is not constrained to have zero mean, so global and correction components are descriptive, not a uniquely identifiable decomposition of biology. Component means, magnitudes and within-type RMS are saved separately. No additional pretraining, reference-shift retrieval or target-type information is used by the hybrid head.\n')
+            f.write('Hybrid head: a single learned cytokine embedding is shared between a linear global branch and a two-hidden-layer GELU correction branch. The total shift is their sum. Both branches start with zero output and train jointly from scratch under the same loss and training procedure as the other heads. The correction is not constrained to have zero mean, so global and correction components are descriptive, not a uniquely identifiable decomposition of biology. Component means, magnitudes and within-type RMS are saved separately. No additional pretraining, reference-shift retrieval or target-type information is used by the hybrid head.\n')
     write_plots(scores,summary,history,args)
     print('\nFINAL MEANS (real PBS)\n',summary[summary.reference.eq('real_PBS')][['family']+[m+'_mean' for m in METRICS]].to_string(index=False,float_format=lambda x:f'{x:.6f}'))
     print(f'All outputs: {args.outdir}')

@@ -1,0 +1,1261 @@
+run,task,cytokine,holdout,model,r_all,mse,r_top100
+scgen_runs_L2_H800_Z100,task_000,IFN-beta,B Intermediate/Memory,scGen,0.752,0.002005,0.866
+scgen_runs_L2_H800_Z100,task_000,IFN-beta,B Intermediate/Memory,scGen_vs_real_ctrl,0.6952,0.002415,0.8317
+scgen_runs_L2_H800_Z100,task_000,IFN-beta,B Intermediate/Memory,naive,0.623,0.003526,0.7423
+scgen_runs_L2_H800_Z100,task_001,IFN-beta,B Naive,scGen,0.7682,0.003143,0.8792
+scgen_runs_L2_H800_Z100,task_001,IFN-beta,B Naive,scGen_vs_real_ctrl,0.7482,0.003057,0.8671
+scgen_runs_L2_H800_Z100,task_001,IFN-beta,B Naive,naive,0.5578,0.005252,0.7318
+scgen_runs_L2_H800_Z100,task_002,IFN-beta,CD14 Mono,scGen,0.7481,0.019943,0.8386
+scgen_runs_L2_H800_Z100,task_002,IFN-beta,CD14 Mono,scGen_vs_real_ctrl,0.7435,0.019842,0.855
+scgen_runs_L2_H800_Z100,task_002,IFN-beta,CD14 Mono,naive,0.5004,0.02337,0.5922
+scgen_runs_L2_H800_Z100,task_003,IFN-beta,CD16 Mono,scGen,0.7417,0.007777,0.8766
+scgen_runs_L2_H800_Z100,task_003,IFN-beta,CD16 Mono,scGen_vs_real_ctrl,0.6359,0.00921,0.8738
+scgen_runs_L2_H800_Z100,task_003,IFN-beta,CD16 Mono,naive,0.5745,0.009586,0.6508
+scgen_runs_L2_H800_Z100,task_004,IFN-beta,CD4 Memory,scGen,0.9079,0.001761,0.9599
+scgen_runs_L2_H800_Z100,task_004,IFN-beta,CD4 Memory,scGen_vs_real_ctrl,0.909,0.001508,0.9609
+scgen_runs_L2_H800_Z100,task_004,IFN-beta,CD4 Memory,naive,0.8306,0.002084,0.9311
+scgen_runs_L2_H800_Z100,task_005,IFN-beta,CD4 Naive,scGen,0.9037,0.001218,0.9706
+scgen_runs_L2_H800_Z100,task_005,IFN-beta,CD4 Naive,scGen_vs_real_ctrl,0.8716,0.001391,0.9658
+scgen_runs_L2_H800_Z100,task_005,IFN-beta,CD4 Naive,naive,0.7855,0.00225,0.8864
+scgen_runs_L2_H800_Z100,task_006,IFN-beta,CD8 Memory,scGen,0.9133,0.002085,0.9705
+scgen_runs_L2_H800_Z100,task_006,IFN-beta,CD8 Memory,scGen_vs_real_ctrl,0.8987,0.001981,0.9723
+scgen_runs_L2_H800_Z100,task_006,IFN-beta,CD8 Memory,naive,0.8288,0.002379,0.9444
+scgen_runs_L2_H800_Z100,task_007,IFN-beta,CD8 Naive,scGen,0.8742,0.001741,0.9647
+scgen_runs_L2_H800_Z100,task_007,IFN-beta,CD8 Naive,scGen_vs_real_ctrl,0.8403,0.001901,0.9474
+scgen_runs_L2_H800_Z100,task_007,IFN-beta,CD8 Naive,naive,0.7623,0.002642,0.9157
+scgen_runs_L2_H800_Z100,task_008,IFN-beta,MAIT,scGen,0.8498,0.002048,0.9133
+scgen_runs_L2_H800_Z100,task_008,IFN-beta,MAIT,scGen_vs_real_ctrl,0.8246,0.002117,0.9029
+scgen_runs_L2_H800_Z100,task_008,IFN-beta,MAIT,naive,0.7856,0.00244,0.9126
+scgen_runs_L2_H800_Z100,task_009,IFN-beta,NK,scGen,0.8398,0.002771,0.9155
+scgen_runs_L2_H800_Z100,task_009,IFN-beta,NK,scGen_vs_real_ctrl,0.7745,0.003034,0.8991
+scgen_runs_L2_H800_Z100,task_009,IFN-beta,NK,naive,0.752,0.00305,0.8575
+scgen_runs_L2_H800_Z100,task_010,IFN-beta,NK CD56bright,scGen,0.817,0.001517,0.9278
+scgen_runs_L2_H800_Z100,task_010,IFN-beta,NK CD56bright,scGen_vs_real_ctrl,0.8047,0.0016,0.9313
+scgen_runs_L2_H800_Z100,task_010,IFN-beta,NK CD56bright,naive,0.7647,0.002162,0.8818
+scgen_runs_L2_H800_Z100,task_011,IFN-beta,NKT,scGen,0.8421,0.00192,0.9415
+scgen_runs_L2_H800_Z100,task_011,IFN-beta,NKT,scGen_vs_real_ctrl,0.8079,0.002124,0.9312
+scgen_runs_L2_H800_Z100,task_011,IFN-beta,NKT,naive,0.7688,0.002555,0.9072
+scgen_runs_L2_H800_Z100,task_012,IFN-beta,Treg,scGen,0.8614,0.002145,0.9327
+scgen_runs_L2_H800_Z100,task_012,IFN-beta,Treg,scGen_vs_real_ctrl,0.843,0.002228,0.9257
+scgen_runs_L2_H800_Z100,task_012,IFN-beta,Treg,naive,0.7637,0.002831,0.8551
+scgen_runs_L2_H800_Z100,task_013,IFN-beta,cDC,scGen,0.7482,0.007959,0.871
+scgen_runs_L2_H800_Z100,task_013,IFN-beta,cDC,scGen_vs_real_ctrl,0.7855,0.007294,0.9133
+scgen_runs_L2_H800_Z100,task_013,IFN-beta,cDC,naive,0.5452,0.010286,0.5947
+scgen_runs_L2_H800_Z100,task_014,IFN-gamma,B Intermediate/Memory,scGen,0.5625,0.000981,0.7784
+scgen_runs_L2_H800_Z100,task_014,IFN-gamma,B Intermediate/Memory,scGen_vs_real_ctrl,0.5204,0.001226,0.7995
+scgen_runs_L2_H800_Z100,task_014,IFN-gamma,B Intermediate/Memory,naive,0.4978,0.00152,0.7105
+scgen_runs_L2_H800_Z100,task_015,IFN-gamma,B Naive,scGen,0.6073,0.001076,0.8183
+scgen_runs_L2_H800_Z100,task_015,IFN-gamma,B Naive,scGen_vs_real_ctrl,0.5992,0.001138,0.8107
+scgen_runs_L2_H800_Z100,task_015,IFN-gamma,B Naive,naive,0.5049,0.001607,0.6787
+scgen_runs_L2_H800_Z100,task_016,IFN-gamma,CD14 Mono,scGen,0.7687,0.009589,0.9016
+scgen_runs_L2_H800_Z100,task_016,IFN-gamma,CD14 Mono,scGen_vs_real_ctrl,0.6024,0.010674,0.9079
+scgen_runs_L2_H800_Z100,task_016,IFN-gamma,CD14 Mono,naive,0.4936,0.011645,0.6628
+scgen_runs_L2_H800_Z100,task_017,IFN-gamma,CD16 Mono,scGen,0.7202,0.005558,0.8937
+scgen_runs_L2_H800_Z100,task_017,IFN-gamma,CD16 Mono,scGen_vs_real_ctrl,0.6193,0.005751,0.8974
+scgen_runs_L2_H800_Z100,task_017,IFN-gamma,CD16 Mono,naive,0.4821,0.006255,0.6322
+scgen_runs_L2_H800_Z100,task_018,IFN-gamma,CD4 Memory,scGen,0.7934,0.001207,0.898
+scgen_runs_L2_H800_Z100,task_018,IFN-gamma,CD4 Memory,scGen_vs_real_ctrl,0.77,0.001137,0.8912
+scgen_runs_L2_H800_Z100,task_018,IFN-gamma,CD4 Memory,naive,0.7105,0.001335,0.9128
+scgen_runs_L2_H800_Z100,task_019,IFN-gamma,CD4 Naive,scGen,0.8355,0.001047,0.9485
+scgen_runs_L2_H800_Z100,task_019,IFN-gamma,CD4 Naive,scGen_vs_real_ctrl,0.7696,0.001167,0.9234
+scgen_runs_L2_H800_Z100,task_019,IFN-gamma,CD4 Naive,naive,0.6962,0.001456,0.8558
+scgen_runs_L2_H800_Z100,task_020,IFN-gamma,CD8 Memory,scGen,0.808,0.000725,0.922
+scgen_runs_L2_H800_Z100,task_020,IFN-gamma,CD8 Memory,scGen_vs_real_ctrl,0.8083,0.000682,0.9074
+scgen_runs_L2_H800_Z100,task_020,IFN-gamma,CD8 Memory,naive,0.6908,0.001102,0.8819
+scgen_runs_L2_H800_Z100,task_021,IFN-gamma,CD8 Naive,scGen,0.7957,0.000965,0.9376
+scgen_runs_L2_H800_Z100,task_021,IFN-gamma,CD8 Naive,scGen_vs_real_ctrl,0.7485,0.001067,0.926
+scgen_runs_L2_H800_Z100,task_021,IFN-gamma,CD8 Naive,naive,0.67,0.001374,0.9224
+scgen_runs_L2_H800_Z100,task_022,IFN-gamma,MAIT,scGen,0.7267,0.000867,0.8666
+scgen_runs_L2_H800_Z100,task_022,IFN-gamma,MAIT,scGen_vs_real_ctrl,0.6762,0.001082,0.8607
+scgen_runs_L2_H800_Z100,task_022,IFN-gamma,MAIT,naive,0.675,0.001114,0.8714
+scgen_runs_L2_H800_Z100,task_023,IFN-gamma,NK,scGen,0.7603,0.001512,0.9085
+scgen_runs_L2_H800_Z100,task_023,IFN-gamma,NK,scGen_vs_real_ctrl,0.6378,0.001835,0.8735
+scgen_runs_L2_H800_Z100,task_023,IFN-gamma,NK,naive,0.6612,0.001697,0.8119
+scgen_runs_L2_H800_Z100,task_024,IFN-gamma,NK CD56bright,scGen,0.5703,0.001232,0.7486
+scgen_runs_L2_H800_Z100,task_024,IFN-gamma,NK CD56bright,scGen_vs_real_ctrl,0.5051,0.001559,0.7353
+scgen_runs_L2_H800_Z100,task_024,IFN-gamma,NK CD56bright,naive,0.5703,0.001429,0.7104
+scgen_runs_L2_H800_Z100,task_025,IFN-gamma,NKT,scGen,0.7328,0.00081,0.8891
+scgen_runs_L2_H800_Z100,task_025,IFN-gamma,NKT,scGen_vs_real_ctrl,0.6015,0.001476,0.851
+scgen_runs_L2_H800_Z100,task_025,IFN-gamma,NKT,naive,0.6504,0.001169,0.8397
+scgen_runs_L2_H800_Z100,task_026,IFN-gamma,Treg,scGen,0.7161,0.001558,0.8221
+scgen_runs_L2_H800_Z100,task_026,IFN-gamma,Treg,scGen_vs_real_ctrl,0.6115,0.001837,0.7892
+scgen_runs_L2_H800_Z100,task_026,IFN-gamma,Treg,naive,0.6613,0.001662,0.7771
+scgen_runs_L2_H800_Z100,task_027,IFN-gamma,cDC,scGen,0.6534,0.007277,0.8604
+scgen_runs_L2_H800_Z100,task_027,IFN-gamma,cDC,scGen_vs_real_ctrl,0.5216,0.007864,0.838
+scgen_runs_L2_H800_Z100,task_027,IFN-gamma,cDC,naive,0.4612,0.008196,0.5475
+scgen_runs_L2_H800_Z100,task_028,IL-1-beta,B Intermediate/Memory,scGen,0.5156,0.001072,0.702
+scgen_runs_L2_H800_Z100,task_028,IL-1-beta,B Intermediate/Memory,scGen_vs_real_ctrl,0.5269,0.001291,0.7527
+scgen_runs_L2_H800_Z100,task_028,IL-1-beta,B Intermediate/Memory,naive,0.5135,0.00123,0.7708
+scgen_runs_L2_H800_Z100,task_029,IL-1-beta,B Naive,scGen,0.6099,0.001109,0.6997
+scgen_runs_L2_H800_Z100,task_029,IL-1-beta,B Naive,scGen_vs_real_ctrl,0.6238,0.001083,0.722
+scgen_runs_L2_H800_Z100,task_029,IL-1-beta,B Naive,naive,0.4689,0.001541,0.7924
+scgen_runs_L2_H800_Z100,task_030,IL-1-beta,CD14 Mono,scGen,0.6223,0.004239,0.8162
+scgen_runs_L2_H800_Z100,task_030,IL-1-beta,CD14 Mono,scGen_vs_real_ctrl,0.4732,0.005009,0.7642
+scgen_runs_L2_H800_Z100,task_030,IL-1-beta,CD14 Mono,naive,0.474,0.005032,0.5876
+scgen_runs_L2_H800_Z100,task_031,IL-1-beta,CD16 Mono,scGen,0.5735,0.002978,0.8603
+scgen_runs_L2_H800_Z100,task_031,IL-1-beta,CD16 Mono,scGen_vs_real_ctrl,0.3575,0.004035,0.7566
+scgen_runs_L2_H800_Z100,task_031,IL-1-beta,CD16 Mono,naive,0.4585,0.003368,0.5316
+scgen_runs_L2_H800_Z100,task_032,IL-1-beta,CD4 Memory,scGen,0.7882,0.001229,0.8981
+scgen_runs_L2_H800_Z100,task_032,IL-1-beta,CD4 Memory,scGen_vs_real_ctrl,0.7644,0.001175,0.885
+scgen_runs_L2_H800_Z100,task_032,IL-1-beta,CD4 Memory,naive,0.6929,0.001336,0.8619
+scgen_runs_L2_H800_Z100,task_033,IL-1-beta,CD4 Naive,scGen,0.7829,0.000807,0.9134
+scgen_runs_L2_H800_Z100,task_033,IL-1-beta,CD4 Naive,scGen_vs_real_ctrl,0.7113,0.000944,0.8837
+scgen_runs_L2_H800_Z100,task_033,IL-1-beta,CD4 Naive,naive,0.6755,0.00104,0.8856
+scgen_runs_L2_H800_Z100,task_034,IL-1-beta,CD8 Memory,scGen,0.6948,0.000766,0.8412
+scgen_runs_L2_H800_Z100,task_034,IL-1-beta,CD8 Memory,scGen_vs_real_ctrl,0.7102,0.000754,0.8588
+scgen_runs_L2_H800_Z100,task_034,IL-1-beta,CD8 Memory,naive,0.6421,0.000914,0.9053
+scgen_runs_L2_H800_Z100,task_035,IL-1-beta,CD8 Naive,scGen,0.7734,0.000918,0.9273
+scgen_runs_L2_H800_Z100,task_035,IL-1-beta,CD8 Naive,scGen_vs_real_ctrl,0.7346,0.001004,0.911
+scgen_runs_L2_H800_Z100,task_035,IL-1-beta,CD8 Naive,naive,0.6761,0.00118,0.8832
+scgen_runs_L2_H800_Z100,task_036,IL-1-beta,MAIT,scGen,0.7027,0.000729,0.88
+scgen_runs_L2_H800_Z100,task_036,IL-1-beta,MAIT,scGen_vs_real_ctrl,0.6857,0.000804,0.8809
+scgen_runs_L2_H800_Z100,task_036,IL-1-beta,MAIT,naive,0.6751,0.000826,0.9038
+scgen_runs_L2_H800_Z100,task_037,IL-1-beta,NK,scGen,0.6643,0.001032,0.8481
+scgen_runs_L2_H800_Z100,task_037,IL-1-beta,NK,scGen_vs_real_ctrl,0.6073,0.001261,0.8254
+scgen_runs_L2_H800_Z100,task_037,IL-1-beta,NK,naive,0.6374,0.001109,0.8201
+scgen_runs_L2_H800_Z100,task_038,IL-1-beta,NK CD56bright,scGen,0.5743,0.001224,0.7758
+scgen_runs_L2_H800_Z100,task_038,IL-1-beta,NK CD56bright,scGen_vs_real_ctrl,0.5504,0.001325,0.7898
+scgen_runs_L2_H800_Z100,task_038,IL-1-beta,NK CD56bright,naive,0.55,0.001352,0.74
+scgen_runs_L2_H800_Z100,task_039,IL-1-beta,NKT,scGen,0.5552,0.000953,0.7743
+scgen_runs_L2_H800_Z100,task_039,IL-1-beta,NKT,scGen_vs_real_ctrl,0.5608,0.00113,0.7873
+scgen_runs_L2_H800_Z100,task_039,IL-1-beta,NKT,naive,0.5523,0.001083,0.7675
+scgen_runs_L2_H800_Z100,task_040,IL-1-beta,Treg,scGen,0.6384,0.001502,0.8226
+scgen_runs_L2_H800_Z100,task_040,IL-1-beta,Treg,scGen_vs_real_ctrl,0.5381,0.001792,0.75
+scgen_runs_L2_H800_Z100,task_040,IL-1-beta,Treg,naive,0.6595,0.001398,0.8157
+scgen_runs_L2_H800_Z100,task_041,IL-1-beta,cDC,scGen,0.6637,0.004273,0.8498
+scgen_runs_L2_H800_Z100,task_041,IL-1-beta,cDC,scGen_vs_real_ctrl,0.566,0.004469,0.8206
+scgen_runs_L2_H800_Z100,task_041,IL-1-beta,cDC,naive,0.4469,0.005093,0.6132
+scgen_runs_L2_H800_Z100,task_042,IL-15,B Intermediate/Memory,scGen,0.7793,0.001015,0.9313
+scgen_runs_L2_H800_Z100,task_042,IL-15,B Intermediate/Memory,scGen_vs_real_ctrl,0.7623,0.001082,0.934
+scgen_runs_L2_H800_Z100,task_042,IL-15,B Intermediate/Memory,naive,0.616,0.002729,0.8223
+scgen_runs_L2_H800_Z100,task_043,IL-15,B Naive,scGen,0.7822,0.001425,0.9191
+scgen_runs_L2_H800_Z100,task_043,IL-15,B Naive,scGen_vs_real_ctrl,0.7526,0.00162,0.9046
+scgen_runs_L2_H800_Z100,task_043,IL-15,B Naive,naive,0.55,0.003565,0.8406
+scgen_runs_L2_H800_Z100,task_044,IL-15,CD14 Mono,scGen,0.6489,0.009518,0.8499
+scgen_runs_L2_H800_Z100,task_044,IL-15,CD14 Mono,scGen_vs_real_ctrl,0.4421,0.011337,0.7938
+scgen_runs_L2_H800_Z100,task_044,IL-15,CD14 Mono,naive,0.4745,0.010758,0.5407
+scgen_runs_L2_H800_Z100,task_045,IL-15,CD16 Mono,scGen,0.6449,0.006789,0.8352
+scgen_runs_L2_H800_Z100,task_045,IL-15,CD16 Mono,scGen_vs_real_ctrl,0.4991,0.007797,0.7874
+scgen_runs_L2_H800_Z100,task_045,IL-15,CD16 Mono,naive,0.4559,0.008418,0.506
+scgen_runs_L2_H800_Z100,task_046,IL-15,CD4 Memory,scGen,0.8829,0.001477,0.9426
+scgen_runs_L2_H800_Z100,task_046,IL-15,CD4 Memory,scGen_vs_real_ctrl,0.8707,0.001418,0.9377
+scgen_runs_L2_H800_Z100,task_046,IL-15,CD4 Memory,naive,0.7708,0.002165,0.8993
+scgen_runs_L2_H800_Z100,task_047,IL-15,CD4 Naive,scGen,0.8135,0.001743,0.9142
+scgen_runs_L2_H800_Z100,task_047,IL-15,CD4 Naive,scGen_vs_real_ctrl,0.778,0.001965,0.896
+scgen_runs_L2_H800_Z100,task_047,IL-15,CD4 Naive,naive,0.699,0.002634,0.8428
+scgen_runs_L2_H800_Z100,task_048,IL-15,CD8 Memory,scGen,0.9205,0.003388,0.9669
+scgen_runs_L2_H800_Z100,task_048,IL-15,CD8 Memory,scGen_vs_real_ctrl,0.9059,0.00296,0.957
+scgen_runs_L2_H800_Z100,task_048,IL-15,CD8 Memory,naive,0.8321,0.00326,0.9168
+scgen_runs_L2_H800_Z100,task_049,IL-15,CD8 Naive,scGen,0.8553,0.002465,0.9422
+scgen_runs_L2_H800_Z100,task_049,IL-15,CD8 Naive,scGen_vs_real_ctrl,0.8309,0.002497,0.9366
+scgen_runs_L2_H800_Z100,task_049,IL-15,CD8 Naive,naive,0.7187,0.003501,0.8527
+scgen_runs_L2_H800_Z100,task_050,IL-15,MAIT,scGen,0.8939,0.002288,0.9509
+scgen_runs_L2_H800_Z100,task_050,IL-15,MAIT,scGen_vs_real_ctrl,0.8666,0.002326,0.9508
+scgen_runs_L2_H800_Z100,task_050,IL-15,MAIT,naive,0.8075,0.002723,0.8825
+scgen_runs_L2_H800_Z100,task_051,IL-15,NK,scGen,0.8973,0.003906,0.9401
+scgen_runs_L2_H800_Z100,task_051,IL-15,NK,scGen_vs_real_ctrl,0.8837,0.004028,0.942
+scgen_runs_L2_H800_Z100,task_051,IL-15,NK,naive,0.731,0.005123,0.8024
+scgen_runs_L2_H800_Z100,task_052,IL-15,NK CD56bright,scGen,0.7337,0.010111,0.8717
+scgen_runs_L2_H800_Z100,task_052,IL-15,NK CD56bright,scGen_vs_real_ctrl,0.6907,0.010042,0.8776
+scgen_runs_L2_H800_Z100,task_052,IL-15,NK CD56bright,naive,0.5707,0.011369,0.7016
+scgen_runs_L2_H800_Z100,task_053,IL-15,NKT,scGen,0.8678,0.002885,0.9231
+scgen_runs_L2_H800_Z100,task_053,IL-15,NKT,scGen_vs_real_ctrl,0.8515,0.003011,0.9107
+scgen_runs_L2_H800_Z100,task_053,IL-15,NKT,naive,0.7596,0.003796,0.7957
+scgen_runs_L2_H800_Z100,task_054,IL-15,Treg,scGen,0.756,0.001696,0.9108
+scgen_runs_L2_H800_Z100,task_054,IL-15,Treg,scGen_vs_real_ctrl,0.7053,0.001982,0.8826
+scgen_runs_L2_H800_Z100,task_054,IL-15,Treg,naive,0.6577,0.002739,0.8182
+scgen_runs_L2_H800_Z100,task_055,IL-15,cDC,scGen,0.8298,0.004571,0.9143
+scgen_runs_L2_H800_Z100,task_055,IL-15,cDC,scGen_vs_real_ctrl,0.7057,0.005568,0.8744
+scgen_runs_L2_H800_Z100,task_055,IL-15,cDC,naive,0.5606,0.006876,0.6459
+scgen_runs_L2_H800_Z100,task_056,IL-32-beta,B Intermediate/Memory,scGen,0.603,0.001819,0.8497
+scgen_runs_L2_H800_Z100,task_056,IL-32-beta,B Intermediate/Memory,scGen_vs_real_ctrl,0.5726,0.001968,0.8324
+scgen_runs_L2_H800_Z100,task_056,IL-32-beta,B Intermediate/Memory,naive,0.4558,0.002988,0.715
+scgen_runs_L2_H800_Z100,task_057,IL-32-beta,B Naive,scGen,0.6007,0.001506,0.8041
+scgen_runs_L2_H800_Z100,task_057,IL-32-beta,B Naive,scGen_vs_real_ctrl,0.5513,0.001824,0.7703
+scgen_runs_L2_H800_Z100,task_057,IL-32-beta,B Naive,naive,0.4341,0.002825,0.6991
+scgen_runs_L2_H800_Z100,task_058,IL-32-beta,CD14 Mono,scGen,0.8034,0.03601,0.9121
+scgen_runs_L2_H800_Z100,task_058,IL-32-beta,CD14 Mono,scGen_vs_real_ctrl,0.64,0.036124,0.8528
+scgen_runs_L2_H800_Z100,task_058,IL-32-beta,CD14 Mono,naive,0.504,0.039487,0.6997
+scgen_runs_L2_H800_Z100,task_059,IL-32-beta,CD16 Mono,scGen,0.5731,0.017893,0.9036
+scgen_runs_L2_H800_Z100,task_059,IL-32-beta,CD16 Mono,scGen_vs_real_ctrl,0.4586,0.019223,0.8708
+scgen_runs_L2_H800_Z100,task_059,IL-32-beta,CD16 Mono,naive,0.5332,0.018381,0.7511
+scgen_runs_L2_H800_Z100,task_060,IL-32-beta,CD4 Memory,scGen,0.735,0.000973,0.882
+scgen_runs_L2_H800_Z100,task_060,IL-32-beta,CD4 Memory,scGen_vs_real_ctrl,0.6646,0.001198,0.827
+scgen_runs_L2_H800_Z100,task_060,IL-32-beta,CD4 Memory,naive,0.5896,0.001948,0.8441
+scgen_runs_L2_H800_Z100,task_061,IL-32-beta,CD4 Naive,scGen,0.7791,0.000883,0.9431
+scgen_runs_L2_H800_Z100,task_061,IL-32-beta,CD4 Naive,scGen_vs_real_ctrl,0.7076,0.001115,0.9178
+scgen_runs_L2_H800_Z100,task_061,IL-32-beta,CD4 Naive,naive,0.5711,0.002076,0.8427
+scgen_runs_L2_H800_Z100,task_062,IL-32-beta,CD8 Memory,scGen,0.4329,0.002879,0.7303
+scgen_runs_L2_H800_Z100,task_062,IL-32-beta,CD8 Memory,scGen_vs_real_ctrl,0.4833,0.002954,0.7462
+scgen_runs_L2_H800_Z100,task_062,IL-32-beta,CD8 Memory,naive,0.5841,0.002046,0.8254
+scgen_runs_L2_H800_Z100,task_063,IL-32-beta,CD8 Naive,scGen,0.4072,0.003046,0.7184
+scgen_runs_L2_H800_Z100,task_063,IL-32-beta,CD8 Naive,scGen_vs_real_ctrl,0.3935,0.003595,0.7006
+scgen_runs_L2_H800_Z100,task_063,IL-32-beta,CD8 Naive,naive,0.4302,0.00257,0.6778
+scgen_runs_L2_H800_Z100,task_064,IL-32-beta,MAIT,scGen,0.7288,0.001454,0.8916
+scgen_runs_L2_H800_Z100,task_064,IL-32-beta,MAIT,scGen_vs_real_ctrl,0.6737,0.001694,0.8718
+scgen_runs_L2_H800_Z100,task_064,IL-32-beta,MAIT,naive,0.61,0.002202,0.8422
+scgen_runs_L2_H800_Z100,task_065,IL-32-beta,NK,scGen,0.7847,0.001821,0.9408
+scgen_runs_L2_H800_Z100,task_065,IL-32-beta,NK,scGen_vs_real_ctrl,0.7487,0.001904,0.9326
+scgen_runs_L2_H800_Z100,task_065,IL-32-beta,NK,naive,0.6008,0.002841,0.841
+scgen_runs_L2_H800_Z100,task_066,IL-32-beta,NK CD56bright,scGen,0.7363,0.003189,0.8697
+scgen_runs_L2_H800_Z100,task_066,IL-32-beta,NK CD56bright,scGen_vs_real_ctrl,0.7005,0.003227,0.8688
+scgen_runs_L2_H800_Z100,task_066,IL-32-beta,NK CD56bright,naive,0.5251,0.004447,0.7214
+scgen_runs_L2_H800_Z100,task_067,IL-32-beta,NKT,scGen,0.7519,0.001434,0.9087
+scgen_runs_L2_H800_Z100,task_067,IL-32-beta,NKT,scGen_vs_real_ctrl,0.7163,0.001542,0.8774
+scgen_runs_L2_H800_Z100,task_067,IL-32-beta,NKT,naive,0.4193,0.003371,0.6958
+scgen_runs_L2_H800_Z100,task_068,IL-32-beta,Treg,scGen,0.5455,0.002082,0.7599
+scgen_runs_L2_H800_Z100,task_068,IL-32-beta,Treg,scGen_vs_real_ctrl,0.5276,0.002278,0.7703
+scgen_runs_L2_H800_Z100,task_068,IL-32-beta,Treg,naive,0.5174,0.002667,0.7581
+scgen_runs_L2_H800_Z100,task_069,IL-32-beta,cDC,scGen,0.8354,0.012717,0.939
+scgen_runs_L2_H800_Z100,task_069,IL-32-beta,cDC,scGen_vs_real_ctrl,0.7368,0.013195,0.9205
+scgen_runs_L2_H800_Z100,task_069,IL-32-beta,cDC,naive,0.5162,0.014395,0.6434
+scgen_runs_L2_H800_Z100,task_070,IL-4,B Intermediate/Memory,scGen,0.7734,0.002787,0.9077
+scgen_runs_L2_H800_Z100,task_070,IL-4,B Intermediate/Memory,scGen_vs_real_ctrl,0.6986,0.003117,0.8846
+scgen_runs_L2_H800_Z100,task_070,IL-4,B Intermediate/Memory,naive,0.4901,0.004639,0.685
+scgen_runs_L2_H800_Z100,task_071,IL-4,B Naive,scGen,0.8102,0.008084,0.9312
+scgen_runs_L2_H800_Z100,task_071,IL-4,B Naive,scGen_vs_real_ctrl,0.7831,0.0078,0.9299
+scgen_runs_L2_H800_Z100,task_071,IL-4,B Naive,naive,0.4088,0.011256,0.5716
+scgen_runs_L2_H800_Z100,task_072,IL-4,CD14 Mono,scGen,0.632,0.013807,0.7659
+scgen_runs_L2_H800_Z100,task_072,IL-4,CD14 Mono,scGen_vs_real_ctrl,0.5504,0.014551,0.7305
+scgen_runs_L2_H800_Z100,task_072,IL-4,CD14 Mono,naive,0.317,0.016918,0.5623
+scgen_runs_L2_H800_Z100,task_073,IL-4,CD16 Mono,scGen,0.6142,0.004664,0.8499
+scgen_runs_L2_H800_Z100,task_073,IL-4,CD16 Mono,scGen_vs_real_ctrl,0.4801,0.006065,0.7917
+scgen_runs_L2_H800_Z100,task_073,IL-4,CD16 Mono,naive,0.3564,0.006586,0.623
+scgen_runs_L2_H800_Z100,task_074,IL-4,CD4 Memory,scGen,0.8068,0.00481,0.913
+scgen_runs_L2_H800_Z100,task_074,IL-4,CD4 Memory,scGen_vs_real_ctrl,0.7589,0.00482,0.9081
+scgen_runs_L2_H800_Z100,task_074,IL-4,CD4 Memory,naive,0.6828,0.005513,0.8602
+scgen_runs_L2_H800_Z100,task_075,IL-4,CD4 Naive,scGen,0.8712,0.003129,0.9595
+scgen_runs_L2_H800_Z100,task_075,IL-4,CD4 Naive,scGen_vs_real_ctrl,0.8465,0.003107,0.9548
+scgen_runs_L2_H800_Z100,task_075,IL-4,CD4 Naive,naive,0.5653,0.006128,0.8496
+scgen_runs_L2_H800_Z100,task_076,IL-4,CD8 Memory,scGen,0.6654,0.000832,0.8542
+scgen_runs_L2_H800_Z100,task_076,IL-4,CD8 Memory,scGen_vs_real_ctrl,0.6797,0.001057,0.8501
+scgen_runs_L2_H800_Z100,task_076,IL-4,CD8 Memory,naive,0.5336,0.001877,0.8168
+scgen_runs_L2_H800_Z100,task_077,IL-4,CD8 Naive,scGen,0.8419,0.00452,0.9317
+scgen_runs_L2_H800_Z100,task_077,IL-4,CD8 Naive,scGen_vs_real_ctrl,0.8028,0.004534,0.9161
+scgen_runs_L2_H800_Z100,task_077,IL-4,CD8 Naive,naive,0.5916,0.006406,0.8505
+scgen_runs_L2_H800_Z100,task_078,IL-4,MAIT,scGen,0.7329,0.001193,0.874
+scgen_runs_L2_H800_Z100,task_078,IL-4,MAIT,scGen_vs_real_ctrl,0.713,0.00131,0.8723
+scgen_runs_L2_H800_Z100,task_078,IL-4,MAIT,naive,0.6814,0.001587,0.8939
+scgen_runs_L2_H800_Z100,task_079,IL-4,NK,scGen,0.7553,0.001672,0.9305
+scgen_runs_L2_H800_Z100,task_079,IL-4,NK,scGen_vs_real_ctrl,0.7066,0.001821,0.9182
+scgen_runs_L2_H800_Z100,task_079,IL-4,NK,naive,0.5169,0.00295,0.8018
+scgen_runs_L2_H800_Z100,task_080,IL-4,NK CD56bright,scGen,0.6425,0.005312,0.8236
+scgen_runs_L2_H800_Z100,task_080,IL-4,NK CD56bright,scGen_vs_real_ctrl,0.5684,0.005675,0.8039
+scgen_runs_L2_H800_Z100,task_080,IL-4,NK CD56bright,naive,0.5424,0.005826,0.75
+scgen_runs_L2_H800_Z100,task_081,IL-4,NKT,scGen,0.6228,0.000813,0.8352
+scgen_runs_L2_H800_Z100,task_081,IL-4,NKT,scGen_vs_real_ctrl,0.6385,0.00101,0.8629
+scgen_runs_L2_H800_Z100,task_081,IL-4,NKT,naive,0.4463,0.002174,0.7228
+scgen_runs_L2_H800_Z100,task_082,IL-4,Treg,scGen,0.6859,0.001222,0.9018
+scgen_runs_L2_H800_Z100,task_082,IL-4,Treg,scGen_vs_real_ctrl,0.6752,0.001267,0.901
+scgen_runs_L2_H800_Z100,task_082,IL-4,Treg,naive,0.6421,0.001704,0.8549
+scgen_runs_L2_H800_Z100,task_083,IL-4,cDC,scGen,0.5142,0.008858,0.7298
+scgen_runs_L2_H800_Z100,task_083,IL-4,cDC,scGen_vs_real_ctrl,0.4519,0.009249,0.6719
+scgen_runs_L2_H800_Z100,task_083,IL-4,cDC,naive,0.4581,0.008901,0.5439
+scgen_runs_L4_H800_Z100,task_000,IFN-beta,B Intermediate/Memory,scGen,0.7633,0.002712,0.892
+scgen_runs_L4_H800_Z100,task_000,IFN-beta,B Intermediate/Memory,scGen_vs_real_ctrl,0.7578,0.002914,0.8943
+scgen_runs_L4_H800_Z100,task_000,IFN-beta,B Intermediate/Memory,naive,0.623,0.003526,0.7423
+scgen_runs_L4_H800_Z100,task_001,IFN-beta,B Naive,scGen,0.8087,0.002392,0.9197
+scgen_runs_L4_H800_Z100,task_001,IFN-beta,B Naive,scGen_vs_real_ctrl,0.7946,0.002598,0.9107
+scgen_runs_L4_H800_Z100,task_001,IFN-beta,B Naive,naive,0.5578,0.005252,0.7318
+scgen_runs_L4_H800_Z100,task_002,IFN-beta,CD14 Mono,scGen,0.8382,0.013663,0.9231
+scgen_runs_L4_H800_Z100,task_002,IFN-beta,CD14 Mono,scGen_vs_real_ctrl,0.8345,0.01326,0.9338
+scgen_runs_L4_H800_Z100,task_002,IFN-beta,CD14 Mono,naive,0.5004,0.02337,0.5922
+scgen_runs_L4_H800_Z100,task_003,IFN-beta,CD16 Mono,scGen,0.8874,0.003688,0.9515
+scgen_runs_L4_H800_Z100,task_003,IFN-beta,CD16 Mono,scGen_vs_real_ctrl,0.8445,0.00466,0.9494
+scgen_runs_L4_H800_Z100,task_003,IFN-beta,CD16 Mono,naive,0.5745,0.009586,0.6508
+scgen_runs_L4_H800_Z100,task_004,IFN-beta,CD4 Memory,scGen,0.9268,0.001034,0.971
+scgen_runs_L4_H800_Z100,task_004,IFN-beta,CD4 Memory,scGen_vs_real_ctrl,0.9083,0.001191,0.9615
+scgen_runs_L4_H800_Z100,task_004,IFN-beta,CD4 Memory,naive,0.8306,0.002084,0.9311
+scgen_runs_L4_H800_Z100,task_005,IFN-beta,CD4 Naive,scGen,0.8935,0.001488,0.9701
+scgen_runs_L4_H800_Z100,task_005,IFN-beta,CD4 Naive,scGen_vs_real_ctrl,0.9049,0.001607,0.9656
+scgen_runs_L4_H800_Z100,task_005,IFN-beta,CD4 Naive,naive,0.7855,0.00225,0.8864
+scgen_runs_L4_H800_Z100,task_006,IFN-beta,CD8 Memory,scGen,0.9223,0.001441,0.9752
+scgen_runs_L4_H800_Z100,task_006,IFN-beta,CD8 Memory,scGen_vs_real_ctrl,0.9054,0.001391,0.969
+scgen_runs_L4_H800_Z100,task_006,IFN-beta,CD8 Memory,naive,0.8288,0.002379,0.9444
+scgen_runs_L4_H800_Z100,task_007,IFN-beta,CD8 Naive,scGen,0.9045,0.001227,0.9708
+scgen_runs_L4_H800_Z100,task_007,IFN-beta,CD8 Naive,scGen_vs_real_ctrl,0.8736,0.001461,0.9627
+scgen_runs_L4_H800_Z100,task_007,IFN-beta,CD8 Naive,naive,0.7623,0.002642,0.9157
+scgen_runs_L4_H800_Z100,task_008,IFN-beta,MAIT,scGen,0.8533,0.001713,0.9125
+scgen_runs_L4_H800_Z100,task_008,IFN-beta,MAIT,scGen_vs_real_ctrl,0.8143,0.002207,0.8841
+scgen_runs_L4_H800_Z100,task_008,IFN-beta,MAIT,naive,0.7856,0.00244,0.9126
+scgen_runs_L4_H800_Z100,task_009,IFN-beta,NK,scGen,0.8663,0.001775,0.9217
+scgen_runs_L4_H800_Z100,task_009,IFN-beta,NK,scGen_vs_real_ctrl,0.854,0.001891,0.9157
+scgen_runs_L4_H800_Z100,task_009,IFN-beta,NK,naive,0.752,0.00305,0.8575
+scgen_runs_L4_H800_Z100,task_010,IFN-beta,NK CD56bright,scGen,0.7896,0.002147,0.9066
+scgen_runs_L4_H800_Z100,task_010,IFN-beta,NK CD56bright,scGen_vs_real_ctrl,0.7622,0.002564,0.8927
+scgen_runs_L4_H800_Z100,task_010,IFN-beta,NK CD56bright,naive,0.7647,0.002162,0.8818
+scgen_runs_L4_H800_Z100,task_011,IFN-beta,NKT,scGen,0.8995,0.001209,0.9632
+scgen_runs_L4_H800_Z100,task_011,IFN-beta,NKT,scGen_vs_real_ctrl,0.8812,0.001658,0.9599
+scgen_runs_L4_H800_Z100,task_011,IFN-beta,NKT,naive,0.7688,0.002555,0.9072
+scgen_runs_L4_H800_Z100,task_012,IFN-beta,Treg,scGen,0.8217,0.002241,0.9188
+scgen_runs_L4_H800_Z100,task_012,IFN-beta,Treg,scGen_vs_real_ctrl,0.6714,0.006304,0.8567
+scgen_runs_L4_H800_Z100,task_012,IFN-beta,Treg,naive,0.7637,0.002831,0.8551
+scgen_runs_L4_H800_Z100,task_013,IFN-beta,cDC,scGen,0.8155,0.006534,0.9168
+scgen_runs_L4_H800_Z100,task_013,IFN-beta,cDC,scGen_vs_real_ctrl,0.7795,0.006582,0.9039
+scgen_runs_L4_H800_Z100,task_013,IFN-beta,cDC,naive,0.5452,0.010286,0.5947
+scgen_runs_L4_H800_Z100,task_014,IFN-gamma,B Intermediate/Memory,scGen,0.4315,0.001232,0.6711
+scgen_runs_L4_H800_Z100,task_014,IFN-gamma,B Intermediate/Memory,scGen_vs_real_ctrl,0.3832,0.00171,0.6471
+scgen_runs_L4_H800_Z100,task_014,IFN-gamma,B Intermediate/Memory,naive,0.4978,0.00152,0.7105
+scgen_runs_L4_H800_Z100,task_015,IFN-gamma,B Naive,scGen,0.6227,0.001161,0.8158
+scgen_runs_L4_H800_Z100,task_015,IFN-gamma,B Naive,scGen_vs_real_ctrl,0.6259,0.00148,0.8228
+scgen_runs_L4_H800_Z100,task_015,IFN-gamma,B Naive,naive,0.5049,0.001607,0.6787
+scgen_runs_L4_H800_Z100,task_016,IFN-gamma,CD14 Mono,scGen,0.7715,0.009479,0.9019
+scgen_runs_L4_H800_Z100,task_016,IFN-gamma,CD14 Mono,scGen_vs_real_ctrl,0.5508,0.010716,0.859
+scgen_runs_L4_H800_Z100,task_016,IFN-gamma,CD14 Mono,naive,0.4936,0.011645,0.6628
+scgen_runs_L4_H800_Z100,task_017,IFN-gamma,CD16 Mono,scGen,0.6965,0.004867,0.8576
+scgen_runs_L4_H800_Z100,task_017,IFN-gamma,CD16 Mono,scGen_vs_real_ctrl,0.7243,0.004597,0.8955
+scgen_runs_L4_H800_Z100,task_017,IFN-gamma,CD16 Mono,naive,0.4821,0.006255,0.6322
+scgen_runs_L4_H800_Z100,task_018,IFN-gamma,CD4 Memory,scGen,0.7841,0.001127,0.8975
+scgen_runs_L4_H800_Z100,task_018,IFN-gamma,CD4 Memory,scGen_vs_real_ctrl,0.7992,0.000986,0.9089
+scgen_runs_L4_H800_Z100,task_018,IFN-gamma,CD4 Memory,naive,0.7105,0.001335,0.9128
+scgen_runs_L4_H800_Z100,task_019,IFN-gamma,CD4 Naive,scGen,0.8545,0.001221,0.9482
+scgen_runs_L4_H800_Z100,task_019,IFN-gamma,CD4 Naive,scGen_vs_real_ctrl,0.7455,0.001337,0.9043
+scgen_runs_L4_H800_Z100,task_019,IFN-gamma,CD4 Naive,naive,0.6962,0.001456,0.8558
+scgen_runs_L4_H800_Z100,task_020,IFN-gamma,CD8 Memory,scGen,0.8217,0.000768,0.9297
+scgen_runs_L4_H800_Z100,task_020,IFN-gamma,CD8 Memory,scGen_vs_real_ctrl,0.8319,0.000665,0.9373
+scgen_runs_L4_H800_Z100,task_020,IFN-gamma,CD8 Memory,naive,0.6908,0.001102,0.8819
+scgen_runs_L4_H800_Z100,task_021,IFN-gamma,CD8 Naive,scGen,0.807,0.001058,0.9124
+scgen_runs_L4_H800_Z100,task_021,IFN-gamma,CD8 Naive,scGen_vs_real_ctrl,0.7309,0.001125,0.8891
+scgen_runs_L4_H800_Z100,task_021,IFN-gamma,CD8 Naive,naive,0.67,0.001374,0.9224
+scgen_runs_L4_H800_Z100,task_022,IFN-gamma,MAIT,scGen,0.7162,0.000911,0.8671
+scgen_runs_L4_H800_Z100,task_022,IFN-gamma,MAIT,scGen_vs_real_ctrl,0.6654,0.001254,0.8487
+scgen_runs_L4_H800_Z100,task_022,IFN-gamma,MAIT,naive,0.675,0.001114,0.8714
+scgen_runs_L4_H800_Z100,task_023,IFN-gamma,NK,scGen,0.7142,0.001505,0.7927
+scgen_runs_L4_H800_Z100,task_023,IFN-gamma,NK,scGen_vs_real_ctrl,0.6567,0.001709,0.7957
+scgen_runs_L4_H800_Z100,task_023,IFN-gamma,NK,naive,0.6612,0.001697,0.8119
+scgen_runs_L4_H800_Z100,task_024,IFN-gamma,NK CD56bright,scGen,0.4888,0.001547,0.6405
+scgen_runs_L4_H800_Z100,task_024,IFN-gamma,NK CD56bright,scGen_vs_real_ctrl,0.4175,0.001805,0.5782
+scgen_runs_L4_H800_Z100,task_024,IFN-gamma,NK CD56bright,naive,0.5703,0.001429,0.7104
+scgen_runs_L4_H800_Z100,task_025,IFN-gamma,NKT,scGen,0.6771,0.001008,0.8171
+scgen_runs_L4_H800_Z100,task_025,IFN-gamma,NKT,scGen_vs_real_ctrl,0.6472,0.001363,0.8408
+scgen_runs_L4_H800_Z100,task_025,IFN-gamma,NKT,naive,0.6504,0.001169,0.8397
+scgen_runs_L4_H800_Z100,task_026,IFN-gamma,Treg,scGen,0.7958,0.001159,0.8633
+scgen_runs_L4_H800_Z100,task_026,IFN-gamma,Treg,scGen_vs_real_ctrl,0.7526,0.001291,0.8481
+scgen_runs_L4_H800_Z100,task_026,IFN-gamma,Treg,naive,0.6613,0.001662,0.7771
+scgen_runs_L4_H800_Z100,task_027,IFN-gamma,cDC,scGen,0.664,0.007118,0.8248
+scgen_runs_L4_H800_Z100,task_027,IFN-gamma,cDC,scGen_vs_real_ctrl,0.573,0.007478,0.7942
+scgen_runs_L4_H800_Z100,task_027,IFN-gamma,cDC,naive,0.4612,0.008196,0.5475
+scgen_runs_L4_H800_Z100,task_028,IL-1-beta,B Intermediate/Memory,scGen,0.4464,0.001199,0.6354
+scgen_runs_L4_H800_Z100,task_028,IL-1-beta,B Intermediate/Memory,scGen_vs_real_ctrl,0.4665,0.001187,0.6717
+scgen_runs_L4_H800_Z100,task_028,IL-1-beta,B Intermediate/Memory,naive,0.5135,0.00123,0.7708
+scgen_runs_L4_H800_Z100,task_029,IL-1-beta,B Naive,scGen,0.5206,0.001285,0.5528
+scgen_runs_L4_H800_Z100,task_029,IL-1-beta,B Naive,scGen_vs_real_ctrl,0.5304,0.001295,0.6113
+scgen_runs_L4_H800_Z100,task_029,IL-1-beta,B Naive,naive,0.4689,0.001541,0.7924
+scgen_runs_L4_H800_Z100,task_030,IL-1-beta,CD14 Mono,scGen,0.5116,0.0049,0.7095
+scgen_runs_L4_H800_Z100,task_030,IL-1-beta,CD14 Mono,scGen_vs_real_ctrl,0.2007,0.006999,0.4504
+scgen_runs_L4_H800_Z100,task_030,IL-1-beta,CD14 Mono,naive,0.474,0.005032,0.5876
+scgen_runs_L4_H800_Z100,task_031,IL-1-beta,CD16 Mono,scGen,0.3551,0.003729,0.5991
+scgen_runs_L4_H800_Z100,task_031,IL-1-beta,CD16 Mono,scGen_vs_real_ctrl,0.1711,0.004734,0.4331
+scgen_runs_L4_H800_Z100,task_031,IL-1-beta,CD16 Mono,naive,0.4585,0.003368,0.5316
+scgen_runs_L4_H800_Z100,task_032,IL-1-beta,CD4 Memory,scGen,0.6259,0.001675,0.7628
+scgen_runs_L4_H800_Z100,task_032,IL-1-beta,CD4 Memory,scGen_vs_real_ctrl,0.5451,0.001849,0.699
+scgen_runs_L4_H800_Z100,task_032,IL-1-beta,CD4 Memory,naive,0.6929,0.001336,0.8619
+scgen_runs_L4_H800_Z100,task_033,IL-1-beta,CD4 Naive,scGen,0.7115,0.001103,0.8462
+scgen_runs_L4_H800_Z100,task_033,IL-1-beta,CD4 Naive,scGen_vs_real_ctrl,0.5654,0.001289,0.7476
+scgen_runs_L4_H800_Z100,task_033,IL-1-beta,CD4 Naive,naive,0.6755,0.00104,0.8856
+scgen_runs_L4_H800_Z100,task_034,IL-1-beta,CD8 Memory,scGen,0.6305,0.00087,0.722
+scgen_runs_L4_H800_Z100,task_034,IL-1-beta,CD8 Memory,scGen_vs_real_ctrl,0.6651,0.000864,0.7879
+scgen_runs_L4_H800_Z100,task_034,IL-1-beta,CD8 Memory,naive,0.6421,0.000914,0.9053
+scgen_runs_L4_H800_Z100,task_035,IL-1-beta,CD8 Naive,scGen,0.762,0.001064,0.8829
+scgen_runs_L4_H800_Z100,task_035,IL-1-beta,CD8 Naive,scGen_vs_real_ctrl,0.6364,0.00138,0.7974
+scgen_runs_L4_H800_Z100,task_035,IL-1-beta,CD8 Naive,naive,0.6761,0.00118,0.8832
+scgen_runs_L4_H800_Z100,task_036,IL-1-beta,MAIT,scGen,0.5694,0.00098,0.6967
+scgen_runs_L4_H800_Z100,task_036,IL-1-beta,MAIT,scGen_vs_real_ctrl,0.5793,0.001062,0.7253
+scgen_runs_L4_H800_Z100,task_036,IL-1-beta,MAIT,naive,0.6751,0.000826,0.9038
+scgen_runs_L4_H800_Z100,task_037,IL-1-beta,NK,scGen,0.6268,0.001111,0.7559
+scgen_runs_L4_H800_Z100,task_037,IL-1-beta,NK,scGen_vs_real_ctrl,0.493,0.001543,0.6447
+scgen_runs_L4_H800_Z100,task_037,IL-1-beta,NK,naive,0.6374,0.001109,0.8201
+scgen_runs_L4_H800_Z100,task_038,IL-1-beta,NK CD56bright,scGen,0.4399,0.001529,0.6556
+scgen_runs_L4_H800_Z100,task_038,IL-1-beta,NK CD56bright,scGen_vs_real_ctrl,0.3955,0.001827,0.6074
+scgen_runs_L4_H800_Z100,task_038,IL-1-beta,NK CD56bright,naive,0.55,0.001352,0.74
+scgen_runs_L4_H800_Z100,task_039,IL-1-beta,NKT,scGen,0.433,0.001161,0.5669
+scgen_runs_L4_H800_Z100,task_039,IL-1-beta,NKT,scGen_vs_real_ctrl,0.449,0.001443,0.6151
+scgen_runs_L4_H800_Z100,task_039,IL-1-beta,NKT,naive,0.5523,0.001083,0.7675
+scgen_runs_L4_H800_Z100,task_040,IL-1-beta,Treg,scGen,0.7649,0.001366,0.8791
+scgen_runs_L4_H800_Z100,task_040,IL-1-beta,Treg,scGen_vs_real_ctrl,0.6621,0.00156,0.843
+scgen_runs_L4_H800_Z100,task_040,IL-1-beta,Treg,naive,0.6595,0.001398,0.8157
+scgen_runs_L4_H800_Z100,task_041,IL-1-beta,cDC,scGen,0.3796,0.005442,0.5663
+scgen_runs_L4_H800_Z100,task_041,IL-1-beta,cDC,scGen_vs_real_ctrl,0.4048,0.005406,0.5773
+scgen_runs_L4_H800_Z100,task_041,IL-1-beta,cDC,naive,0.4469,0.005093,0.6132
+scgen_runs_L4_H800_Z100,task_042,IL-15,B Intermediate/Memory,scGen,0.7716,0.001152,0.9175
+scgen_runs_L4_H800_Z100,task_042,IL-15,B Intermediate/Memory,scGen_vs_real_ctrl,0.7953,0.001096,0.932
+scgen_runs_L4_H800_Z100,task_042,IL-15,B Intermediate/Memory,naive,0.616,0.002729,0.8223
+scgen_runs_L4_H800_Z100,task_043,IL-15,B Naive,scGen,0.7771,0.002353,0.9232
+scgen_runs_L4_H800_Z100,task_043,IL-15,B Naive,scGen_vs_real_ctrl,0.7546,0.002866,0.9115
+scgen_runs_L4_H800_Z100,task_043,IL-15,B Naive,naive,0.55,0.003565,0.8406
+scgen_runs_L4_H800_Z100,task_044,IL-15,CD14 Mono,scGen,0.8419,0.00457,0.9366
+scgen_runs_L4_H800_Z100,task_044,IL-15,CD14 Mono,scGen_vs_real_ctrl,0.8138,0.004862,0.935
+scgen_runs_L4_H800_Z100,task_044,IL-15,CD14 Mono,naive,0.4745,0.010758,0.5407
+scgen_runs_L4_H800_Z100,task_045,IL-15,CD16 Mono,scGen,0.783,0.005575,0.9028
+scgen_runs_L4_H800_Z100,task_045,IL-15,CD16 Mono,scGen_vs_real_ctrl,0.6243,0.006388,0.7944
+scgen_runs_L4_H800_Z100,task_045,IL-15,CD16 Mono,naive,0.4559,0.008418,0.506
+scgen_runs_L4_H800_Z100,task_046,IL-15,CD4 Memory,scGen,0.8615,0.001345,0.9261
+scgen_runs_L4_H800_Z100,task_046,IL-15,CD4 Memory,scGen_vs_real_ctrl,0.8813,0.001177,0.9365
+scgen_runs_L4_H800_Z100,task_046,IL-15,CD4 Memory,naive,0.7708,0.002165,0.8993
+scgen_runs_L4_H800_Z100,task_047,IL-15,CD4 Naive,scGen,0.8536,0.001899,0.936
+scgen_runs_L4_H800_Z100,task_047,IL-15,CD4 Naive,scGen_vs_real_ctrl,0.7962,0.001729,0.8875
+scgen_runs_L4_H800_Z100,task_047,IL-15,CD4 Naive,naive,0.699,0.002634,0.8428
+scgen_runs_L4_H800_Z100,task_048,IL-15,CD8 Memory,scGen,0.9265,0.001814,0.9645
+scgen_runs_L4_H800_Z100,task_048,IL-15,CD8 Memory,scGen_vs_real_ctrl,0.9321,0.001517,0.9656
+scgen_runs_L4_H800_Z100,task_048,IL-15,CD8 Memory,naive,0.8321,0.00326,0.9168
+scgen_runs_L4_H800_Z100,task_049,IL-15,CD8 Naive,scGen,0.8309,0.003935,0.9115
+scgen_runs_L4_H800_Z100,task_049,IL-15,CD8 Naive,scGen_vs_real_ctrl,0.731,0.003554,0.853
+scgen_runs_L4_H800_Z100,task_049,IL-15,CD8 Naive,naive,0.7187,0.003501,0.8527
+scgen_runs_L4_H800_Z100,task_050,IL-15,MAIT,scGen,0.8972,0.001486,0.9518
+scgen_runs_L4_H800_Z100,task_050,IL-15,MAIT,scGen_vs_real_ctrl,0.8936,0.001554,0.956
+scgen_runs_L4_H800_Z100,task_050,IL-15,MAIT,naive,0.8075,0.002723,0.8825
+scgen_runs_L4_H800_Z100,task_051,IL-15,NK,scGen,0.9244,0.001922,0.9495
+scgen_runs_L4_H800_Z100,task_051,IL-15,NK,scGen_vs_real_ctrl,0.9097,0.001904,0.9459
+scgen_runs_L4_H800_Z100,task_051,IL-15,NK,naive,0.731,0.005123,0.8024
+scgen_runs_L4_H800_Z100,task_052,IL-15,NK CD56bright,scGen,0.7599,0.008804,0.8667
+scgen_runs_L4_H800_Z100,task_052,IL-15,NK CD56bright,scGen_vs_real_ctrl,0.7651,0.008338,0.8812
+scgen_runs_L4_H800_Z100,task_052,IL-15,NK CD56bright,naive,0.5707,0.011369,0.7016
+scgen_runs_L4_H800_Z100,task_053,IL-15,NKT,scGen,0.8629,0.002858,0.9391
+scgen_runs_L4_H800_Z100,task_053,IL-15,NKT,scGen_vs_real_ctrl,0.7965,0.003363,0.8919
+scgen_runs_L4_H800_Z100,task_053,IL-15,NKT,naive,0.7596,0.003796,0.7957
+scgen_runs_L4_H800_Z100,task_054,IL-15,Treg,scGen,0.7724,0.001716,0.8905
+scgen_runs_L4_H800_Z100,task_054,IL-15,Treg,scGen_vs_real_ctrl,0.7703,0.001931,0.8819
+scgen_runs_L4_H800_Z100,task_054,IL-15,Treg,naive,0.6577,0.002739,0.8182
+scgen_runs_L4_H800_Z100,task_055,IL-15,cDC,scGen,0.8386,0.003674,0.9329
+scgen_runs_L4_H800_Z100,task_055,IL-15,cDC,scGen_vs_real_ctrl,0.8055,0.003759,0.9199
+scgen_runs_L4_H800_Z100,task_055,IL-15,cDC,naive,0.5606,0.006876,0.6459
+scgen_runs_L4_H800_Z100,task_056,IL-32-beta,B Intermediate/Memory,scGen,0.3254,0.002938,0.5625
+scgen_runs_L4_H800_Z100,task_056,IL-32-beta,B Intermediate/Memory,scGen_vs_real_ctrl,0.297,0.003361,0.5598
+scgen_runs_L4_H800_Z100,task_056,IL-32-beta,B Intermediate/Memory,naive,0.4558,0.002988,0.715
+scgen_runs_L4_H800_Z100,task_057,IL-32-beta,B Naive,scGen,0.6047,0.001482,0.8071
+scgen_runs_L4_H800_Z100,task_057,IL-32-beta,B Naive,scGen_vs_real_ctrl,0.6176,0.001526,0.8195
+scgen_runs_L4_H800_Z100,task_057,IL-32-beta,B Naive,naive,0.4341,0.002825,0.6991
+scgen_runs_L4_H800_Z100,task_058,IL-32-beta,CD14 Mono,scGen,0.7688,0.034685,0.9131
+scgen_runs_L4_H800_Z100,task_058,IL-32-beta,CD14 Mono,scGen_vs_real_ctrl,0.6945,0.034101,0.9248
+scgen_runs_L4_H800_Z100,task_058,IL-32-beta,CD14 Mono,naive,0.504,0.039487,0.6997
+scgen_runs_L4_H800_Z100,task_059,IL-32-beta,CD16 Mono,scGen,0.6275,0.016642,0.8544
+scgen_runs_L4_H800_Z100,task_059,IL-32-beta,CD16 Mono,scGen_vs_real_ctrl,0.4455,0.019249,0.7579
+scgen_runs_L4_H800_Z100,task_059,IL-32-beta,CD16 Mono,naive,0.5332,0.018381,0.7511
+scgen_runs_L4_H800_Z100,task_060,IL-32-beta,CD4 Memory,scGen,0.6255,0.001264,0.7679
+scgen_runs_L4_H800_Z100,task_060,IL-32-beta,CD4 Memory,scGen_vs_real_ctrl,0.6657,0.001184,0.7955
+scgen_runs_L4_H800_Z100,task_060,IL-32-beta,CD4 Memory,naive,0.5896,0.001948,0.8441
+scgen_runs_L4_H800_Z100,task_061,IL-32-beta,CD4 Naive,scGen,0.6953,0.001143,0.9038
+scgen_runs_L4_H800_Z100,task_061,IL-32-beta,CD4 Naive,scGen_vs_real_ctrl,0.6842,0.001455,0.9042
+scgen_runs_L4_H800_Z100,task_061,IL-32-beta,CD4 Naive,naive,0.5711,0.002076,0.8427
+scgen_runs_L4_H800_Z100,task_062,IL-32-beta,CD8 Memory,scGen,0.7193,0.001137,0.8869
+scgen_runs_L4_H800_Z100,task_062,IL-32-beta,CD8 Memory,scGen_vs_real_ctrl,0.7299,0.001236,0.8708
+scgen_runs_L4_H800_Z100,task_062,IL-32-beta,CD8 Memory,naive,0.5841,0.002046,0.8254
+scgen_runs_L4_H800_Z100,task_063,IL-32-beta,CD8 Naive,scGen,0.5785,0.001302,0.78
+scgen_runs_L4_H800_Z100,task_063,IL-32-beta,CD8 Naive,scGen_vs_real_ctrl,0.5186,0.001769,0.768
+scgen_runs_L4_H800_Z100,task_063,IL-32-beta,CD8 Naive,naive,0.4302,0.00257,0.6778
+scgen_runs_L4_H800_Z100,task_064,IL-32-beta,MAIT,scGen,0.7663,0.001291,0.8981
+scgen_runs_L4_H800_Z100,task_064,IL-32-beta,MAIT,scGen_vs_real_ctrl,0.7196,0.001471,0.8737
+scgen_runs_L4_H800_Z100,task_064,IL-32-beta,MAIT,naive,0.61,0.002202,0.8422
+scgen_runs_L4_H800_Z100,task_065,IL-32-beta,NK,scGen,0.775,0.001731,0.9292
+scgen_runs_L4_H800_Z100,task_065,IL-32-beta,NK,scGen_vs_real_ctrl,0.7427,0.001925,0.9225
+scgen_runs_L4_H800_Z100,task_065,IL-32-beta,NK,naive,0.6008,0.002841,0.841
+scgen_runs_L4_H800_Z100,task_066,IL-32-beta,NK CD56bright,scGen,0.631,0.003889,0.7845
+scgen_runs_L4_H800_Z100,task_066,IL-32-beta,NK CD56bright,scGen_vs_real_ctrl,0.5794,0.004047,0.7658
+scgen_runs_L4_H800_Z100,task_066,IL-32-beta,NK CD56bright,naive,0.5251,0.004447,0.7214
+scgen_runs_L4_H800_Z100,task_067,IL-32-beta,NKT,scGen,0.7627,0.001325,0.912
+scgen_runs_L4_H800_Z100,task_067,IL-32-beta,NKT,scGen_vs_real_ctrl,0.7801,0.001242,0.9065
+scgen_runs_L4_H800_Z100,task_067,IL-32-beta,NKT,naive,0.4193,0.003371,0.6958
+scgen_runs_L4_H800_Z100,task_068,IL-32-beta,Treg,scGen,0.4204,0.0031,0.6374
+scgen_runs_L4_H800_Z100,task_068,IL-32-beta,Treg,scGen_vs_real_ctrl,0.3798,0.00357,0.5881
+scgen_runs_L4_H800_Z100,task_068,IL-32-beta,Treg,naive,0.5174,0.002667,0.7581
+scgen_runs_L4_H800_Z100,task_069,IL-32-beta,cDC,scGen,0.7118,0.012322,0.8711
+scgen_runs_L4_H800_Z100,task_069,IL-32-beta,cDC,scGen_vs_real_ctrl,0.7303,0.011517,0.8835
+scgen_runs_L4_H800_Z100,task_069,IL-32-beta,cDC,naive,0.5162,0.014395,0.6434
+scgen_runs_L4_H800_Z100,task_070,IL-4,B Intermediate/Memory,scGen,0.8298,0.002102,0.9289
+scgen_runs_L4_H800_Z100,task_070,IL-4,B Intermediate/Memory,scGen_vs_real_ctrl,0.8096,0.002138,0.9278
+scgen_runs_L4_H800_Z100,task_070,IL-4,B Intermediate/Memory,naive,0.4901,0.004639,0.685
+scgen_runs_L4_H800_Z100,task_071,IL-4,B Naive,scGen,0.7526,0.009214,0.9005
+scgen_runs_L4_H800_Z100,task_071,IL-4,B Naive,scGen_vs_real_ctrl,0.7415,0.009246,0.8988
+scgen_runs_L4_H800_Z100,task_071,IL-4,B Naive,naive,0.4088,0.011256,0.5716
+scgen_runs_L4_H800_Z100,task_072,IL-4,CD14 Mono,scGen,0.6713,0.013025,0.8592
+scgen_runs_L4_H800_Z100,task_072,IL-4,CD14 Mono,scGen_vs_real_ctrl,0.6167,0.013576,0.8334
+scgen_runs_L4_H800_Z100,task_072,IL-4,CD14 Mono,naive,0.317,0.016918,0.5623
+scgen_runs_L4_H800_Z100,task_073,IL-4,CD16 Mono,scGen,0.6971,0.003887,0.8745
+scgen_runs_L4_H800_Z100,task_073,IL-4,CD16 Mono,scGen_vs_real_ctrl,0.6408,0.00428,0.8603
+scgen_runs_L4_H800_Z100,task_073,IL-4,CD16 Mono,naive,0.3564,0.006586,0.623
+scgen_runs_L4_H800_Z100,task_074,IL-4,CD4 Memory,scGen,0.7797,0.005274,0.9252
+scgen_runs_L4_H800_Z100,task_074,IL-4,CD4 Memory,scGen_vs_real_ctrl,0.7682,0.004813,0.9308
+scgen_runs_L4_H800_Z100,task_074,IL-4,CD4 Memory,naive,0.6828,0.005513,0.8602
+scgen_runs_L4_H800_Z100,task_075,IL-4,CD4 Naive,scGen,0.7769,0.005294,0.9188
+scgen_runs_L4_H800_Z100,task_075,IL-4,CD4 Naive,scGen_vs_real_ctrl,0.7076,0.005366,0.8862
+scgen_runs_L4_H800_Z100,task_075,IL-4,CD4 Naive,naive,0.5653,0.006128,0.8496
+scgen_runs_L4_H800_Z100,task_076,IL-4,CD8 Memory,scGen,0.5679,0.001193,0.7949
+scgen_runs_L4_H800_Z100,task_076,IL-4,CD8 Memory,scGen_vs_real_ctrl,0.5937,0.001567,0.8051
+scgen_runs_L4_H800_Z100,task_076,IL-4,CD8 Memory,naive,0.5336,0.001877,0.8168
+scgen_runs_L4_H800_Z100,task_077,IL-4,CD8 Naive,scGen,0.9074,0.003248,0.971
+scgen_runs_L4_H800_Z100,task_077,IL-4,CD8 Naive,scGen_vs_real_ctrl,0.8949,0.003061,0.9668
+scgen_runs_L4_H800_Z100,task_077,IL-4,CD8 Naive,naive,0.5916,0.006406,0.8505
+scgen_runs_L4_H800_Z100,task_078,IL-4,MAIT,scGen,0.709,0.001278,0.8562
+scgen_runs_L4_H800_Z100,task_078,IL-4,MAIT,scGen_vs_real_ctrl,0.5855,0.002104,0.79
+scgen_runs_L4_H800_Z100,task_078,IL-4,MAIT,naive,0.6814,0.001587,0.8939
+scgen_runs_L4_H800_Z100,task_079,IL-4,NK,scGen,0.4811,0.006308,0.7567
+scgen_runs_L4_H800_Z100,task_079,IL-4,NK,scGen_vs_real_ctrl,0.4793,0.007807,0.7571
+scgen_runs_L4_H800_Z100,task_079,IL-4,NK,naive,0.5169,0.00295,0.8018
+scgen_runs_L4_H800_Z100,task_080,IL-4,NK CD56bright,scGen,0.6289,0.005364,0.7981
+scgen_runs_L4_H800_Z100,task_080,IL-4,NK CD56bright,scGen_vs_real_ctrl,0.5679,0.005612,0.7725
+scgen_runs_L4_H800_Z100,task_080,IL-4,NK CD56bright,naive,0.5424,0.005826,0.75
+scgen_runs_L4_H800_Z100,task_081,IL-4,NKT,scGen,0.6253,0.000855,0.8637
+scgen_runs_L4_H800_Z100,task_081,IL-4,NKT,scGen_vs_real_ctrl,0.6411,0.001061,0.8512
+scgen_runs_L4_H800_Z100,task_081,IL-4,NKT,naive,0.4463,0.002174,0.7228
+scgen_runs_L4_H800_Z100,task_082,IL-4,Treg,scGen,0.3852,0.004,0.6539
+scgen_runs_L4_H800_Z100,task_082,IL-4,Treg,scGen_vs_real_ctrl,0.4199,0.00374,0.6885
+scgen_runs_L4_H800_Z100,task_082,IL-4,Treg,naive,0.6421,0.001704,0.8549
+scgen_runs_L4_H800_Z100,task_083,IL-4,cDC,scGen,0.2585,0.010665,0.4372
+scgen_runs_L4_H800_Z100,task_083,IL-4,cDC,scGen_vs_real_ctrl,0.2568,0.010959,0.4461
+scgen_runs_L4_H800_Z100,task_083,IL-4,cDC,naive,0.4581,0.008901,0.5439
+scgen_shared_L2_H800_Z100,task_002,IFN-beta,CD14 Mono,scGen,0.7546,0.020238,0.8318
+scgen_shared_L2_H800_Z100,task_002,IFN-beta,CD14 Mono,scGen_vs_real_ctrl,0.7329,0.020292,0.8381
+scgen_shared_L2_H800_Z100,task_002,IFN-beta,CD14 Mono,naive,0.5004,0.02337,0.5922
+scgen_shared_L2_H800_Z100,task_016,IFN-gamma,CD14 Mono,scGen,0.7848,0.009792,0.9109
+scgen_shared_L2_H800_Z100,task_016,IFN-gamma,CD14 Mono,scGen_vs_real_ctrl,0.6804,0.01036,0.8865
+scgen_shared_L2_H800_Z100,task_016,IFN-gamma,CD14 Mono,naive,0.4936,0.011645,0.6628
+scgen_shared_L2_H800_Z100,task_030,IL-1-beta,CD14 Mono,scGen,0.567,0.004751,0.8145
+scgen_shared_L2_H800_Z100,task_030,IL-1-beta,CD14 Mono,scGen_vs_real_ctrl,0.385,0.005506,0.7152
+scgen_shared_L2_H800_Z100,task_030,IL-1-beta,CD14 Mono,naive,0.474,0.005032,0.5876
+scgen_shared_L2_H800_Z100,task_044,IL-15,CD14 Mono,scGen,0.8046,0.007375,0.9144
+scgen_shared_L2_H800_Z100,task_044,IL-15,CD14 Mono,scGen_vs_real_ctrl,0.759,0.007914,0.8996
+scgen_shared_L2_H800_Z100,task_044,IL-15,CD14 Mono,naive,0.4745,0.010758,0.5407
+scgen_shared_L2_H800_Z100,task_058,IL-32-beta,CD14 Mono,scGen,0.7962,0.034018,0.9172
+scgen_shared_L2_H800_Z100,task_058,IL-32-beta,CD14 Mono,scGen_vs_real_ctrl,0.7769,0.033433,0.9409
+scgen_shared_L2_H800_Z100,task_058,IL-32-beta,CD14 Mono,naive,0.504,0.039487,0.6997
+scgen_shared_L2_H800_Z100,task_072,IL-4,CD14 Mono,scGen,0.6863,0.012868,0.8544
+scgen_shared_L2_H800_Z100,task_072,IL-4,CD14 Mono,scGen_vs_real_ctrl,0.6824,0.012525,0.8677
+scgen_shared_L2_H800_Z100,task_072,IL-4,CD14 Mono,naive,0.317,0.016918,0.5623
+scgen_shared_L2_H800_Z200,task_002,IFN-beta,CD14 Mono,scGen,0.7267,0.021242,0.8386
+scgen_shared_L2_H800_Z200,task_002,IFN-beta,CD14 Mono,scGen_vs_real_ctrl,0.633,0.021747,0.8698
+scgen_shared_L2_H800_Z200,task_002,IFN-beta,CD14 Mono,naive,0.5004,0.02337,0.5922
+scgen_shared_L2_H800_Z200,task_016,IFN-gamma,CD14 Mono,scGen,0.7198,0.010358,0.9024
+scgen_shared_L2_H800_Z200,task_016,IFN-gamma,CD14 Mono,scGen_vs_real_ctrl,0.5412,0.011026,0.8663
+scgen_shared_L2_H800_Z200,task_016,IFN-gamma,CD14 Mono,naive,0.4936,0.011645,0.6628
+scgen_shared_L2_H800_Z200,task_030,IL-1-beta,CD14 Mono,scGen,0.4164,0.005375,0.7327
+scgen_shared_L2_H800_Z200,task_030,IL-1-beta,CD14 Mono,scGen_vs_real_ctrl,0.2455,0.006557,0.5733
+scgen_shared_L2_H800_Z200,task_030,IL-1-beta,CD14 Mono,naive,0.474,0.005032,0.5876
+scgen_shared_L2_H800_Z200,task_044,IL-15,CD14 Mono,scGen,0.7195,0.00829,0.9063
+scgen_shared_L2_H800_Z200,task_044,IL-15,CD14 Mono,scGen_vs_real_ctrl,0.5869,0.009386,0.8948
+scgen_shared_L2_H800_Z200,task_044,IL-15,CD14 Mono,naive,0.4745,0.010758,0.5407
+scgen_shared_L2_H800_Z200,task_058,IL-32-beta,CD14 Mono,scGen,0.7659,0.034197,0.9103
+scgen_shared_L2_H800_Z200,task_058,IL-32-beta,CD14 Mono,scGen_vs_real_ctrl,0.6623,0.034045,0.9016
+scgen_shared_L2_H800_Z200,task_058,IL-32-beta,CD14 Mono,naive,0.504,0.039487,0.6997
+scgen_shared_L2_H800_Z200,task_072,IL-4,CD14 Mono,scGen,0.6916,0.013035,0.8596
+scgen_shared_L2_H800_Z200,task_072,IL-4,CD14 Mono,scGen_vs_real_ctrl,0.668,0.012047,0.8603
+scgen_shared_L2_H800_Z200,task_072,IL-4,CD14 Mono,naive,0.317,0.016918,0.5623
+heads_Z200_E32_fixed100_seed42,task_002,IFN-beta,CD14 Mono,naive,0.500369,0.02337,0.592221
+heads_Z200_E32_fixed100_seed42,task_002,IFN-beta,CD14 Mono,learned_global_vs_real_ctrl,0.816413,0.0159886,0.892771
+heads_Z200_E32_fixed100_seed42,task_002,IFN-beta,CD14 Mono,learned_global,0.801814,0.0162947,0.859537
+heads_Z200_E32_fixed100_seed42,task_002,IFN-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.846853,0.00949371,0.932315
+heads_Z200_E32_fixed100_seed42,task_002,IFN-beta,CD14 Mono,learned_affine,0.830486,0.0101331,0.91709
+heads_Z200_E32_fixed100_seed42,task_002,IFN-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.871532,0.00781449,0.952997
+heads_Z200_E32_fixed100_seed42,task_002,IFN-beta,CD14 Mono,learned_nonlinear,0.865094,0.00813062,0.945629
+heads_Z200_E32_fixed100_seed42,task_002,IFN-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.882735,0.00785022,0.958102
+heads_Z200_E32_fixed100_seed42,task_002,IFN-beta,CD14 Mono,learned_hybrid,0.866904,0.0084718,0.94788
+heads_Z200_E32_fixed100_seed42,task_016,IFN-gamma,CD14 Mono,naive,0.493629,0.0116452,0.662805
+heads_Z200_E32_fixed100_seed42,task_016,IFN-gamma,CD14 Mono,learned_global_vs_real_ctrl,0.819446,0.00731779,0.934332
+heads_Z200_E32_fixed100_seed42,task_016,IFN-gamma,CD14 Mono,learned_global,0.830788,0.00734084,0.930752
+heads_Z200_E32_fixed100_seed42,task_016,IFN-gamma,CD14 Mono,learned_affine_vs_real_ctrl,0.779625,0.00587705,0.910885
+heads_Z200_E32_fixed100_seed42,task_016,IFN-gamma,CD14 Mono,learned_affine,0.761856,0.00638954,0.904342
+heads_Z200_E32_fixed100_seed42,task_016,IFN-gamma,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.83982,0.00435633,0.943421
+heads_Z200_E32_fixed100_seed42,task_016,IFN-gamma,CD14 Mono,learned_nonlinear,0.833237,0.00453815,0.945798
+heads_Z200_E32_fixed100_seed42,task_016,IFN-gamma,CD14 Mono,learned_hybrid_vs_real_ctrl,0.863673,0.00379019,0.956767
+heads_Z200_E32_fixed100_seed42,task_016,IFN-gamma,CD14 Mono,learned_hybrid,0.85402,0.0040734,0.959496
+heads_Z200_E32_fixed100_seed42,task_030,IL-1-beta,CD14 Mono,naive,0.47399,0.00503163,0.587572
+heads_Z200_E32_fixed100_seed42,task_030,IL-1-beta,CD14 Mono,learned_global_vs_real_ctrl,0.623207,0.00420704,0.804276
+heads_Z200_E32_fixed100_seed42,task_030,IL-1-beta,CD14 Mono,learned_global,0.730843,0.00379095,0.845378
+heads_Z200_E32_fixed100_seed42,task_030,IL-1-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.68307,0.00433577,0.821017
+heads_Z200_E32_fixed100_seed42,task_030,IL-1-beta,CD14 Mono,learned_affine,0.683518,0.00448893,0.825787
+heads_Z200_E32_fixed100_seed42,task_030,IL-1-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.694258,0.00349263,0.797887
+heads_Z200_E32_fixed100_seed42,task_030,IL-1-beta,CD14 Mono,learned_nonlinear,0.694498,0.00357387,0.805048
+heads_Z200_E32_fixed100_seed42,task_030,IL-1-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.694437,0.00357169,0.806593
+heads_Z200_E32_fixed100_seed42,task_030,IL-1-beta,CD14 Mono,learned_hybrid,0.700858,0.00357748,0.818427
+heads_Z200_E32_fixed100_seed42,task_044,IL-15,CD14 Mono,naive,0.474513,0.0107579,0.540715
+heads_Z200_E32_fixed100_seed42,task_044,IL-15,CD14 Mono,learned_global_vs_real_ctrl,0.791424,0.00566461,0.937595
+heads_Z200_E32_fixed100_seed42,task_044,IL-15,CD14 Mono,learned_global,0.842491,0.00501313,0.933129
+heads_Z200_E32_fixed100_seed42,task_044,IL-15,CD14 Mono,learned_affine_vs_real_ctrl,0.764711,0.00646539,0.904711
+heads_Z200_E32_fixed100_seed42,task_044,IL-15,CD14 Mono,learned_affine,0.775444,0.00614822,0.89509
+heads_Z200_E32_fixed100_seed42,task_044,IL-15,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.849534,0.00430028,0.941825
+heads_Z200_E32_fixed100_seed42,task_044,IL-15,CD14 Mono,learned_nonlinear,0.861505,0.00394875,0.9471
+heads_Z200_E32_fixed100_seed42,task_044,IL-15,CD14 Mono,learned_hybrid_vs_real_ctrl,0.881424,0.00340396,0.955954
+heads_Z200_E32_fixed100_seed42,task_044,IL-15,CD14 Mono,learned_hybrid,0.8919,0.00309606,0.957816
+heads_Z200_E32_fixed100_seed42,task_058,IL-32-beta,CD14 Mono,naive,0.504023,0.0394867,0.699652
+heads_Z200_E32_fixed100_seed42,task_058,IL-32-beta,CD14 Mono,learned_global_vs_real_ctrl,0.840965,0.0206335,0.91835
+heads_Z200_E32_fixed100_seed42,task_058,IL-32-beta,CD14 Mono,learned_global,0.839036,0.0213281,0.914511
+heads_Z200_E32_fixed100_seed42,task_058,IL-32-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.809314,0.016641,0.906595
+heads_Z200_E32_fixed100_seed42,task_058,IL-32-beta,CD14 Mono,learned_affine,0.791264,0.0179594,0.900836
+heads_Z200_E32_fixed100_seed42,task_058,IL-32-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.870373,0.0116484,0.931996
+heads_Z200_E32_fixed100_seed42,task_058,IL-32-beta,CD14 Mono,learned_nonlinear,0.861997,0.0123809,0.929903
+heads_Z200_E32_fixed100_seed42,task_058,IL-32-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.794159,0.0180891,0.885735
+heads_Z200_E32_fixed100_seed42,task_058,IL-32-beta,CD14 Mono,learned_hybrid,0.782095,0.0189647,0.879713
+heads_Z200_E32_fixed100_seed42,task_072,IL-4,CD14 Mono,naive,0.316989,0.0169181,0.562284
+heads_Z200_E32_fixed100_seed42,task_072,IL-4,CD14 Mono,learned_global_vs_real_ctrl,0.747593,0.00986263,0.875904
+heads_Z200_E32_fixed100_seed42,task_072,IL-4,CD14 Mono,learned_global,0.719378,0.0110449,0.86199
+heads_Z200_E32_fixed100_seed42,task_072,IL-4,CD14 Mono,learned_affine_vs_real_ctrl,0.577266,0.0127849,0.767224
+heads_Z200_E32_fixed100_seed42,task_072,IL-4,CD14 Mono,learned_affine,0.516473,0.014203,0.726638
+heads_Z200_E32_fixed100_seed42,task_072,IL-4,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.744046,0.0084724,0.874448
+heads_Z200_E32_fixed100_seed42,task_072,IL-4,CD14 Mono,learned_nonlinear,0.717412,0.00921807,0.866452
+heads_Z200_E32_fixed100_seed42,task_072,IL-4,CD14 Mono,learned_hybrid_vs_real_ctrl,0.763223,0.00844535,0.873003
+heads_Z200_E32_fixed100_seed42,task_072,IL-4,CD14 Mono,learned_hybrid,0.741244,0.00937078,0.862863
+heads_Z200_E32_fixed100_seed43,task_002,IFN-beta,CD14 Mono,naive,0.500369,0.02337,0.592221
+heads_Z200_E32_fixed100_seed43,task_002,IFN-beta,CD14 Mono,learned_global_vs_real_ctrl,0.813027,0.0161697,0.890295
+heads_Z200_E32_fixed100_seed43,task_002,IFN-beta,CD14 Mono,learned_global,0.797548,0.016484,0.856326
+heads_Z200_E32_fixed100_seed43,task_002,IFN-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.794963,0.0122447,0.886923
+heads_Z200_E32_fixed100_seed43,task_002,IFN-beta,CD14 Mono,learned_affine,0.76757,0.0131648,0.863501
+heads_Z200_E32_fixed100_seed43,task_002,IFN-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.881848,0.00767777,0.95893
+heads_Z200_E32_fixed100_seed43,task_002,IFN-beta,CD14 Mono,learned_nonlinear,0.886398,0.00757281,0.951546
+heads_Z200_E32_fixed100_seed43,task_002,IFN-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.910293,0.00730634,0.972257
+heads_Z200_E32_fixed100_seed43,task_002,IFN-beta,CD14 Mono,learned_hybrid,0.910949,0.00737621,0.964837
+heads_Z200_E32_fixed100_seed43,task_016,IFN-gamma,CD14 Mono,naive,0.493629,0.0116452,0.662805
+heads_Z200_E32_fixed100_seed43,task_016,IFN-gamma,CD14 Mono,learned_global_vs_real_ctrl,0.822393,0.0073134,0.936256
+heads_Z200_E32_fixed100_seed43,task_016,IFN-gamma,CD14 Mono,learned_global,0.83273,0.00734513,0.933179
+heads_Z200_E32_fixed100_seed43,task_016,IFN-gamma,CD14 Mono,learned_affine_vs_real_ctrl,0.751796,0.00644116,0.888626
+heads_Z200_E32_fixed100_seed43,task_016,IFN-gamma,CD14 Mono,learned_affine,0.720571,0.00720334,0.873124
+heads_Z200_E32_fixed100_seed43,task_016,IFN-gamma,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.861279,0.00415189,0.95357
+heads_Z200_E32_fixed100_seed43,task_016,IFN-gamma,CD14 Mono,learned_nonlinear,0.850018,0.00439289,0.954909
+heads_Z200_E32_fixed100_seed43,task_016,IFN-gamma,CD14 Mono,learned_hybrid_vs_real_ctrl,0.871693,0.00383501,0.958704
+heads_Z200_E32_fixed100_seed43,task_016,IFN-gamma,CD14 Mono,learned_hybrid,0.869776,0.00392042,0.963014
+heads_Z200_E32_fixed100_seed43,task_030,IL-1-beta,CD14 Mono,naive,0.47399,0.00503163,0.587572
+heads_Z200_E32_fixed100_seed43,task_030,IL-1-beta,CD14 Mono,learned_global_vs_real_ctrl,0.620977,0.00422011,0.804221
+heads_Z200_E32_fixed100_seed43,task_030,IL-1-beta,CD14 Mono,learned_global,0.726848,0.00380809,0.8437
+heads_Z200_E32_fixed100_seed43,task_030,IL-1-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.633621,0.00433663,0.803749
+heads_Z200_E32_fixed100_seed43,task_030,IL-1-beta,CD14 Mono,learned_affine,0.611203,0.00488168,0.791053
+heads_Z200_E32_fixed100_seed43,task_030,IL-1-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.630802,0.00390022,0.763287
+heads_Z200_E32_fixed100_seed43,task_030,IL-1-beta,CD14 Mono,learned_nonlinear,0.657656,0.00371424,0.785285
+heads_Z200_E32_fixed100_seed43,task_030,IL-1-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.735273,0.00300102,0.840316
+heads_Z200_E32_fixed100_seed43,task_030,IL-1-beta,CD14 Mono,learned_hybrid,0.726757,0.00308998,0.847783
+heads_Z200_E32_fixed100_seed43,task_044,IL-15,CD14 Mono,naive,0.474513,0.0107579,0.540715
+heads_Z200_E32_fixed100_seed43,task_044,IL-15,CD14 Mono,learned_global_vs_real_ctrl,0.797744,0.00551895,0.940604
+heads_Z200_E32_fixed100_seed43,task_044,IL-15,CD14 Mono,learned_global,0.847185,0.0048769,0.936392
+heads_Z200_E32_fixed100_seed43,task_044,IL-15,CD14 Mono,learned_affine_vs_real_ctrl,0.781413,0.00568526,0.901363
+heads_Z200_E32_fixed100_seed43,task_044,IL-15,CD14 Mono,learned_affine,0.78584,0.00559949,0.886125
+heads_Z200_E32_fixed100_seed43,task_044,IL-15,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.864869,0.00350574,0.949878
+heads_Z200_E32_fixed100_seed43,task_044,IL-15,CD14 Mono,learned_nonlinear,0.875326,0.00325753,0.953577
+heads_Z200_E32_fixed100_seed43,task_044,IL-15,CD14 Mono,learned_hybrid_vs_real_ctrl,0.871931,0.00338676,0.954033
+heads_Z200_E32_fixed100_seed43,task_044,IL-15,CD14 Mono,learned_hybrid,0.886635,0.00298868,0.955843
+heads_Z200_E32_fixed100_seed43,task_058,IL-32-beta,CD14 Mono,naive,0.504023,0.0394867,0.699652
+heads_Z200_E32_fixed100_seed43,task_058,IL-32-beta,CD14 Mono,learned_global_vs_real_ctrl,0.839428,0.0206595,0.917567
+heads_Z200_E32_fixed100_seed43,task_058,IL-32-beta,CD14 Mono,learned_global,0.836062,0.0213845,0.913474
+heads_Z200_E32_fixed100_seed43,task_058,IL-32-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.79169,0.0194947,0.906493
+heads_Z200_E32_fixed100_seed43,task_058,IL-32-beta,CD14 Mono,learned_affine,0.761336,0.0212064,0.898329
+heads_Z200_E32_fixed100_seed43,task_058,IL-32-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.853799,0.0143669,0.928126
+heads_Z200_E32_fixed100_seed43,task_058,IL-32-beta,CD14 Mono,learned_nonlinear,0.839443,0.0154018,0.923758
+heads_Z200_E32_fixed100_seed43,task_058,IL-32-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.808467,0.0175801,0.894765
+heads_Z200_E32_fixed100_seed43,task_058,IL-32-beta,CD14 Mono,learned_hybrid,0.794059,0.0185795,0.888801
+heads_Z200_E32_fixed100_seed43,task_072,IL-4,CD14 Mono,naive,0.316989,0.0169181,0.562284
+heads_Z200_E32_fixed100_seed43,task_072,IL-4,CD14 Mono,learned_global_vs_real_ctrl,0.745252,0.00987823,0.875048
+heads_Z200_E32_fixed100_seed43,task_072,IL-4,CD14 Mono,learned_global,0.718158,0.011044,0.861438
+heads_Z200_E32_fixed100_seed43,task_072,IL-4,CD14 Mono,learned_affine_vs_real_ctrl,0.608221,0.0119256,0.782514
+heads_Z200_E32_fixed100_seed43,task_072,IL-4,CD14 Mono,learned_affine,0.536015,0.0136596,0.738787
+heads_Z200_E32_fixed100_seed43,task_072,IL-4,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.670204,0.0108086,0.810478
+heads_Z200_E32_fixed100_seed43,task_072,IL-4,CD14 Mono,learned_nonlinear,0.649226,0.0116911,0.791976
+heads_Z200_E32_fixed100_seed43,task_072,IL-4,CD14 Mono,learned_hybrid_vs_real_ctrl,0.772574,0.00866609,0.881779
+heads_Z200_E32_fixed100_seed43,task_072,IL-4,CD14 Mono,learned_hybrid,0.750434,0.00970115,0.871472
+heads_Z200_E32_fixed100_seed44,task_002,IFN-beta,CD14 Mono,naive,0.500369,0.02337,0.592221
+heads_Z200_E32_fixed100_seed44,task_002,IFN-beta,CD14 Mono,learned_global_vs_real_ctrl,0.816974,0.0160586,0.892584
+heads_Z200_E32_fixed100_seed44,task_002,IFN-beta,CD14 Mono,learned_global,0.800163,0.0163884,0.858876
+heads_Z200_E32_fixed100_seed44,task_002,IFN-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.843355,0.00911408,0.9381
+heads_Z200_E32_fixed100_seed44,task_002,IFN-beta,CD14 Mono,learned_affine,0.824154,0.0100163,0.924827
+heads_Z200_E32_fixed100_seed44,task_002,IFN-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.889044,0.00715325,0.961112
+heads_Z200_E32_fixed100_seed44,task_002,IFN-beta,CD14 Mono,learned_nonlinear,0.882906,0.00744468,0.953396
+heads_Z200_E32_fixed100_seed44,task_002,IFN-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.897006,0.00679521,0.964439
+heads_Z200_E32_fixed100_seed44,task_002,IFN-beta,CD14 Mono,learned_hybrid,0.894326,0.00695429,0.958111
+heads_Z200_E32_fixed100_seed44,task_016,IFN-gamma,CD14 Mono,naive,0.493629,0.0116452,0.662805
+heads_Z200_E32_fixed100_seed44,task_016,IFN-gamma,CD14 Mono,learned_global_vs_real_ctrl,0.822429,0.00722892,0.935683
+heads_Z200_E32_fixed100_seed44,task_016,IFN-gamma,CD14 Mono,learned_global,0.832541,0.00725824,0.932263
+heads_Z200_E32_fixed100_seed44,task_016,IFN-gamma,CD14 Mono,learned_affine_vs_real_ctrl,0.755534,0.00719193,0.910025
+heads_Z200_E32_fixed100_seed44,task_016,IFN-gamma,CD14 Mono,learned_affine,0.732254,0.00809947,0.902366
+heads_Z200_E32_fixed100_seed44,task_016,IFN-gamma,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.844963,0.00448662,0.94355
+heads_Z200_E32_fixed100_seed44,task_016,IFN-gamma,CD14 Mono,learned_nonlinear,0.841423,0.00459382,0.945405
+heads_Z200_E32_fixed100_seed44,task_016,IFN-gamma,CD14 Mono,learned_hybrid_vs_real_ctrl,0.85836,0.00395434,0.952702
+heads_Z200_E32_fixed100_seed44,task_016,IFN-gamma,CD14 Mono,learned_hybrid,0.861664,0.00392252,0.956727
+heads_Z200_E32_fixed100_seed44,task_030,IL-1-beta,CD14 Mono,naive,0.47399,0.00503163,0.587572
+heads_Z200_E32_fixed100_seed44,task_030,IL-1-beta,CD14 Mono,learned_global_vs_real_ctrl,0.616717,0.00425793,0.802901
+heads_Z200_E32_fixed100_seed44,task_030,IL-1-beta,CD14 Mono,learned_global,0.72698,0.00384021,0.844209
+heads_Z200_E32_fixed100_seed44,task_030,IL-1-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.678763,0.00585917,0.825369
+heads_Z200_E32_fixed100_seed44,task_030,IL-1-beta,CD14 Mono,learned_affine,0.668166,0.00646749,0.824392
+heads_Z200_E32_fixed100_seed44,task_030,IL-1-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.493333,0.00488049,0.667262
+heads_Z200_E32_fixed100_seed44,task_030,IL-1-beta,CD14 Mono,learned_nonlinear,0.577473,0.00448055,0.717819
+heads_Z200_E32_fixed100_seed44,task_030,IL-1-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.738656,0.00298445,0.84021
+heads_Z200_E32_fixed100_seed44,task_030,IL-1-beta,CD14 Mono,learned_hybrid,0.74748,0.00291452,0.85047
+heads_Z200_E32_fixed100_seed44,task_044,IL-15,CD14 Mono,naive,0.474513,0.0107579,0.540715
+heads_Z200_E32_fixed100_seed44,task_044,IL-15,CD14 Mono,learned_global_vs_real_ctrl,0.798533,0.00552633,0.939524
+heads_Z200_E32_fixed100_seed44,task_044,IL-15,CD14 Mono,learned_global,0.846549,0.00490752,0.934511
+heads_Z200_E32_fixed100_seed44,task_044,IL-15,CD14 Mono,learned_affine_vs_real_ctrl,0.77289,0.00706364,0.906432
+heads_Z200_E32_fixed100_seed44,task_044,IL-15,CD14 Mono,learned_affine,0.777827,0.00694877,0.895566
+heads_Z200_E32_fixed100_seed44,task_044,IL-15,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.824424,0.00449235,0.948523
+heads_Z200_E32_fixed100_seed44,task_044,IL-15,CD14 Mono,learned_nonlinear,0.864479,0.00349836,0.955587
+heads_Z200_E32_fixed100_seed44,task_044,IL-15,CD14 Mono,learned_hybrid_vs_real_ctrl,0.872186,0.00331918,0.95749
+heads_Z200_E32_fixed100_seed44,task_044,IL-15,CD14 Mono,learned_hybrid,0.893457,0.00283145,0.95696
+heads_Z200_E32_fixed100_seed44,task_058,IL-32-beta,CD14 Mono,naive,0.504023,0.0394867,0.699652
+heads_Z200_E32_fixed100_seed44,task_058,IL-32-beta,CD14 Mono,learned_global_vs_real_ctrl,0.838883,0.0207794,0.917613
+heads_Z200_E32_fixed100_seed44,task_058,IL-32-beta,CD14 Mono,learned_global,0.834967,0.02152,0.913312
+heads_Z200_E32_fixed100_seed44,task_058,IL-32-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.787931,0.0186836,0.901161
+heads_Z200_E32_fixed100_seed44,task_058,IL-32-beta,CD14 Mono,learned_affine,0.765287,0.0207328,0.894485
+heads_Z200_E32_fixed100_seed44,task_058,IL-32-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.80214,0.0223151,0.892241
+heads_Z200_E32_fixed100_seed44,task_058,IL-32-beta,CD14 Mono,learned_nonlinear,0.802948,0.0229037,0.886129
+heads_Z200_E32_fixed100_seed44,task_058,IL-32-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.827866,0.0165176,0.906511
+heads_Z200_E32_fixed100_seed44,task_058,IL-32-beta,CD14 Mono,learned_hybrid,0.816246,0.0173919,0.901089
+heads_Z200_E32_fixed100_seed44,task_072,IL-4,CD14 Mono,naive,0.316989,0.0169181,0.562284
+heads_Z200_E32_fixed100_seed44,task_072,IL-4,CD14 Mono,learned_global_vs_real_ctrl,0.747427,0.00988128,0.876698
+heads_Z200_E32_fixed100_seed44,task_072,IL-4,CD14 Mono,learned_global,0.719534,0.0110639,0.862961
+heads_Z200_E32_fixed100_seed44,task_072,IL-4,CD14 Mono,learned_affine_vs_real_ctrl,0.371149,0.0179165,0.594628
+heads_Z200_E32_fixed100_seed44,task_072,IL-4,CD14 Mono,learned_affine,0.285869,0.0200104,0.506124
+heads_Z200_E32_fixed100_seed44,task_072,IL-4,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.765095,0.0079734,0.879584
+heads_Z200_E32_fixed100_seed44,task_072,IL-4,CD14 Mono,learned_nonlinear,0.763295,0.00839621,0.876304
+heads_Z200_E32_fixed100_seed44,task_072,IL-4,CD14 Mono,learned_hybrid_vs_real_ctrl,0.782911,0.00848025,0.89736
+heads_Z200_E32_fixed100_seed44,task_072,IL-4,CD14 Mono,learned_hybrid,0.782244,0.00929736,0.893473
+heads_Z200_E32_srcval_seed42,task_002,IFN-beta,CD14 Mono,naive,0.500369,0.02337,0.592221
+heads_Z200_E32_srcval_seed42,task_002,IFN-beta,CD14 Mono,learned_global_vs_real_ctrl,0.752144,0.0178639,0.865259
+heads_Z200_E32_srcval_seed42,task_002,IFN-beta,CD14 Mono,learned_global,0.750605,0.01802,0.830286
+heads_Z200_E32_srcval_seed42,task_002,IFN-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.837413,0.0123436,0.925896
+heads_Z200_E32_srcval_seed42,task_002,IFN-beta,CD14 Mono,learned_affine,0.807125,0.013094,0.905337
+heads_Z200_E32_srcval_seed42,task_002,IFN-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.866601,0.00970702,0.950847
+heads_Z200_E32_srcval_seed42,task_002,IFN-beta,CD14 Mono,learned_nonlinear,0.832775,0.0107731,0.93348
+heads_Z200_E32_srcval_seed42,task_002,IFN-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.871977,0.00809717,0.953234
+heads_Z200_E32_srcval_seed42,task_002,IFN-beta,CD14 Mono,learned_hybrid,0.851536,0.00894135,0.941946
+heads_Z200_E32_srcval_seed42,task_016,IFN-gamma,CD14 Mono,naive,0.493629,0.0116452,0.662805
+heads_Z200_E32_srcval_seed42,task_016,IFN-gamma,CD14 Mono,learned_global_vs_real_ctrl,0.742958,0.00908721,0.911093
+heads_Z200_E32_srcval_seed42,task_016,IFN-gamma,CD14 Mono,learned_global,0.77898,0.00903592,0.896913
+heads_Z200_E32_srcval_seed42,task_016,IFN-gamma,CD14 Mono,learned_affine_vs_real_ctrl,0.722411,0.00730037,0.897396
+heads_Z200_E32_srcval_seed42,task_016,IFN-gamma,CD14 Mono,learned_affine,0.688839,0.00786989,0.882489
+heads_Z200_E32_srcval_seed42,task_016,IFN-gamma,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.782605,0.00599336,0.940159
+heads_Z200_E32_srcval_seed42,task_016,IFN-gamma,CD14 Mono,learned_nonlinear,0.75152,0.00658062,0.936496
+heads_Z200_E32_srcval_seed42,task_016,IFN-gamma,CD14 Mono,learned_hybrid_vs_real_ctrl,0.866377,0.0037123,0.959299
+heads_Z200_E32_srcval_seed42,task_016,IFN-gamma,CD14 Mono,learned_hybrid,0.851857,0.0041268,0.959379
+heads_Z200_E32_srcval_seed42,task_030,IL-1-beta,CD14 Mono,naive,0.47399,0.00503163,0.587572
+heads_Z200_E32_srcval_seed42,task_030,IL-1-beta,CD14 Mono,learned_global_vs_real_ctrl,0.55227,0.00461852,0.761902
+heads_Z200_E32_srcval_seed42,task_030,IL-1-beta,CD14 Mono,learned_global,0.715358,0.00408255,0.824064
+heads_Z200_E32_srcval_seed42,task_030,IL-1-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.573874,0.00468921,0.75632
+heads_Z200_E32_srcval_seed42,task_030,IL-1-beta,CD14 Mono,learned_affine,0.576488,0.00478764,0.764789
+heads_Z200_E32_srcval_seed42,task_030,IL-1-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.419191,0.0117027,0.543981
+heads_Z200_E32_srcval_seed42,task_030,IL-1-beta,CD14 Mono,learned_nonlinear,0.431588,0.0115695,0.55584
+heads_Z200_E32_srcval_seed42,task_030,IL-1-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.66099,0.00385349,0.781031
+heads_Z200_E32_srcval_seed42,task_030,IL-1-beta,CD14 Mono,learned_hybrid,0.680786,0.00366649,0.79324
+heads_Z200_E32_srcval_seed42,task_044,IL-15,CD14 Mono,naive,0.474513,0.0107579,0.540715
+heads_Z200_E32_srcval_seed42,task_044,IL-15,CD14 Mono,learned_global_vs_real_ctrl,0.74444,0.00671723,0.914104
+heads_Z200_E32_srcval_seed42,task_044,IL-15,CD14 Mono,learned_global,0.806181,0.00603311,0.905679
+heads_Z200_E32_srcval_seed42,task_044,IL-15,CD14 Mono,learned_affine_vs_real_ctrl,0.783992,0.00540899,0.912813
+heads_Z200_E32_srcval_seed42,task_044,IL-15,CD14 Mono,learned_affine,0.79096,0.00528887,0.899781
+heads_Z200_E32_srcval_seed42,task_044,IL-15,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.835096,0.00465022,0.933287
+heads_Z200_E32_srcval_seed42,task_044,IL-15,CD14 Mono,learned_nonlinear,0.831521,0.00483548,0.927428
+heads_Z200_E32_srcval_seed42,task_044,IL-15,CD14 Mono,learned_hybrid_vs_real_ctrl,0.855765,0.0043324,0.947677
+heads_Z200_E32_srcval_seed42,task_044,IL-15,CD14 Mono,learned_hybrid,0.863789,0.00410343,0.948337
+heads_Z200_E32_srcval_seed42,task_058,IL-32-beta,CD14 Mono,naive,0.504023,0.0394867,0.699652
+heads_Z200_E32_srcval_seed42,task_058,IL-32-beta,CD14 Mono,learned_global_vs_real_ctrl,0.816591,0.0257591,0.913743
+heads_Z200_E32_srcval_seed42,task_058,IL-32-beta,CD14 Mono,learned_global,0.833144,0.0263476,0.910981
+heads_Z200_E32_srcval_seed42,task_058,IL-32-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.765776,0.0233321,0.889335
+heads_Z200_E32_srcval_seed42,task_058,IL-32-beta,CD14 Mono,learned_affine,0.74089,0.0246005,0.879146
+heads_Z200_E32_srcval_seed42,task_058,IL-32-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.826723,0.0157292,0.906977
+heads_Z200_E32_srcval_seed42,task_058,IL-32-beta,CD14 Mono,learned_nonlinear,0.817205,0.0165707,0.904335
+heads_Z200_E32_srcval_seed42,task_058,IL-32-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.785781,0.0192258,0.887437
+heads_Z200_E32_srcval_seed42,task_058,IL-32-beta,CD14 Mono,learned_hybrid,0.768654,0.0203508,0.880503
+heads_Z200_E32_srcval_seed42,task_072,IL-4,CD14 Mono,naive,0.316989,0.0169181,0.562284
+heads_Z200_E32_srcval_seed42,task_072,IL-4,CD14 Mono,learned_global_vs_real_ctrl,0.751064,0.0100254,0.880412
+heads_Z200_E32_srcval_seed42,task_072,IL-4,CD14 Mono,learned_global,0.741929,0.011109,0.870587
+heads_Z200_E32_srcval_seed42,task_072,IL-4,CD14 Mono,learned_affine_vs_real_ctrl,0.570411,0.0128155,0.780339
+heads_Z200_E32_srcval_seed42,task_072,IL-4,CD14 Mono,learned_affine,0.482268,0.0145945,0.733098
+heads_Z200_E32_srcval_seed42,task_072,IL-4,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.76039,0.00895496,0.882172
+heads_Z200_E32_srcval_seed42,task_072,IL-4,CD14 Mono,learned_nonlinear,0.749235,0.00889776,0.878072
+heads_Z200_E32_srcval_seed42,task_072,IL-4,CD14 Mono,learned_hybrid_vs_real_ctrl,0.753076,0.00950073,0.872181
+heads_Z200_E32_srcval_seed42,task_072,IL-4,CD14 Mono,learned_hybrid,0.720393,0.0106932,0.857188
+heads_Z200_E32_srcval_seed43,task_002,IFN-beta,CD14 Mono,naive,0.500369,0.02337,0.592221
+heads_Z200_E32_srcval_seed43,task_002,IFN-beta,CD14 Mono,learned_global_vs_real_ctrl,0.744122,0.018046,0.859967
+heads_Z200_E32_srcval_seed43,task_002,IFN-beta,CD14 Mono,learned_global,0.740185,0.0182263,0.824016
+heads_Z200_E32_srcval_seed43,task_002,IFN-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.786034,0.0143762,0.901017
+heads_Z200_E32_srcval_seed43,task_002,IFN-beta,CD14 Mono,learned_affine,0.749855,0.0152318,0.876631
+heads_Z200_E32_srcval_seed43,task_002,IFN-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.846169,0.0102315,0.941594
+heads_Z200_E32_srcval_seed43,task_002,IFN-beta,CD14 Mono,learned_nonlinear,0.834125,0.0106871,0.931521
+heads_Z200_E32_srcval_seed43,task_002,IFN-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.878038,0.00792627,0.958512
+heads_Z200_E32_srcval_seed43,task_002,IFN-beta,CD14 Mono,learned_hybrid,0.85636,0.00879482,0.947628
+heads_Z200_E32_srcval_seed43,task_016,IFN-gamma,CD14 Mono,naive,0.493629,0.0116452,0.662805
+heads_Z200_E32_srcval_seed43,task_016,IFN-gamma,CD14 Mono,learned_global_vs_real_ctrl,0.746572,0.00907293,0.91486
+heads_Z200_E32_srcval_seed43,task_016,IFN-gamma,CD14 Mono,learned_global,0.781322,0.00903027,0.90108
+heads_Z200_E32_srcval_seed43,task_016,IFN-gamma,CD14 Mono,learned_affine_vs_real_ctrl,0.729663,0.00722206,0.904948
+heads_Z200_E32_srcval_seed43,task_016,IFN-gamma,CD14 Mono,learned_affine,0.693104,0.00782024,0.893675
+heads_Z200_E32_srcval_seed43,task_016,IFN-gamma,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.851886,0.00444865,0.948276
+heads_Z200_E32_srcval_seed43,task_016,IFN-gamma,CD14 Mono,learned_nonlinear,0.847931,0.00457498,0.951933
+heads_Z200_E32_srcval_seed43,task_016,IFN-gamma,CD14 Mono,learned_hybrid_vs_real_ctrl,0.855533,0.00422455,0.954794
+heads_Z200_E32_srcval_seed43,task_016,IFN-gamma,CD14 Mono,learned_hybrid,0.838674,0.00458952,0.954444
+heads_Z200_E32_srcval_seed43,task_030,IL-1-beta,CD14 Mono,naive,0.47399,0.00503163,0.587572
+heads_Z200_E32_srcval_seed43,task_030,IL-1-beta,CD14 Mono,learned_global_vs_real_ctrl,0.559903,0.00456948,0.771145
+heads_Z200_E32_srcval_seed43,task_030,IL-1-beta,CD14 Mono,learned_global,0.719179,0.00403504,0.831182
+heads_Z200_E32_srcval_seed43,task_030,IL-1-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.649663,0.00390401,0.798464
+heads_Z200_E32_srcval_seed43,task_030,IL-1-beta,CD14 Mono,learned_affine,0.649894,0.00399648,0.81016
+heads_Z200_E32_srcval_seed43,task_030,IL-1-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.580657,0.00449263,0.726272
+heads_Z200_E32_srcval_seed43,task_030,IL-1-beta,CD14 Mono,learned_nonlinear,0.613872,0.00419553,0.74964
+heads_Z200_E32_srcval_seed43,task_030,IL-1-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.713556,0.00345035,0.831172
+heads_Z200_E32_srcval_seed43,task_030,IL-1-beta,CD14 Mono,learned_hybrid,0.734172,0.00330242,0.845813
+heads_Z200_E32_srcval_seed43,task_044,IL-15,CD14 Mono,naive,0.474513,0.0107579,0.540715
+heads_Z200_E32_srcval_seed43,task_044,IL-15,CD14 Mono,learned_global_vs_real_ctrl,0.761008,0.00644821,0.923902
+heads_Z200_E32_srcval_seed43,task_044,IL-15,CD14 Mono,learned_global,0.820641,0.00578779,0.916991
+heads_Z200_E32_srcval_seed43,task_044,IL-15,CD14 Mono,learned_affine_vs_real_ctrl,0.825016,0.00451797,0.94196
+heads_Z200_E32_srcval_seed43,task_044,IL-15,CD14 Mono,learned_affine,0.828641,0.00445734,0.934515
+heads_Z200_E32_srcval_seed43,task_044,IL-15,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.847579,0.00430597,0.946618
+heads_Z200_E32_srcval_seed43,task_044,IL-15,CD14 Mono,learned_nonlinear,0.865684,0.00376959,0.953794
+heads_Z200_E32_srcval_seed43,task_044,IL-15,CD14 Mono,learned_hybrid_vs_real_ctrl,0.871058,0.00342942,0.95685
+heads_Z200_E32_srcval_seed43,task_044,IL-15,CD14 Mono,learned_hybrid,0.880548,0.00319763,0.956968
+heads_Z200_E32_srcval_seed43,task_058,IL-32-beta,CD14 Mono,naive,0.504023,0.0394867,0.699652
+heads_Z200_E32_srcval_seed43,task_058,IL-32-beta,CD14 Mono,learned_global_vs_real_ctrl,0.818639,0.024655,0.912723
+heads_Z200_E32_srcval_seed43,task_058,IL-32-beta,CD14 Mono,learned_global,0.831848,0.0252227,0.910053
+heads_Z200_E32_srcval_seed43,task_058,IL-32-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.765288,0.0228431,0.879733
+heads_Z200_E32_srcval_seed43,task_058,IL-32-beta,CD14 Mono,learned_affine,0.744678,0.023995,0.871258
+heads_Z200_E32_srcval_seed43,task_058,IL-32-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.871092,0.0122689,0.934563
+heads_Z200_E32_srcval_seed43,task_058,IL-32-beta,CD14 Mono,learned_nonlinear,0.858906,0.0132328,0.931872
+heads_Z200_E32_srcval_seed43,task_058,IL-32-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.837933,0.0153341,0.912433
+heads_Z200_E32_srcval_seed43,task_058,IL-32-beta,CD14 Mono,learned_hybrid,0.824407,0.0163152,0.908022
+heads_Z200_E32_srcval_seed43,task_072,IL-4,CD14 Mono,naive,0.316989,0.0169181,0.562284
+heads_Z200_E32_srcval_seed43,task_072,IL-4,CD14 Mono,learned_global_vs_real_ctrl,0.754104,0.0099894,0.882413
+heads_Z200_E32_srcval_seed43,task_072,IL-4,CD14 Mono,learned_global,0.750806,0.0110392,0.873578
+heads_Z200_E32_srcval_seed43,task_072,IL-4,CD14 Mono,learned_affine_vs_real_ctrl,0.582631,0.0125087,0.788691
+heads_Z200_E32_srcval_seed43,task_072,IL-4,CD14 Mono,learned_affine,0.501382,0.0142499,0.743511
+heads_Z200_E32_srcval_seed43,task_072,IL-4,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.744604,0.0086039,0.873539
+heads_Z200_E32_srcval_seed43,task_072,IL-4,CD14 Mono,learned_nonlinear,0.702866,0.00977939,0.860217
+heads_Z200_E32_srcval_seed43,task_072,IL-4,CD14 Mono,learned_hybrid_vs_real_ctrl,0.791939,0.00806846,0.892726
+heads_Z200_E32_srcval_seed43,task_072,IL-4,CD14 Mono,learned_hybrid,0.780184,0.00895302,0.883529
+heads_Z200_E32_srcval_seed44,task_002,IFN-beta,CD14 Mono,naive,0.500369,0.02337,0.592221
+heads_Z200_E32_srcval_seed44,task_002,IFN-beta,CD14 Mono,learned_global_vs_real_ctrl,0.769026,0.0173846,0.872237
+heads_Z200_E32_srcval_seed44,task_002,IFN-beta,CD14 Mono,learned_global,0.763528,0.0175853,0.837483
+heads_Z200_E32_srcval_seed44,task_002,IFN-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.801252,0.0129995,0.907331
+heads_Z200_E32_srcval_seed44,task_002,IFN-beta,CD14 Mono,learned_affine,0.760733,0.0141025,0.882903
+heads_Z200_E32_srcval_seed44,task_002,IFN-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.91912,0.00659374,0.971373
+heads_Z200_E32_srcval_seed44,task_002,IFN-beta,CD14 Mono,learned_nonlinear,0.9123,0.00689231,0.962418
+heads_Z200_E32_srcval_seed44,task_002,IFN-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.863806,0.00870422,0.948768
+heads_Z200_E32_srcval_seed44,task_002,IFN-beta,CD14 Mono,learned_hybrid,0.842601,0.00953983,0.936752
+heads_Z200_E32_srcval_seed44,task_016,IFN-gamma,CD14 Mono,naive,0.493629,0.0116452,0.662805
+heads_Z200_E32_srcval_seed44,task_016,IFN-gamma,CD14 Mono,learned_global_vs_real_ctrl,0.766872,0.0087078,0.920404
+heads_Z200_E32_srcval_seed44,task_016,IFN-gamma,CD14 Mono,learned_global,0.793026,0.00869108,0.907396
+heads_Z200_E32_srcval_seed44,task_016,IFN-gamma,CD14 Mono,learned_affine_vs_real_ctrl,0.681362,0.00793778,0.882912
+heads_Z200_E32_srcval_seed44,task_016,IFN-gamma,CD14 Mono,learned_affine,0.640175,0.00889987,0.863895
+heads_Z200_E32_srcval_seed44,task_016,IFN-gamma,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.875798,0.00450389,0.959192
+heads_Z200_E32_srcval_seed44,task_016,IFN-gamma,CD14 Mono,learned_nonlinear,0.865935,0.00470138,0.958304
+heads_Z200_E32_srcval_seed44,task_016,IFN-gamma,CD14 Mono,learned_hybrid_vs_real_ctrl,0.873063,0.00367377,0.963229
+heads_Z200_E32_srcval_seed44,task_016,IFN-gamma,CD14 Mono,learned_hybrid,0.854622,0.00410521,0.962437
+heads_Z200_E32_srcval_seed44,task_030,IL-1-beta,CD14 Mono,naive,0.47399,0.00503163,0.587572
+heads_Z200_E32_srcval_seed44,task_030,IL-1-beta,CD14 Mono,learned_global_vs_real_ctrl,0.578974,0.00447066,0.782185
+heads_Z200_E32_srcval_seed44,task_030,IL-1-beta,CD14 Mono,learned_global,0.727022,0.00396242,0.836088
+heads_Z200_E32_srcval_seed44,task_030,IL-1-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.661214,0.00426227,0.783596
+heads_Z200_E32_srcval_seed44,task_030,IL-1-beta,CD14 Mono,learned_affine,0.644597,0.00474018,0.782917
+heads_Z200_E32_srcval_seed44,task_030,IL-1-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.609692,0.00411564,0.753143
+heads_Z200_E32_srcval_seed44,task_030,IL-1-beta,CD14 Mono,learned_nonlinear,0.66888,0.0037901,0.785513
+heads_Z200_E32_srcval_seed44,task_030,IL-1-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.693471,0.0033491,0.804222
+heads_Z200_E32_srcval_seed44,task_030,IL-1-beta,CD14 Mono,learned_hybrid,0.707145,0.00324709,0.815654
+heads_Z200_E32_srcval_seed44,task_044,IL-15,CD14 Mono,naive,0.474513,0.0107579,0.540715
+heads_Z200_E32_srcval_seed44,task_044,IL-15,CD14 Mono,learned_global_vs_real_ctrl,0.76962,0.0062241,0.927708
+heads_Z200_E32_srcval_seed44,task_044,IL-15,CD14 Mono,learned_global,0.826003,0.0055713,0.920846
+heads_Z200_E32_srcval_seed44,task_044,IL-15,CD14 Mono,learned_affine_vs_real_ctrl,0.770139,0.00565447,0.904826
+heads_Z200_E32_srcval_seed44,task_044,IL-15,CD14 Mono,learned_affine,0.764279,0.00582014,0.888134
+heads_Z200_E32_srcval_seed44,task_044,IL-15,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.871481,0.00334795,0.960691
+heads_Z200_E32_srcval_seed44,task_044,IL-15,CD14 Mono,learned_nonlinear,0.891405,0.00291537,0.963471
+heads_Z200_E32_srcval_seed44,task_044,IL-15,CD14 Mono,learned_hybrid_vs_real_ctrl,0.85948,0.00368966,0.953512
+heads_Z200_E32_srcval_seed44,task_044,IL-15,CD14 Mono,learned_hybrid,0.871726,0.0033847,0.951801
+heads_Z200_E32_srcval_seed44,task_058,IL-32-beta,CD14 Mono,naive,0.504023,0.0394867,0.699652
+heads_Z200_E32_srcval_seed44,task_058,IL-32-beta,CD14 Mono,learned_global_vs_real_ctrl,0.823331,0.0234401,0.911759
+heads_Z200_E32_srcval_seed44,task_058,IL-32-beta,CD14 Mono,learned_global,0.828306,0.0240807,0.908058
+heads_Z200_E32_srcval_seed44,task_058,IL-32-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.75462,0.0209465,0.874105
+heads_Z200_E32_srcval_seed44,task_058,IL-32-beta,CD14 Mono,learned_affine,0.727321,0.0226599,0.86363
+heads_Z200_E32_srcval_seed44,task_058,IL-32-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.5474,0.0359274,0.747117
+heads_Z200_E32_srcval_seed44,task_058,IL-32-beta,CD14 Mono,learned_nonlinear,0.558443,0.0364815,0.733292
+heads_Z200_E32_srcval_seed44,task_058,IL-32-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.815362,0.0172571,0.903784
+heads_Z200_E32_srcval_seed44,task_058,IL-32-beta,CD14 Mono,learned_hybrid,0.798005,0.0184126,0.898574
+heads_Z200_E32_srcval_seed44,task_072,IL-4,CD14 Mono,naive,0.316989,0.0169181,0.562284
+heads_Z200_E32_srcval_seed44,task_072,IL-4,CD14 Mono,learned_global_vs_real_ctrl,0.749711,0.00996676,0.880502
+heads_Z200_E32_srcval_seed44,task_072,IL-4,CD14 Mono,learned_global,0.737709,0.0110504,0.870064
+heads_Z200_E32_srcval_seed44,task_072,IL-4,CD14 Mono,learned_affine_vs_real_ctrl,0.3699,0.0167583,0.593504
+heads_Z200_E32_srcval_seed44,task_072,IL-4,CD14 Mono,learned_affine,0.259069,0.0189734,0.489498
+heads_Z200_E32_srcval_seed44,task_072,IL-4,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.72517,0.00898038,0.858458
+heads_Z200_E32_srcval_seed44,task_072,IL-4,CD14 Mono,learned_nonlinear,0.690932,0.00995437,0.845752
+heads_Z200_E32_srcval_seed44,task_072,IL-4,CD14 Mono,learned_hybrid_vs_real_ctrl,0.781084,0.00879431,0.888896
+heads_Z200_E32_srcval_seed44,task_072,IL-4,CD14 Mono,learned_hybrid,0.73812,0.0101015,0.872496
+heads_Z100_E32_fixed100_seed42,task_002,IFN-beta,CD14 Mono,naive,0.500369,0.02337,0.592221
+heads_Z100_E32_fixed100_seed42,task_002,IFN-beta,CD14 Mono,learned_global_vs_real_ctrl,0.794392,0.0152583,0.863902
+heads_Z100_E32_fixed100_seed42,task_002,IFN-beta,CD14 Mono,learned_global,0.780634,0.0155264,0.853792
+heads_Z100_E32_fixed100_seed42,task_002,IFN-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.843965,0.0093545,0.929023
+heads_Z100_E32_fixed100_seed42,task_002,IFN-beta,CD14 Mono,learned_affine,0.826646,0.0100391,0.918716
+heads_Z100_E32_fixed100_seed42,task_002,IFN-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.908748,0.00551531,0.966967
+heads_Z100_E32_fixed100_seed42,task_002,IFN-beta,CD14 Mono,learned_nonlinear,0.90228,0.00582893,0.963181
+heads_Z100_E32_fixed100_seed42,task_002,IFN-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.87104,0.008718,0.944233
+heads_Z100_E32_fixed100_seed42,task_002,IFN-beta,CD14 Mono,learned_hybrid,0.860713,0.00907239,0.938165
+heads_Z100_E32_fixed100_seed42,task_016,IFN-gamma,CD14 Mono,naive,0.493629,0.0116452,0.662805
+heads_Z100_E32_fixed100_seed42,task_016,IFN-gamma,CD14 Mono,learned_global_vs_real_ctrl,0.835709,0.0073111,0.932684
+heads_Z100_E32_fixed100_seed42,task_016,IFN-gamma,CD14 Mono,learned_global,0.838087,0.00708176,0.931134
+heads_Z100_E32_fixed100_seed42,task_016,IFN-gamma,CD14 Mono,learned_affine_vs_real_ctrl,0.844017,0.00427954,0.945291
+heads_Z100_E32_fixed100_seed42,task_016,IFN-gamma,CD14 Mono,learned_affine,0.834192,0.00458183,0.943571
+heads_Z100_E32_fixed100_seed42,task_016,IFN-gamma,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.890139,0.00339973,0.97202
+heads_Z100_E32_fixed100_seed42,task_016,IFN-gamma,CD14 Mono,learned_nonlinear,0.883633,0.00345723,0.969575
+heads_Z100_E32_fixed100_seed42,task_016,IFN-gamma,CD14 Mono,learned_hybrid_vs_real_ctrl,0.882732,0.00347994,0.968171
+heads_Z100_E32_fixed100_seed42,task_016,IFN-gamma,CD14 Mono,learned_hybrid,0.870613,0.00368126,0.964388
+heads_Z100_E32_fixed100_seed42,task_030,IL-1-beta,CD14 Mono,naive,0.47399,0.00503163,0.587572
+heads_Z100_E32_fixed100_seed42,task_030,IL-1-beta,CD14 Mono,learned_global_vs_real_ctrl,0.67989,0.00393431,0.843649
+heads_Z100_E32_fixed100_seed42,task_030,IL-1-beta,CD14 Mono,learned_global,0.763104,0.00345736,0.86075
+heads_Z100_E32_fixed100_seed42,task_030,IL-1-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.649839,0.00474724,0.771384
+heads_Z100_E32_fixed100_seed42,task_030,IL-1-beta,CD14 Mono,learned_affine,0.659431,0.0048746,0.777684
+heads_Z100_E32_fixed100_seed42,task_030,IL-1-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.524565,0.00601434,0.647195
+heads_Z100_E32_fixed100_seed42,task_030,IL-1-beta,CD14 Mono,learned_nonlinear,0.553872,0.0057736,0.678042
+heads_Z100_E32_fixed100_seed42,task_030,IL-1-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.724125,0.00307606,0.824839
+heads_Z100_E32_fixed100_seed42,task_030,IL-1-beta,CD14 Mono,learned_hybrid,0.717855,0.00321061,0.8222
+heads_Z100_E32_fixed100_seed42,task_044,IL-15,CD14 Mono,naive,0.474513,0.0107579,0.540715
+heads_Z100_E32_fixed100_seed42,task_044,IL-15,CD14 Mono,learned_global_vs_real_ctrl,0.844269,0.00495057,0.926445
+heads_Z100_E32_fixed100_seed42,task_044,IL-15,CD14 Mono,learned_global,0.839685,0.00483453,0.926533
+heads_Z100_E32_fixed100_seed42,task_044,IL-15,CD14 Mono,learned_affine_vs_real_ctrl,0.838644,0.0044166,0.94131
+heads_Z100_E32_fixed100_seed42,task_044,IL-15,CD14 Mono,learned_affine,0.834094,0.00468868,0.941063
+heads_Z100_E32_fixed100_seed42,task_044,IL-15,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.84615,0.00394695,0.938869
+heads_Z100_E32_fixed100_seed42,task_044,IL-15,CD14 Mono,learned_nonlinear,0.84339,0.00405715,0.93991
+heads_Z100_E32_fixed100_seed42,task_044,IL-15,CD14 Mono,learned_hybrid_vs_real_ctrl,0.885846,0.00297961,0.957778
+heads_Z100_E32_fixed100_seed42,task_044,IL-15,CD14 Mono,learned_hybrid,0.880075,0.00313321,0.956641
+heads_Z100_E32_fixed100_seed42,task_058,IL-32-beta,CD14 Mono,naive,0.504023,0.0394867,0.699652
+heads_Z100_E32_fixed100_seed42,task_058,IL-32-beta,CD14 Mono,learned_global_vs_real_ctrl,0.854984,0.0197194,0.925821
+heads_Z100_E32_fixed100_seed42,task_058,IL-32-beta,CD14 Mono,learned_global,0.841403,0.020478,0.913517
+heads_Z100_E32_fixed100_seed42,task_058,IL-32-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.759206,0.0204741,0.865301
+heads_Z100_E32_fixed100_seed42,task_058,IL-32-beta,CD14 Mono,learned_affine,0.738037,0.0217847,0.850753
+heads_Z100_E32_fixed100_seed42,task_058,IL-32-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.856274,0.0129657,0.917182
+heads_Z100_E32_fixed100_seed42,task_058,IL-32-beta,CD14 Mono,learned_nonlinear,0.848304,0.0136641,0.91113
+heads_Z100_E32_fixed100_seed42,task_058,IL-32-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.829387,0.0159719,0.905234
+heads_Z100_E32_fixed100_seed42,task_058,IL-32-beta,CD14 Mono,learned_hybrid,0.815576,0.0168545,0.895389
+heads_Z100_E32_fixed100_seed42,task_072,IL-4,CD14 Mono,naive,0.316989,0.0169181,0.562284
+heads_Z100_E32_fixed100_seed42,task_072,IL-4,CD14 Mono,learned_global_vs_real_ctrl,0.740655,0.00975185,0.869325
+heads_Z100_E32_fixed100_seed42,task_072,IL-4,CD14 Mono,learned_global,0.72439,0.010173,0.856161
+heads_Z100_E32_fixed100_seed42,task_072,IL-4,CD14 Mono,learned_affine_vs_real_ctrl,0.611255,0.0118604,0.764229
+heads_Z100_E32_fixed100_seed42,task_072,IL-4,CD14 Mono,learned_affine,0.578554,0.0127226,0.731376
+heads_Z100_E32_fixed100_seed42,task_072,IL-4,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.777404,0.0077322,0.878726
+heads_Z100_E32_fixed100_seed42,task_072,IL-4,CD14 Mono,learned_nonlinear,0.758007,0.00824069,0.868448
+heads_Z100_E32_fixed100_seed42,task_072,IL-4,CD14 Mono,learned_hybrid_vs_real_ctrl,0.792984,0.0084577,0.882513
+heads_Z100_E32_fixed100_seed42,task_072,IL-4,CD14 Mono,learned_hybrid,0.775141,0.0089168,0.873413
+heads_Z100_E32_fixed100_seed43,task_002,IFN-beta,CD14 Mono,naive,0.500369,0.02337,0.592221
+heads_Z100_E32_fixed100_seed43,task_002,IFN-beta,CD14 Mono,learned_global_vs_real_ctrl,0.792332,0.0153961,0.862207
+heads_Z100_E32_fixed100_seed43,task_002,IFN-beta,CD14 Mono,learned_global,0.778593,0.0156618,0.852106
+heads_Z100_E32_fixed100_seed43,task_002,IFN-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.82408,0.0101484,0.918861
+heads_Z100_E32_fixed100_seed43,task_002,IFN-beta,CD14 Mono,learned_affine,0.807714,0.0108287,0.908998
+heads_Z100_E32_fixed100_seed43,task_002,IFN-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.871312,0.00859878,0.948276
+heads_Z100_E32_fixed100_seed43,task_002,IFN-beta,CD14 Mono,learned_nonlinear,0.85912,0.00902627,0.941233
+heads_Z100_E32_fixed100_seed43,task_002,IFN-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.878403,0.00780743,0.951944
+heads_Z100_E32_fixed100_seed43,task_002,IFN-beta,CD14 Mono,learned_hybrid,0.867351,0.00823599,0.945766
+heads_Z100_E32_fixed100_seed43,task_016,IFN-gamma,CD14 Mono,naive,0.493629,0.0116452,0.662805
+heads_Z100_E32_fixed100_seed43,task_016,IFN-gamma,CD14 Mono,learned_global_vs_real_ctrl,0.839633,0.00729532,0.935669
+heads_Z100_E32_fixed100_seed43,task_016,IFN-gamma,CD14 Mono,learned_global,0.84204,0.00706486,0.934414
+heads_Z100_E32_fixed100_seed43,task_016,IFN-gamma,CD14 Mono,learned_affine_vs_real_ctrl,0.834928,0.00455772,0.939354
+heads_Z100_E32_fixed100_seed43,task_016,IFN-gamma,CD14 Mono,learned_affine,0.826238,0.0048694,0.938005
+heads_Z100_E32_fixed100_seed43,task_016,IFN-gamma,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.872403,0.00424408,0.965481
+heads_Z100_E32_fixed100_seed43,task_016,IFN-gamma,CD14 Mono,learned_nonlinear,0.857458,0.00437738,0.959341
+heads_Z100_E32_fixed100_seed43,task_016,IFN-gamma,CD14 Mono,learned_hybrid_vs_real_ctrl,0.890467,0.00339481,0.971841
+heads_Z100_E32_fixed100_seed43,task_016,IFN-gamma,CD14 Mono,learned_hybrid,0.88112,0.0035153,0.96953
+heads_Z100_E32_fixed100_seed43,task_030,IL-1-beta,CD14 Mono,naive,0.47399,0.00503163,0.587572
+heads_Z100_E32_fixed100_seed43,task_030,IL-1-beta,CD14 Mono,learned_global_vs_real_ctrl,0.676991,0.00394882,0.842764
+heads_Z100_E32_fixed100_seed43,task_030,IL-1-beta,CD14 Mono,learned_global,0.7607,0.00347029,0.860512
+heads_Z100_E32_fixed100_seed43,task_030,IL-1-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.607331,0.00518065,0.737571
+heads_Z100_E32_fixed100_seed43,task_030,IL-1-beta,CD14 Mono,learned_affine,0.619667,0.0052756,0.745565
+heads_Z100_E32_fixed100_seed43,task_030,IL-1-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.733762,0.00304519,0.84239
+heads_Z100_E32_fixed100_seed43,task_030,IL-1-beta,CD14 Mono,learned_nonlinear,0.738763,0.00295452,0.841799
+heads_Z100_E32_fixed100_seed43,task_030,IL-1-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.726745,0.00303686,0.833325
+heads_Z100_E32_fixed100_seed43,task_030,IL-1-beta,CD14 Mono,learned_hybrid,0.722139,0.00311616,0.829857
+heads_Z100_E32_fixed100_seed43,task_044,IL-15,CD14 Mono,naive,0.474513,0.0107579,0.540715
+heads_Z100_E32_fixed100_seed43,task_044,IL-15,CD14 Mono,learned_global_vs_real_ctrl,0.846199,0.00485512,0.928093
+heads_Z100_E32_fixed100_seed43,task_044,IL-15,CD14 Mono,learned_global,0.840848,0.00475561,0.928009
+heads_Z100_E32_fixed100_seed43,task_044,IL-15,CD14 Mono,learned_affine_vs_real_ctrl,0.855873,0.00406675,0.945725
+heads_Z100_E32_fixed100_seed43,task_044,IL-15,CD14 Mono,learned_affine,0.850145,0.00439219,0.944914
+heads_Z100_E32_fixed100_seed43,task_044,IL-15,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.891834,0.00300535,0.961088
+heads_Z100_E32_fixed100_seed43,task_044,IL-15,CD14 Mono,learned_nonlinear,0.886493,0.00304871,0.960314
+heads_Z100_E32_fixed100_seed43,task_044,IL-15,CD14 Mono,learned_hybrid_vs_real_ctrl,0.888661,0.00295294,0.959268
+heads_Z100_E32_fixed100_seed43,task_044,IL-15,CD14 Mono,learned_hybrid,0.886095,0.00307279,0.960034
+heads_Z100_E32_fixed100_seed43,task_058,IL-32-beta,CD14 Mono,naive,0.504023,0.0394867,0.699652
+heads_Z100_E32_fixed100_seed43,task_058,IL-32-beta,CD14 Mono,learned_global_vs_real_ctrl,0.852013,0.0198206,0.924098
+heads_Z100_E32_fixed100_seed43,task_058,IL-32-beta,CD14 Mono,learned_global,0.837687,0.0205976,0.911593
+heads_Z100_E32_fixed100_seed43,task_058,IL-32-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.73555,0.0228094,0.855513
+heads_Z100_E32_fixed100_seed43,task_058,IL-32-beta,CD14 Mono,learned_affine,0.711402,0.0240871,0.836852
+heads_Z100_E32_fixed100_seed43,task_058,IL-32-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.789443,0.0178702,0.886487
+heads_Z100_E32_fixed100_seed43,task_058,IL-32-beta,CD14 Mono,learned_nonlinear,0.773868,0.0189786,0.876653
+heads_Z100_E32_fixed100_seed43,task_058,IL-32-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.772379,0.0192348,0.874453
+heads_Z100_E32_fixed100_seed43,task_058,IL-32-beta,CD14 Mono,learned_hybrid,0.758057,0.0204011,0.865265
+heads_Z100_E32_fixed100_seed43,task_072,IL-4,CD14 Mono,naive,0.316989,0.0169181,0.562284
+heads_Z100_E32_fixed100_seed43,task_072,IL-4,CD14 Mono,learned_global_vs_real_ctrl,0.739616,0.009754,0.869393
+heads_Z100_E32_fixed100_seed43,task_072,IL-4,CD14 Mono,learned_global,0.722778,0.0101811,0.855656
+heads_Z100_E32_fixed100_seed43,task_072,IL-4,CD14 Mono,learned_affine_vs_real_ctrl,0.610914,0.011974,0.765041
+heads_Z100_E32_fixed100_seed43,task_072,IL-4,CD14 Mono,learned_affine,0.579026,0.0128723,0.735429
+heads_Z100_E32_fixed100_seed43,task_072,IL-4,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.753254,0.0087899,0.866738
+heads_Z100_E32_fixed100_seed43,task_072,IL-4,CD14 Mono,learned_nonlinear,0.725554,0.00941178,0.851976
+heads_Z100_E32_fixed100_seed43,task_072,IL-4,CD14 Mono,learned_hybrid_vs_real_ctrl,0.782878,0.00906416,0.880458
+heads_Z100_E32_fixed100_seed43,task_072,IL-4,CD14 Mono,learned_hybrid,0.759371,0.00958283,0.866516
+heads_Z100_E32_fixed100_seed44,task_002,IFN-beta,CD14 Mono,naive,0.500369,0.02337,0.592221
+heads_Z100_E32_fixed100_seed44,task_002,IFN-beta,CD14 Mono,learned_global_vs_real_ctrl,0.793264,0.0153719,0.862979
+heads_Z100_E32_fixed100_seed44,task_002,IFN-beta,CD14 Mono,learned_global,0.779172,0.0156427,0.852681
+heads_Z100_E32_fixed100_seed44,task_002,IFN-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.866241,0.00837185,0.943045
+heads_Z100_E32_fixed100_seed44,task_002,IFN-beta,CD14 Mono,learned_affine,0.851537,0.00895164,0.935042
+heads_Z100_E32_fixed100_seed44,task_002,IFN-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.860574,0.0106834,0.935969
+heads_Z100_E32_fixed100_seed44,task_002,IFN-beta,CD14 Mono,learned_nonlinear,0.851294,0.0109395,0.928127
+heads_Z100_E32_fixed100_seed44,task_002,IFN-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.887716,0.00731949,0.952411
+heads_Z100_E32_fixed100_seed44,task_002,IFN-beta,CD14 Mono,learned_hybrid,0.878787,0.00766956,0.94735
+heads_Z100_E32_fixed100_seed44,task_016,IFN-gamma,CD14 Mono,naive,0.493629,0.0116452,0.662805
+heads_Z100_E32_fixed100_seed44,task_016,IFN-gamma,CD14 Mono,learned_global_vs_real_ctrl,0.83673,0.00726437,0.932914
+heads_Z100_E32_fixed100_seed44,task_016,IFN-gamma,CD14 Mono,learned_global,0.83915,0.00703616,0.931697
+heads_Z100_E32_fixed100_seed44,task_016,IFN-gamma,CD14 Mono,learned_affine_vs_real_ctrl,0.839174,0.00443016,0.947992
+heads_Z100_E32_fixed100_seed44,task_016,IFN-gamma,CD14 Mono,learned_affine,0.832613,0.00464488,0.948106
+heads_Z100_E32_fixed100_seed44,task_016,IFN-gamma,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.884521,0.00463784,0.9621
+heads_Z100_E32_fixed100_seed44,task_016,IFN-gamma,CD14 Mono,learned_nonlinear,0.882475,0.00452096,0.9612
+heads_Z100_E32_fixed100_seed44,task_016,IFN-gamma,CD14 Mono,learned_hybrid_vs_real_ctrl,0.90451,0.00298618,0.973433
+heads_Z100_E32_fixed100_seed44,task_016,IFN-gamma,CD14 Mono,learned_hybrid,0.897682,0.00306029,0.971587
+heads_Z100_E32_fixed100_seed44,task_030,IL-1-beta,CD14 Mono,naive,0.47399,0.00503163,0.587572
+heads_Z100_E32_fixed100_seed44,task_030,IL-1-beta,CD14 Mono,learned_global_vs_real_ctrl,0.676275,0.0039675,0.842741
+heads_Z100_E32_fixed100_seed44,task_030,IL-1-beta,CD14 Mono,learned_global,0.762626,0.00348346,0.860868
+heads_Z100_E32_fixed100_seed44,task_030,IL-1-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.634666,0.00520991,0.766541
+heads_Z100_E32_fixed100_seed44,task_030,IL-1-beta,CD14 Mono,learned_affine,0.649324,0.0052454,0.777153
+heads_Z100_E32_fixed100_seed44,task_030,IL-1-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.668632,0.00380304,0.791657
+heads_Z100_E32_fixed100_seed44,task_030,IL-1-beta,CD14 Mono,learned_nonlinear,0.697872,0.0035357,0.803146
+heads_Z100_E32_fixed100_seed44,task_030,IL-1-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.748347,0.00283098,0.844251
+heads_Z100_E32_fixed100_seed44,task_030,IL-1-beta,CD14 Mono,learned_hybrid,0.747765,0.00284304,0.842071
+heads_Z100_E32_fixed100_seed44,task_044,IL-15,CD14 Mono,naive,0.474513,0.0107579,0.540715
+heads_Z100_E32_fixed100_seed44,task_044,IL-15,CD14 Mono,learned_global_vs_real_ctrl,0.846109,0.00489211,0.92757
+heads_Z100_E32_fixed100_seed44,task_044,IL-15,CD14 Mono,learned_global,0.841377,0.00478059,0.927788
+heads_Z100_E32_fixed100_seed44,task_044,IL-15,CD14 Mono,learned_affine_vs_real_ctrl,0.824847,0.00484795,0.939302
+heads_Z100_E32_fixed100_seed44,task_044,IL-15,CD14 Mono,learned_affine,0.824315,0.00500674,0.941438
+heads_Z100_E32_fixed100_seed44,task_044,IL-15,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.887456,0.0030969,0.962636
+heads_Z100_E32_fixed100_seed44,task_044,IL-15,CD14 Mono,learned_nonlinear,0.889904,0.00298629,0.963637
+heads_Z100_E32_fixed100_seed44,task_044,IL-15,CD14 Mono,learned_hybrid_vs_real_ctrl,0.888193,0.00294493,0.960391
+heads_Z100_E32_fixed100_seed44,task_044,IL-15,CD14 Mono,learned_hybrid,0.887034,0.00300453,0.960816
+heads_Z100_E32_fixed100_seed44,task_058,IL-32-beta,CD14 Mono,naive,0.504023,0.0394867,0.699652
+heads_Z100_E32_fixed100_seed44,task_058,IL-32-beta,CD14 Mono,learned_global_vs_real_ctrl,0.851442,0.0200091,0.923797
+heads_Z100_E32_fixed100_seed44,task_058,IL-32-beta,CD14 Mono,learned_global,0.836846,0.0207905,0.91104
+heads_Z100_E32_fixed100_seed44,task_058,IL-32-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.787822,0.0181066,0.88207
+heads_Z100_E32_fixed100_seed44,task_058,IL-32-beta,CD14 Mono,learned_affine,0.770579,0.0193434,0.870784
+heads_Z100_E32_fixed100_seed44,task_058,IL-32-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.793387,0.0183788,0.881938
+heads_Z100_E32_fixed100_seed44,task_058,IL-32-beta,CD14 Mono,learned_nonlinear,0.778601,0.0193029,0.869926
+heads_Z100_E32_fixed100_seed44,task_058,IL-32-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.797762,0.0185948,0.887429
+heads_Z100_E32_fixed100_seed44,task_058,IL-32-beta,CD14 Mono,learned_hybrid,0.78003,0.0196209,0.874785
+heads_Z100_E32_fixed100_seed44,task_072,IL-4,CD14 Mono,naive,0.316989,0.0169181,0.562284
+heads_Z100_E32_fixed100_seed44,task_072,IL-4,CD14 Mono,learned_global_vs_real_ctrl,0.739847,0.00978585,0.868955
+heads_Z100_E32_fixed100_seed44,task_072,IL-4,CD14 Mono,learned_global,0.722852,0.0102157,0.855419
+heads_Z100_E32_fixed100_seed44,task_072,IL-4,CD14 Mono,learned_affine_vs_real_ctrl,0.628969,0.0114523,0.794088
+heads_Z100_E32_fixed100_seed44,task_072,IL-4,CD14 Mono,learned_affine,0.600987,0.0121913,0.763605
+heads_Z100_E32_fixed100_seed44,task_072,IL-4,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.782332,0.0078073,0.882898
+heads_Z100_E32_fixed100_seed44,task_072,IL-4,CD14 Mono,learned_nonlinear,0.765357,0.00826409,0.872945
+heads_Z100_E32_fixed100_seed44,task_072,IL-4,CD14 Mono,learned_hybrid_vs_real_ctrl,0.794196,0.00872879,0.886484
+heads_Z100_E32_fixed100_seed44,task_072,IL-4,CD14 Mono,learned_hybrid,0.775395,0.00919437,0.873937
+heads_Z100_E32_srcval_seed42,task_002,IFN-beta,CD14 Mono,naive,0.500369,0.02337,0.592221
+heads_Z100_E32_srcval_seed42,task_002,IFN-beta,CD14 Mono,learned_global_vs_real_ctrl,0.775593,0.0161992,0.852825
+heads_Z100_E32_srcval_seed42,task_002,IFN-beta,CD14 Mono,learned_global,0.760249,0.0164779,0.840658
+heads_Z100_E32_srcval_seed42,task_002,IFN-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.830435,0.0112584,0.908554
+heads_Z100_E32_srcval_seed42,task_002,IFN-beta,CD14 Mono,learned_affine,0.80934,0.0118635,0.894773
+heads_Z100_E32_srcval_seed42,task_002,IFN-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.859152,0.00821171,0.944188
+heads_Z100_E32_srcval_seed42,task_002,IFN-beta,CD14 Mono,learned_nonlinear,0.847842,0.00872688,0.93934
+heads_Z100_E32_srcval_seed42,task_002,IFN-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.87783,0.00724184,0.958612
+heads_Z100_E32_srcval_seed42,task_002,IFN-beta,CD14 Mono,learned_hybrid,0.867125,0.00773615,0.952024
+heads_Z100_E32_srcval_seed42,task_016,IFN-gamma,CD14 Mono,naive,0.493629,0.0116452,0.662805
+heads_Z100_E32_srcval_seed42,task_016,IFN-gamma,CD14 Mono,learned_global_vs_real_ctrl,0.765645,0.00896087,0.890487
+heads_Z100_E32_srcval_seed42,task_016,IFN-gamma,CD14 Mono,learned_global,0.793257,0.00860342,0.896056
+heads_Z100_E32_srcval_seed42,task_016,IFN-gamma,CD14 Mono,learned_affine_vs_real_ctrl,0.829652,0.00499239,0.934627
+heads_Z100_E32_srcval_seed42,task_016,IFN-gamma,CD14 Mono,learned_affine,0.823965,0.0050095,0.932202
+heads_Z100_E32_srcval_seed42,task_016,IFN-gamma,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.758098,0.00624934,0.89161
+heads_Z100_E32_srcval_seed42,task_016,IFN-gamma,CD14 Mono,learned_nonlinear,0.762954,0.00613713,0.897193
+heads_Z100_E32_srcval_seed42,task_016,IFN-gamma,CD14 Mono,learned_hybrid_vs_real_ctrl,0.88947,0.00312038,0.969362
+heads_Z100_E32_srcval_seed42,task_016,IFN-gamma,CD14 Mono,learned_hybrid,0.880242,0.00333071,0.966826
+heads_Z100_E32_srcval_seed42,task_030,IL-1-beta,CD14 Mono,naive,0.47399,0.00503163,0.587572
+heads_Z100_E32_srcval_seed42,task_030,IL-1-beta,CD14 Mono,learned_global_vs_real_ctrl,0.644814,0.00422738,0.821367
+heads_Z100_E32_srcval_seed42,task_030,IL-1-beta,CD14 Mono,learned_global,0.760216,0.00368836,0.846895
+heads_Z100_E32_srcval_seed42,task_030,IL-1-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.663146,0.00381026,0.777296
+heads_Z100_E32_srcval_seed42,task_030,IL-1-beta,CD14 Mono,learned_affine,0.684349,0.00366091,0.786074
+heads_Z100_E32_srcval_seed42,task_030,IL-1-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.389044,0.00628384,0.585993
+heads_Z100_E32_srcval_seed42,task_030,IL-1-beta,CD14 Mono,learned_nonlinear,0.434165,0.00591656,0.620084
+heads_Z100_E32_srcval_seed42,task_030,IL-1-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.710298,0.00318829,0.815566
+heads_Z100_E32_srcval_seed42,task_030,IL-1-beta,CD14 Mono,learned_hybrid,0.718225,0.00311107,0.817132
+heads_Z100_E32_srcval_seed42,task_044,IL-15,CD14 Mono,naive,0.474513,0.0107579,0.540715
+heads_Z100_E32_srcval_seed42,task_044,IL-15,CD14 Mono,learned_global_vs_real_ctrl,0.821887,0.00574722,0.905653
+heads_Z100_E32_srcval_seed42,task_044,IL-15,CD14 Mono,learned_global,0.823641,0.00552646,0.908215
+heads_Z100_E32_srcval_seed42,task_044,IL-15,CD14 Mono,learned_affine_vs_real_ctrl,0.841745,0.00406198,0.928918
+heads_Z100_E32_srcval_seed42,task_044,IL-15,CD14 Mono,learned_affine,0.838548,0.00411368,0.930212
+heads_Z100_E32_srcval_seed42,task_044,IL-15,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.793313,0.00540693,0.904902
+heads_Z100_E32_srcval_seed42,task_044,IL-15,CD14 Mono,learned_nonlinear,0.79476,0.00547246,0.909839
+heads_Z100_E32_srcval_seed42,task_044,IL-15,CD14 Mono,learned_hybrid_vs_real_ctrl,0.88407,0.00302119,0.959301
+heads_Z100_E32_srcval_seed42,task_044,IL-15,CD14 Mono,learned_hybrid,0.880445,0.00312667,0.95844
+heads_Z100_E32_srcval_seed42,task_058,IL-32-beta,CD14 Mono,naive,0.504023,0.0394867,0.699652
+heads_Z100_E32_srcval_seed42,task_058,IL-32-beta,CD14 Mono,learned_global_vs_real_ctrl,0.852053,0.0239825,0.931697
+heads_Z100_E32_srcval_seed42,task_058,IL-32-beta,CD14 Mono,learned_global,0.845821,0.0246159,0.918355
+heads_Z100_E32_srcval_seed42,task_058,IL-32-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.771618,0.0244801,0.882013
+heads_Z100_E32_srcval_seed42,task_058,IL-32-beta,CD14 Mono,learned_affine,0.746943,0.0254658,0.858997
+heads_Z100_E32_srcval_seed42,task_058,IL-32-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.716169,0.0391339,0.904959
+heads_Z100_E32_srcval_seed42,task_058,IL-32-beta,CD14 Mono,learned_nonlinear,0.751215,0.0398569,0.857453
+heads_Z100_E32_srcval_seed42,task_058,IL-32-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.812824,0.0164496,0.895187
+heads_Z100_E32_srcval_seed42,task_058,IL-32-beta,CD14 Mono,learned_hybrid,0.798525,0.0174129,0.885435
+heads_Z100_E32_srcval_seed42,task_072,IL-4,CD14 Mono,naive,0.316989,0.0169181,0.562284
+heads_Z100_E32_srcval_seed42,task_072,IL-4,CD14 Mono,learned_global_vs_real_ctrl,0.733462,0.0101758,0.865232
+heads_Z100_E32_srcval_seed42,task_072,IL-4,CD14 Mono,learned_global,0.722343,0.0105477,0.854936
+heads_Z100_E32_srcval_seed42,task_072,IL-4,CD14 Mono,learned_affine_vs_real_ctrl,0.560892,0.0129927,0.726639
+heads_Z100_E32_srcval_seed42,task_072,IL-4,CD14 Mono,learned_affine,0.52051,0.0137366,0.676589
+heads_Z100_E32_srcval_seed42,task_072,IL-4,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.716333,0.00927777,0.838527
+heads_Z100_E32_srcval_seed42,task_072,IL-4,CD14 Mono,learned_nonlinear,0.695765,0.00978951,0.826273
+heads_Z100_E32_srcval_seed42,task_072,IL-4,CD14 Mono,learned_hybrid_vs_real_ctrl,0.793582,0.00862702,0.888108
+heads_Z100_E32_srcval_seed42,task_072,IL-4,CD14 Mono,learned_hybrid,0.774042,0.00909894,0.875777
+heads_Z100_E32_srcval_seed43,task_002,IFN-beta,CD14 Mono,naive,0.500369,0.02337,0.592221
+heads_Z100_E32_srcval_seed43,task_002,IFN-beta,CD14 Mono,learned_global_vs_real_ctrl,0.764078,0.0166576,0.844418
+heads_Z100_E32_srcval_seed43,task_002,IFN-beta,CD14 Mono,learned_global,0.7487,0.0169325,0.832298
+heads_Z100_E32_srcval_seed43,task_002,IFN-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.829702,0.0116305,0.908697
+heads_Z100_E32_srcval_seed43,task_002,IFN-beta,CD14 Mono,learned_affine,0.806029,0.0122701,0.893479
+heads_Z100_E32_srcval_seed43,task_002,IFN-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.889762,0.0080245,0.958982
+heads_Z100_E32_srcval_seed43,task_002,IFN-beta,CD14 Mono,learned_nonlinear,0.877633,0.00843418,0.951768
+heads_Z100_E32_srcval_seed43,task_002,IFN-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.863353,0.00891916,0.945539
+heads_Z100_E32_srcval_seed43,task_002,IFN-beta,CD14 Mono,learned_hybrid,0.847115,0.00948331,0.935561
+heads_Z100_E32_srcval_seed43,task_016,IFN-gamma,CD14 Mono,naive,0.493629,0.0116452,0.662805
+heads_Z100_E32_srcval_seed43,task_016,IFN-gamma,CD14 Mono,learned_global_vs_real_ctrl,0.757875,0.00906209,0.886596
+heads_Z100_E32_srcval_seed43,task_016,IFN-gamma,CD14 Mono,learned_global,0.786286,0.00870371,0.894123
+heads_Z100_E32_srcval_seed43,task_016,IFN-gamma,CD14 Mono,learned_affine_vs_real_ctrl,0.813792,0.00534226,0.939175
+heads_Z100_E32_srcval_seed43,task_016,IFN-gamma,CD14 Mono,learned_affine,0.806037,0.00540525,0.936642
+heads_Z100_E32_srcval_seed43,task_016,IFN-gamma,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.878657,0.00472753,0.966813
+heads_Z100_E32_srcval_seed43,task_016,IFN-gamma,CD14 Mono,learned_nonlinear,0.867196,0.0047239,0.960899
+heads_Z100_E32_srcval_seed43,task_016,IFN-gamma,CD14 Mono,learned_hybrid_vs_real_ctrl,0.886477,0.00324987,0.969921
+heads_Z100_E32_srcval_seed43,task_016,IFN-gamma,CD14 Mono,learned_hybrid,0.874185,0.00350148,0.965584
+heads_Z100_E32_srcval_seed43,task_030,IL-1-beta,CD14 Mono,naive,0.47399,0.00503163,0.587572
+heads_Z100_E32_srcval_seed43,task_030,IL-1-beta,CD14 Mono,learned_global_vs_real_ctrl,0.644371,0.0042779,0.829221
+heads_Z100_E32_srcval_seed43,task_030,IL-1-beta,CD14 Mono,learned_global,0.772205,0.00372395,0.857955
+heads_Z100_E32_srcval_seed43,task_030,IL-1-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.68666,0.00363808,0.801575
+heads_Z100_E32_srcval_seed43,task_030,IL-1-beta,CD14 Mono,learned_affine,0.705183,0.00352286,0.810483
+heads_Z100_E32_srcval_seed43,task_030,IL-1-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.626435,0.00397358,0.766518
+heads_Z100_E32_srcval_seed43,task_030,IL-1-beta,CD14 Mono,learned_nonlinear,0.670923,0.00363914,0.788549
+heads_Z100_E32_srcval_seed43,task_030,IL-1-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.724175,0.00306497,0.82963
+heads_Z100_E32_srcval_seed43,task_030,IL-1-beta,CD14 Mono,learned_hybrid,0.728764,0.00306233,0.829908
+heads_Z100_E32_srcval_seed43,task_044,IL-15,CD14 Mono,naive,0.474513,0.0107579,0.540715
+heads_Z100_E32_srcval_seed43,task_044,IL-15,CD14 Mono,learned_global_vs_real_ctrl,0.826891,0.00561626,0.911196
+heads_Z100_E32_srcval_seed43,task_044,IL-15,CD14 Mono,learned_global,0.827319,0.00541095,0.912875
+heads_Z100_E32_srcval_seed43,task_044,IL-15,CD14 Mono,learned_affine_vs_real_ctrl,0.8516,0.00384706,0.93952
+heads_Z100_E32_srcval_seed43,task_044,IL-15,CD14 Mono,learned_affine,0.845537,0.00397213,0.940079
+heads_Z100_E32_srcval_seed43,task_044,IL-15,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.857212,0.00370221,0.945795
+heads_Z100_E32_srcval_seed43,task_044,IL-15,CD14 Mono,learned_nonlinear,0.848626,0.00388184,0.943979
+heads_Z100_E32_srcval_seed43,task_044,IL-15,CD14 Mono,learned_hybrid_vs_real_ctrl,0.880979,0.00332686,0.955243
+heads_Z100_E32_srcval_seed43,task_044,IL-15,CD14 Mono,learned_hybrid,0.877766,0.00352635,0.955328
+heads_Z100_E32_srcval_seed43,task_058,IL-32-beta,CD14 Mono,naive,0.504023,0.0394867,0.699652
+heads_Z100_E32_srcval_seed43,task_058,IL-32-beta,CD14 Mono,learned_global_vs_real_ctrl,0.853035,0.0233136,0.930146
+heads_Z100_E32_srcval_seed43,task_058,IL-32-beta,CD14 Mono,learned_global,0.8448,0.02397,0.916544
+heads_Z100_E32_srcval_seed43,task_058,IL-32-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.810575,0.0196405,0.899456
+heads_Z100_E32_srcval_seed43,task_058,IL-32-beta,CD14 Mono,learned_affine,0.788224,0.0207301,0.883257
+heads_Z100_E32_srcval_seed43,task_058,IL-32-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.819733,0.0165128,0.90133
+heads_Z100_E32_srcval_seed43,task_058,IL-32-beta,CD14 Mono,learned_nonlinear,0.807201,0.0173462,0.891066
+heads_Z100_E32_srcval_seed43,task_058,IL-32-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.791416,0.0175949,0.879689
+heads_Z100_E32_srcval_seed43,task_058,IL-32-beta,CD14 Mono,learned_hybrid,0.77811,0.0186173,0.870364
+heads_Z100_E32_srcval_seed43,task_072,IL-4,CD14 Mono,naive,0.316989,0.0169181,0.562284
+heads_Z100_E32_srcval_seed43,task_072,IL-4,CD14 Mono,learned_global_vs_real_ctrl,0.729203,0.0103547,0.859569
+heads_Z100_E32_srcval_seed43,task_072,IL-4,CD14 Mono,learned_global,0.721397,0.0106978,0.852187
+heads_Z100_E32_srcval_seed43,task_072,IL-4,CD14 Mono,learned_affine_vs_real_ctrl,0.552389,0.0131215,0.720696
+heads_Z100_E32_srcval_seed43,task_072,IL-4,CD14 Mono,learned_affine,0.513704,0.0138725,0.677058
+heads_Z100_E32_srcval_seed43,task_072,IL-4,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.78904,0.00714488,0.883921
+heads_Z100_E32_srcval_seed43,task_072,IL-4,CD14 Mono,learned_nonlinear,0.773068,0.00760742,0.876288
+heads_Z100_E32_srcval_seed43,task_072,IL-4,CD14 Mono,learned_hybrid_vs_real_ctrl,0.795653,0.00800346,0.889009
+heads_Z100_E32_srcval_seed43,task_072,IL-4,CD14 Mono,learned_hybrid,0.773684,0.00852068,0.875654
+heads_Z100_E32_srcval_seed44,task_002,IFN-beta,CD14 Mono,naive,0.500369,0.02337,0.592221
+heads_Z100_E32_srcval_seed44,task_002,IFN-beta,CD14 Mono,learned_global_vs_real_ctrl,0.781018,0.0159535,0.855612
+heads_Z100_E32_srcval_seed44,task_002,IFN-beta,CD14 Mono,learned_global,0.766799,0.0162187,0.844312
+heads_Z100_E32_srcval_seed44,task_002,IFN-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.837063,0.0114761,0.913687
+heads_Z100_E32_srcval_seed44,task_002,IFN-beta,CD14 Mono,learned_affine,0.815362,0.012048,0.900302
+heads_Z100_E32_srcval_seed44,task_002,IFN-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.843386,0.011464,0.93323
+heads_Z100_E32_srcval_seed44,task_002,IFN-beta,CD14 Mono,learned_nonlinear,0.822365,0.0119968,0.92062
+heads_Z100_E32_srcval_seed44,task_002,IFN-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.874971,0.00714962,0.955557
+heads_Z100_E32_srcval_seed44,task_002,IFN-beta,CD14 Mono,learned_hybrid,0.864444,0.00772325,0.948601
+heads_Z100_E32_srcval_seed44,task_016,IFN-gamma,CD14 Mono,naive,0.493629,0.0116452,0.662805
+heads_Z100_E32_srcval_seed44,task_016,IFN-gamma,CD14 Mono,learned_global_vs_real_ctrl,0.783688,0.00866294,0.902132
+heads_Z100_E32_srcval_seed44,task_016,IFN-gamma,CD14 Mono,learned_global,0.804462,0.00833313,0.905829
+heads_Z100_E32_srcval_seed44,task_016,IFN-gamma,CD14 Mono,learned_affine_vs_real_ctrl,0.802702,0.00575321,0.927413
+heads_Z100_E32_srcval_seed44,task_016,IFN-gamma,CD14 Mono,learned_affine,0.800498,0.00569729,0.927147
+heads_Z100_E32_srcval_seed44,task_016,IFN-gamma,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.75317,0.00772604,0.928547
+heads_Z100_E32_srcval_seed44,task_016,IFN-gamma,CD14 Mono,learned_nonlinear,0.757448,0.0075245,0.925721
+heads_Z100_E32_srcval_seed44,task_016,IFN-gamma,CD14 Mono,learned_hybrid_vs_real_ctrl,0.885067,0.00318153,0.963933
+heads_Z100_E32_srcval_seed44,task_016,IFN-gamma,CD14 Mono,learned_hybrid,0.882665,0.00325071,0.963879
+heads_Z100_E32_srcval_seed44,task_030,IL-1-beta,CD14 Mono,naive,0.47399,0.00503163,0.587572
+heads_Z100_E32_srcval_seed44,task_030,IL-1-beta,CD14 Mono,learned_global_vs_real_ctrl,0.658131,0.00411622,0.835804
+heads_Z100_E32_srcval_seed44,task_030,IL-1-beta,CD14 Mono,learned_global,0.762602,0.0035919,0.857197
+heads_Z100_E32_srcval_seed44,task_030,IL-1-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.647008,0.00388351,0.775927
+heads_Z100_E32_srcval_seed44,task_030,IL-1-beta,CD14 Mono,learned_affine,0.674994,0.00364896,0.787468
+heads_Z100_E32_srcval_seed44,task_030,IL-1-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.305581,0.0126455,0.409565
+heads_Z100_E32_srcval_seed44,task_030,IL-1-beta,CD14 Mono,learned_nonlinear,0.335674,0.0121448,0.45199
+heads_Z100_E32_srcval_seed44,task_030,IL-1-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.637656,0.003944,0.757196
+heads_Z100_E32_srcval_seed44,task_030,IL-1-beta,CD14 Mono,learned_hybrid,0.661703,0.00375848,0.766344
+heads_Z100_E32_srcval_seed44,task_044,IL-15,CD14 Mono,naive,0.474513,0.0107579,0.540715
+heads_Z100_E32_srcval_seed44,task_044,IL-15,CD14 Mono,learned_global_vs_real_ctrl,0.837162,0.00520139,0.920355
+heads_Z100_E32_srcval_seed44,task_044,IL-15,CD14 Mono,learned_global,0.835714,0.00503584,0.921162
+heads_Z100_E32_srcval_seed44,task_044,IL-15,CD14 Mono,learned_affine_vs_real_ctrl,0.816659,0.00467534,0.919127
+heads_Z100_E32_srcval_seed44,task_044,IL-15,CD14 Mono,learned_affine,0.816692,0.00464068,0.923196
+heads_Z100_E32_srcval_seed44,task_044,IL-15,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.841758,0.00419855,0.932923
+heads_Z100_E32_srcval_seed44,task_044,IL-15,CD14 Mono,learned_nonlinear,0.839165,0.00418058,0.933607
+heads_Z100_E32_srcval_seed44,task_044,IL-15,CD14 Mono,learned_hybrid_vs_real_ctrl,0.848871,0.00417073,0.943648
+heads_Z100_E32_srcval_seed44,task_044,IL-15,CD14 Mono,learned_hybrid,0.847752,0.00431547,0.944479
+heads_Z100_E32_srcval_seed44,task_058,IL-32-beta,CD14 Mono,naive,0.504023,0.0394867,0.699652
+heads_Z100_E32_srcval_seed44,task_058,IL-32-beta,CD14 Mono,learned_global_vs_real_ctrl,0.858991,0.0212492,0.930183
+heads_Z100_E32_srcval_seed44,task_058,IL-32-beta,CD14 Mono,learned_global,0.846949,0.0219668,0.917273
+heads_Z100_E32_srcval_seed44,task_058,IL-32-beta,CD14 Mono,learned_affine_vs_real_ctrl,0.784608,0.0234152,0.891183
+heads_Z100_E32_srcval_seed44,task_058,IL-32-beta,CD14 Mono,learned_affine,0.762617,0.0243607,0.87063
+heads_Z100_E32_srcval_seed44,task_058,IL-32-beta,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.832833,0.0146532,0.905547
+heads_Z100_E32_srcval_seed44,task_058,IL-32-beta,CD14 Mono,learned_nonlinear,0.822988,0.0154922,0.898602
+heads_Z100_E32_srcval_seed44,task_058,IL-32-beta,CD14 Mono,learned_hybrid_vs_real_ctrl,0.835697,0.0157638,0.909513
+heads_Z100_E32_srcval_seed44,task_058,IL-32-beta,CD14 Mono,learned_hybrid,0.822193,0.0166243,0.899575
+heads_Z100_E32_srcval_seed44,task_072,IL-4,CD14 Mono,naive,0.316989,0.0169181,0.562284
+heads_Z100_E32_srcval_seed44,task_072,IL-4,CD14 Mono,learned_global_vs_real_ctrl,0.73798,0.00992926,0.868637
+heads_Z100_E32_srcval_seed44,task_072,IL-4,CD14 Mono,learned_global,0.725535,0.0103108,0.85796
+heads_Z100_E32_srcval_seed44,task_072,IL-4,CD14 Mono,learned_affine_vs_real_ctrl,0.595259,0.0122993,0.75084
+heads_Z100_E32_srcval_seed44,task_072,IL-4,CD14 Mono,learned_affine,0.564943,0.0128921,0.712938
+heads_Z100_E32_srcval_seed44,task_072,IL-4,CD14 Mono,learned_nonlinear_vs_real_ctrl,0.783039,0.00729518,0.881461
+heads_Z100_E32_srcval_seed44,task_072,IL-4,CD14 Mono,learned_nonlinear,0.770082,0.00768595,0.876709
+heads_Z100_E32_srcval_seed44,task_072,IL-4,CD14 Mono,learned_hybrid_vs_real_ctrl,0.777898,0.00877102,0.880415
+heads_Z100_E32_srcval_seed44,task_072,IL-4,CD14 Mono,learned_hybrid,0.755703,0.00927726,0.866029
+scgen_shared_L2_H800_Z100_seed1,task_002,IFN-beta,CD14 Mono,scGen,0.7761,0.018858,0.8555
+scgen_shared_L2_H800_Z100_seed1,task_002,IFN-beta,CD14 Mono,scGen_vs_real_ctrl,0.7207,0.019857,0.8723
+scgen_shared_L2_H800_Z100_seed1,task_002,IFN-beta,CD14 Mono,naive,0.5004,0.02337,0.5922
+scgen_shared_L2_H800_Z100_seed1,task_016,IFN-gamma,CD14 Mono,scGen,0.7724,0.009608,0.922
+scgen_shared_L2_H800_Z100_seed1,task_016,IFN-gamma,CD14 Mono,scGen_vs_real_ctrl,0.5813,0.010836,0.8862
+scgen_shared_L2_H800_Z100_seed1,task_016,IFN-gamma,CD14 Mono,naive,0.4936,0.011645,0.6628
+scgen_shared_L2_H800_Z100_seed1,task_030,IL-1-beta,CD14 Mono,scGen,0.5553,0.004715,0.7733
+scgen_shared_L2_H800_Z100_seed1,task_030,IL-1-beta,CD14 Mono,scGen_vs_real_ctrl,0.3204,0.005873,0.6612
+scgen_shared_L2_H800_Z100_seed1,task_030,IL-1-beta,CD14 Mono,naive,0.474,0.005032,0.5876
+scgen_shared_L2_H800_Z100_seed1,task_044,IL-15,CD14 Mono,scGen,0.7915,0.007183,0.9171
+scgen_shared_L2_H800_Z100_seed1,task_044,IL-15,CD14 Mono,scGen_vs_real_ctrl,0.681,0.008291,0.8952
+scgen_shared_L2_H800_Z100_seed1,task_044,IL-15,CD14 Mono,naive,0.4745,0.010758,0.5407
+scgen_shared_L2_H800_Z100_seed1,task_058,IL-32-beta,CD14 Mono,scGen,0.7624,0.034604,0.8938
+scgen_shared_L2_H800_Z100_seed1,task_058,IL-32-beta,CD14 Mono,scGen_vs_real_ctrl,0.6983,0.033921,0.9048
+scgen_shared_L2_H800_Z100_seed1,task_058,IL-32-beta,CD14 Mono,naive,0.504,0.039487,0.6997
+scgen_shared_L2_H800_Z100_seed1,task_072,IL-4,CD14 Mono,scGen,0.6505,0.013512,0.816
+scgen_shared_L2_H800_Z100_seed1,task_072,IL-4,CD14 Mono,scGen_vs_real_ctrl,0.6716,0.012177,0.843
+scgen_shared_L2_H800_Z100_seed1,task_072,IL-4,CD14 Mono,naive,0.317,0.016918,0.5623
+scgen_shared_L2_H800_Z100_seed2,task_002,IFN-beta,CD14 Mono,scGen,0.7373,0.020264,0.8509
+scgen_shared_L2_H800_Z100_seed2,task_002,IFN-beta,CD14 Mono,scGen_vs_real_ctrl,0.6355,0.02108,0.8595
+scgen_shared_L2_H800_Z100_seed2,task_002,IFN-beta,CD14 Mono,naive,0.5004,0.02337,0.5922
+scgen_shared_L2_H800_Z100_seed2,task_016,IFN-gamma,CD14 Mono,scGen,0.7433,0.010196,0.9016
+scgen_shared_L2_H800_Z100_seed2,task_016,IFN-gamma,CD14 Mono,scGen_vs_real_ctrl,0.5491,0.010995,0.8899
+scgen_shared_L2_H800_Z100_seed2,task_016,IFN-gamma,CD14 Mono,naive,0.4936,0.011645,0.6628
+scgen_shared_L2_H800_Z100_seed2,task_030,IL-1-beta,CD14 Mono,scGen,0.4597,0.005213,0.7387
+scgen_shared_L2_H800_Z100_seed2,task_030,IL-1-beta,CD14 Mono,scGen_vs_real_ctrl,0.2092,0.006692,0.4922
+scgen_shared_L2_H800_Z100_seed2,task_030,IL-1-beta,CD14 Mono,naive,0.474,0.005032,0.5876
+scgen_shared_L2_H800_Z100_seed2,task_044,IL-15,CD14 Mono,scGen,0.7047,0.008458,0.891
+scgen_shared_L2_H800_Z100_seed2,task_044,IL-15,CD14 Mono,scGen_vs_real_ctrl,0.5444,0.00999,0.8588
+scgen_shared_L2_H800_Z100_seed2,task_044,IL-15,CD14 Mono,naive,0.4745,0.010758,0.5407
+scgen_shared_L2_H800_Z100_seed2,task_058,IL-32-beta,CD14 Mono,scGen,0.7589,0.035634,0.9117
+scgen_shared_L2_H800_Z100_seed2,task_058,IL-32-beta,CD14 Mono,scGen_vs_real_ctrl,0.6745,0.034669,0.9378
+scgen_shared_L2_H800_Z100_seed2,task_058,IL-32-beta,CD14 Mono,naive,0.504,0.039487,0.6997
+scgen_shared_L2_H800_Z100_seed2,task_072,IL-4,CD14 Mono,scGen,0.6693,0.013478,0.817
+scgen_shared_L2_H800_Z100_seed2,task_072,IL-4,CD14 Mono,scGen_vs_real_ctrl,0.6281,0.012684,0.8215
+scgen_shared_L2_H800_Z100_seed2,task_072,IL-4,CD14 Mono,naive,0.317,0.016918,0.5623
+scgen_shared_L2_H800_Z200_seed1,task_002,IFN-beta,CD14 Mono,scGen,0.7842,0.01985,0.8698
+scgen_shared_L2_H800_Z200_seed1,task_002,IFN-beta,CD14 Mono,scGen_vs_real_ctrl,0.6236,0.021067,0.7831
+scgen_shared_L2_H800_Z200_seed1,task_002,IFN-beta,CD14 Mono,naive,0.5004,0.02337,0.5922
+scgen_shared_L2_H800_Z200_seed1,task_016,IFN-gamma,CD14 Mono,scGen,0.7317,0.009909,0.9075
+scgen_shared_L2_H800_Z200_seed1,task_016,IFN-gamma,CD14 Mono,scGen_vs_real_ctrl,0.5779,0.010191,0.8008
+scgen_shared_L2_H800_Z200_seed1,task_016,IFN-gamma,CD14 Mono,naive,0.4936,0.011645,0.6628
+scgen_shared_L2_H800_Z200_seed1,task_030,IL-1-beta,CD14 Mono,scGen,0.5336,0.004862,0.7581
+scgen_shared_L2_H800_Z200_seed1,task_030,IL-1-beta,CD14 Mono,scGen_vs_real_ctrl,0.5077,0.004776,0.7087
+scgen_shared_L2_H800_Z200_seed1,task_030,IL-1-beta,CD14 Mono,naive,0.474,0.005032,0.5876
+scgen_shared_L2_H800_Z200_seed1,task_044,IL-15,CD14 Mono,scGen,0.7575,0.008064,0.9141
+scgen_shared_L2_H800_Z200_seed1,task_044,IL-15,CD14 Mono,scGen_vs_real_ctrl,0.6963,0.00757,0.8638
+scgen_shared_L2_H800_Z200_seed1,task_044,IL-15,CD14 Mono,naive,0.4745,0.010758,0.5407
+scgen_shared_L2_H800_Z200_seed1,task_058,IL-32-beta,CD14 Mono,scGen,0.7753,0.034395,0.9004
+scgen_shared_L2_H800_Z200_seed1,task_058,IL-32-beta,CD14 Mono,scGen_vs_real_ctrl,0.5425,0.037812,0.7657
+scgen_shared_L2_H800_Z200_seed1,task_058,IL-32-beta,CD14 Mono,naive,0.504,0.039487,0.6997
+scgen_shared_L2_H800_Z200_seed1,task_072,IL-4,CD14 Mono,scGen,0.6914,0.014185,0.8311
+scgen_shared_L2_H800_Z200_seed1,task_072,IL-4,CD14 Mono,scGen_vs_real_ctrl,0.4676,0.015151,0.6957
+scgen_shared_L2_H800_Z200_seed1,task_072,IL-4,CD14 Mono,naive,0.317,0.016918,0.5623
+scgen_shared_L2_H800_Z200_seed2,task_002,IFN-beta,CD14 Mono,scGen,0.7289,0.020067,0.8022
+scgen_shared_L2_H800_Z200_seed2,task_002,IFN-beta,CD14 Mono,scGen_vs_real_ctrl,0.6913,0.019035,0.8504
+scgen_shared_L2_H800_Z200_seed2,task_002,IFN-beta,CD14 Mono,naive,0.5004,0.02337,0.5922
+scgen_shared_L2_H800_Z200_seed2,task_016,IFN-gamma,CD14 Mono,scGen,0.7616,0.009674,0.9037
+scgen_shared_L2_H800_Z200_seed2,task_016,IFN-gamma,CD14 Mono,scGen_vs_real_ctrl,0.5715,0.010353,0.8879
+scgen_shared_L2_H800_Z200_seed2,task_016,IFN-gamma,CD14 Mono,naive,0.4936,0.011645,0.6628
+scgen_shared_L2_H800_Z200_seed2,task_030,IL-1-beta,CD14 Mono,scGen,0.5938,0.004689,0.7728
+scgen_shared_L2_H800_Z200_seed2,task_030,IL-1-beta,CD14 Mono,scGen_vs_real_ctrl,0.3407,0.006,0.6829
+scgen_shared_L2_H800_Z200_seed2,task_030,IL-1-beta,CD14 Mono,naive,0.474,0.005032,0.5876
+scgen_shared_L2_H800_Z200_seed2,task_044,IL-15,CD14 Mono,scGen,0.8088,0.00691,0.9146
+scgen_shared_L2_H800_Z200_seed2,task_044,IL-15,CD14 Mono,scGen_vs_real_ctrl,0.6615,0.008218,0.8995
+scgen_shared_L2_H800_Z200_seed2,task_044,IL-15,CD14 Mono,naive,0.4745,0.010758,0.5407
+scgen_shared_L2_H800_Z200_seed2,task_058,IL-32-beta,CD14 Mono,scGen,0.8094,0.034143,0.923
+scgen_shared_L2_H800_Z200_seed2,task_058,IL-32-beta,CD14 Mono,scGen_vs_real_ctrl,0.6881,0.033121,0.9366
+scgen_shared_L2_H800_Z200_seed2,task_058,IL-32-beta,CD14 Mono,naive,0.504,0.039487,0.6997
+scgen_shared_L2_H800_Z200_seed2,task_072,IL-4,CD14 Mono,scGen,0.6388,0.014035,0.7907
+scgen_shared_L2_H800_Z200_seed2,task_072,IL-4,CD14 Mono,scGen_vs_real_ctrl,0.5467,0.013861,0.7598
+scgen_shared_L2_H800_Z200_seed2,task_072,IL-4,CD14 Mono,naive,0.317,0.016918,0.5623
