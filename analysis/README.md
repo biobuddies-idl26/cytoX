@@ -17,11 +17,12 @@ except the `.py` scripts, which run from `cytoX/`. The two notebooks need only t
 | `results_all.csv` | one per run × task × model | Every run stacked in the `scgen_baseline` format: `run,task,cytokine,holdout,model,r_all,mse,r_top100`. Built by `build_results.py`. Includes the 84-task scGen grid (L2, L4), shared scGen Z100/Z200 (seed 0 = `scgen_shared_L2_H800_Z*`, seeds 1–2 = `..._seed1/2`), and the learned heads (`heads_Z{100,200}_E32_{srcval,fixed100}_seed{42,43,44}`). |
 | `master_table_per_cytokine.csv` | one per model × cytokine | CD14 Mono values behind the master table, seeds averaged, including R² (which needs the saved predictions, so it can't be recomputed from `results_all.csv`). |
 | `master_table_ours.csv` | one per model | Mean ± sd across the 6 CD14 Mono cytokines for r_all, r_top100, R², MSE. Input to `results_plots.ipynb`. |
-| `master_table.csv` | 30 | Team-reported rows next to our recomputed duplicates, with `flag` / `note` columns (formatted strings, for reading). |
+| `master_table.csv` | 30 | Team-reported rows (corrected table) next to our recomputed duplicates, with `flag` / `note` columns (formatted strings, for reading). |
 | `shared_seed_results.csv` | — | Shared scGen Z100/Z200 per seed (0, 1, 2) × cytokine. |
 | `summary_all_runs_CD14Mono.csv`, `summary_scgen_84tasks.csv` | — | Per-run summaries; here ± is across **seeds**, not cytokines. |
 | `results_L2_vs_L4_H800_Z100.csv` | — | Original 84-task scGen grid (input to `build_results.py`). |
 | `external/reported_team_table.csv` | 8 | The team slide table as reported (r_Δ, R², MSE). |
+| `external/team_table_corrected.csv` | 8 | Corrected team table (2026-12-04): r_all, r_top100, MSE. Only source for the width-sweep and attention rows (no results files); figure 1 plots them as hollow diamonds. |
 | `external/team_shared_Z200_seed_summary.csv` | 252 | Team's shared Z200 seed summary (84 tasks × 3 models), the source of the reported Shared Z200 row. |
 | `external/ahmed_summary.csv`, `external/ahmed_results_per_cytokine.csv` | — | Ahmed's independent CD14 Mono reruns (both controls). |
 

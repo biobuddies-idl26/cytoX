@@ -1,12 +1,12 @@
 source,model,r_all,r_top100,R2,mse,flag,note
-reported,Naive baseline,0.736 ± 0.107,,0.924 ± 0.061,0.333 ± 0.398,questionable,3
-reported,"scGen (default, 800)",0.888 ± 0.060,,0.939 ± 0.056,0.287 ± 0.351,questionable,"3: external pipeline, MSE scale ~20x ours"
-reported,"Width sweep (best, 800)",0.746 ± 0.111,,,0.0044 ± 0.0057,questionable,4: 800 = default config but differs from scGen default row; no source file
-reported,"Depth sweep (best, 2)",0.877 ± 0.067,,,0.0038 ± 0.0052,questionable,5: r_delta shown is our L2 84-task r_top100
-reported,Shared Z100,,,,,,blank in team table; see ours
-reported,Shared Z200,0.9627 ± 0.001,,,0.0013 ± 0.0,questionable,"2: r_top100 of the single best task (CD8 Naive x IFN-beta, seed sd); ours 0.703 (3 seeds)"
-reported,Hybrid Encoder (Attention) + Cosine Similarity Shift,0.920 ± 0.051,,0.957 ± 0.035,0.173 ± 0.208,questionable,1: task set/control/MSE definition unknown; MSE ~20x ours
-reported,Hybrid Encoder (Attention) + Attention Shift,0.857 ± 0.099,,0.936 ± 0.058,0.304 ± 0.362,questionable,1
+reported (corrected 2026-12-04),Naive baseline,0.461 ± 0.071,0.608 ± 0.061,,0.0179 ± 0.0123,match,= ours (CD14 Mono). Was 0.736 / MSE 0.333 before correction
+reported (corrected 2026-12-04),"scGen (default, 800)",0.704 ± 0.079,0.847 ± 0.054,,0.0155 ± 0.0113,match,= ours scGen L2 H800 Z100 (CD14 Mono). Was 0.888 / MSE 0.287
+reported (corrected 2026-12-04),"Width sweep (best, 800)",0.746 ± 0.111,0.888 ± 0.059,,0.0044 ± 0.0057,unverified,"no results file. Different task set (180 runs, all held-out cell types, not CD14 Mono); same config as our L2 84-task row (0.731), within 0.15 sd. Team naive 0.607 vs our 84-task naive 0.597"
+reported (corrected 2026-12-04),"Depth sweep (best, 2)",0.731 ± 0.115,0.877 ± 0.067,,0.0038 ± 0.0052,match,"= ours L2 H800 Z100, all 84 tasks (not CD14 Mono)"
+reported (corrected 2026-12-04),Shared Z100,0.710 ± 0.098,0.863 ± 0.056,,0.0150 ± 0.0109,match,= ours (3 seeds). Was blank
+reported (corrected 2026-12-04),Shared Z200,0.703 ± 0.099,0.858 ± 0.063,,0.0152 ± 0.0108,match,= ours (3 seeds). Was 0.9627 (single-task r_top100)
+reported (corrected 2026-12-04),Hybrid Encoder (Attention) + Cosine Similarity Shift,0.771 ± 0.110,0.920 ± 0.051,,0.173 ± 0.208,unverified,"no results file. Old r_delta 0.920 was r_top100. r plausible (between shared scGen and best heads); MSE ~11x every other CD14 Mono row, so MSE not comparable"
+reported (corrected 2026-12-04),Hybrid Encoder (Attention) + Attention Shift,0.691 ± 0.144,0.857 ± 0.099,,0.304 ± 0.362,unverified,"no results file. Old r_delta 0.857 was r_top100. MSE ~20x other rows, not comparable"
 ours,Naive (CD14 Mono),0.461 ± 0.071,0.608 ± 0.061,0.888 ± 0.075,0.0179 ± 0.0123,duplicate,dup of Naive baseline
 ours,scGen L2 H800 Z100 (CD14 Mono),0.704 ± 0.079,0.847 ± 0.054,,0.0155 ± 0.0113,duplicate,dup of scGen default
 ours,scGen L4 H800 Z100 (CD14 Mono),0.734 ± 0.125,0.874 ± 0.085,,0.0134 ± 0.0111,,
