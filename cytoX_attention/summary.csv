@@ -1,0 +1,7 @@
+config,seeds,description,r_delta,r_all,r_top100,R2,mse_delta,mse,r_delta_CD14,r_delta_NK
+unchanged,1,Predicts no response (floor),nan +/- nan,nan +/- nan,nan +/- nan,0.893 +/- 0.073,0.510 +/- 0.483,0.013 +/- 0.013,,
+hybrid+cosine,3,"MLP + gene-module attention encoder, similarity-weighted shift",0.920 +/- 0.051,0.771 +/- 0.110,0.911 +/- 0.055,0.957 +/- 0.035,0.173 +/- 0.208,0.006 +/- 0.007,0.905,0.935
+mlp+mean,1,"scGen reimplementation: MLP encoder, uniform average shift",0.888 +/- 0.060,0.737 +/- 0.110,0.878 +/- 0.056,0.939 +/- 0.056,0.287 +/- 0.350,0.008 +/- 0.010,0.861,0.915
+hybrid+learned,3,"Attention encoder, trained shift attention (bounded scores, best-epoch checkpoint)",0.857 +/- 0.099,0.691 +/- 0.144,0.838 +/- 0.108,0.936 +/- 0.058,0.304 +/- 0.362,0.009 +/- 0.010,0.801,0.914
+hybrid+learned (original),1,"Attention encoder, trained shift attention, uncapped scores (collapsed)",0.838 +/- 0.083,0.606 +/- 0.144,0.814 +/- 0.085,0.929 +/- 0.061,0.324 +/- 0.402,0.009 +/- 0.011,0.801,0.875
+naive,1,No network: average gene-level change of training cell types,0.736 +/- 0.111,0.574 +/- 0.134,0.724 +/- 0.115,0.924 +/- 0.063,0.333 +/- 0.413,0.010 +/- 0.011,0.638,0.835
