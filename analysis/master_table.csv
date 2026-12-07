@@ -1,0 +1,31 @@
+source,model,r_all,r_top100,R2,mse,flag,note
+reported (corrected 2026-12-04),Naive baseline,0.461 ± 0.071,0.608 ± 0.061,,0.0179 ± 0.0123,match,= ours (CD14 Mono). Was 0.736 / MSE 0.333 before correction
+reported (corrected 2026-12-04),"scGen (default, 800)",0.704 ± 0.079,0.847 ± 0.054,,0.0155 ± 0.0113,match,= ours scGen L2 H800 Z100 (CD14 Mono). Was 0.888 / MSE 0.287
+reported (corrected 2026-12-04),"Width sweep (best, 800)",0.746 ± 0.111,0.888 ± 0.059,,0.0044 ± 0.0057,unverified,"no results file. Different task set (180 runs, all held-out cell types, not CD14 Mono); same config as our L2 84-task row (0.731), within 0.15 sd. Team naive 0.607 vs our 84-task naive 0.597"
+reported (corrected 2026-12-04),"Depth sweep (best, 2)",0.731 ± 0.115,0.877 ± 0.067,,0.0038 ± 0.0052,match,"= ours L2 H800 Z100, all 84 tasks (not CD14 Mono)"
+reported (corrected 2026-12-04),Shared Z100,0.710 ± 0.098,0.863 ± 0.056,,0.0150 ± 0.0109,match,= ours (3 seeds). Was blank
+reported (corrected 2026-12-04),Shared Z200,0.703 ± 0.099,0.858 ± 0.063,,0.0152 ± 0.0108,match,= ours (3 seeds). Was 0.9627 (single-task r_top100)
+reported (corrected 2026-12-04),Hybrid Encoder (Attention) + Cosine Similarity Shift,0.771 ± 0.110,0.920 ± 0.051,,0.173 ± 0.208,unverified,"no results file. Old r_delta 0.920 was r_top100. r plausible (between shared scGen and best heads); MSE ~11x every other CD14 Mono row, so MSE not comparable"
+reported (corrected 2026-12-04),Hybrid Encoder (Attention) + Attention Shift,0.691 ± 0.144,0.857 ± 0.099,,0.304 ± 0.362,unverified,"no results file. Old r_delta 0.857 was r_top100. MSE ~20x other rows, not comparable"
+ours,Naive (CD14 Mono),0.461 ± 0.071,0.608 ± 0.061,0.888 ± 0.075,0.0179 ± 0.0123,duplicate,dup of Naive baseline
+ours,scGen L2 H800 Z100 (CD14 Mono),0.704 ± 0.079,0.847 ± 0.054,,0.0155 ± 0.0113,duplicate,dup of scGen default
+ours,scGen L4 H800 Z100 (CD14 Mono),0.734 ± 0.125,0.874 ± 0.085,,0.0134 ± 0.0111,,
+ours,scGen L2 H800 Z100 (all 84 tasks),0.731 ± 0.115,0.877 ± 0.067,,0.0038 ± 0.0052,duplicate,dup of Width/Depth sweep rows
+ours,Shared scGen Z100 (3 seeds),0.710 ± 0.098,0.863 ± 0.056,0.903 ± 0.067,0.0150 ± 0.0109,duplicate,dup of Shared Z100
+ours,Shared scGen Z200 (3 seeds),0.703 ± 0.099,0.858 ± 0.063,0.902 ± 0.069,0.0152 ± 0.0108,duplicate,dup of Shared Z200
+ours,Head Z100 global (srcval),0.786 ± 0.046,0.880 ± 0.034,0.927 ± 0.045,0.0114 ± 0.0075,,primary
+ours,Head Z100 affine (srcval),0.740 ± 0.114,0.852 ± 0.095,0.935 ± 0.046,0.0104 ± 0.0077,,primary
+ours,Head Z100 nonlinear (srcval),0.749 ± 0.136,0.859 ± 0.121,0.938 ± 0.042,0.0100 ± 0.0072,,primary
+ours,Head Z100 hybrid (srcval),0.813 ± 0.069,0.904 ± 0.062,0.954 ± 0.032,0.0075 ± 0.0055,,primary
+ours,Head Z100 global (fixed100),0.797 ± 0.050,0.890 ± 0.038,0.935 ± 0.040,0.0103 ± 0.0067,,sensitivity
+ours,Head Z100 affine (fixed100),0.744 ± 0.108,0.862 ± 0.089,0.942 ± 0.038,0.0098 ± 0.0067,,sensitivity
+ours,Head Z100 nonlinear (fixed100),0.805 ± 0.086,0.898 ± 0.072,0.953 ± 0.029,0.0077 ± 0.0053,,sensitivity
+ours,Head Z100 hybrid (fixed100),0.820 ± 0.067,0.909 ± 0.056,0.954 ± 0.035,0.0077 ± 0.0062,,sensitivity
+ours,Head Z200 global (srcval),0.775 ± 0.044,0.876 ± 0.039,0.923 ± 0.049,0.0122 ± 0.0080,,primary
+ours,Head Z200 affine (srcval),0.669 ± 0.140,0.831 ± 0.096,0.931 ± 0.041,0.0120 ± 0.0074,,primary
+ours,Head Z200 nonlinear (srcval),0.763 ± 0.112,0.876 ± 0.098,0.943 ± 0.037,0.0095 ± 0.0066,,primary
+ours,Head Z200 hybrid (srcval),0.804 ± 0.065,0.906 ± 0.055,0.952 ± 0.033,0.0081 ± 0.0058,,primary
+ours,Head Z200 global (fixed100),0.794 ± 0.056,0.891 ± 0.040,0.932 ± 0.042,0.0108 ± 0.0069,,sensitivity
+ours,Head Z200 affine (fixed100),0.700 ± 0.135,0.843 ± 0.097,0.939 ± 0.030,0.0110 ± 0.0059,,sensitivity
+ours,Head Z200 nonlinear (fixed100),0.796 ± 0.096,0.896 ± 0.075,0.952 ± 0.030,0.0077 ± 0.0051,,sensitivity
+ours,Head Z200 hybrid (fixed100),0.821 ± 0.071,0.913 ± 0.052,0.953 ± 0.034,0.0076 ± 0.0059,,sensitivity

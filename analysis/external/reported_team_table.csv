@@ -1,0 +1,9 @@
+model,r_delta,r_delta_sd,R2,R2_sd,mse,mse_sd,note
+Naive baseline,0.736,0.107,0.924,0.061,0.333,0.398,
+scGen (default; 800),0.888,0.060,0.939,0.056,0.287,0.351,
+Width sweep (best; 800),0.746,0.111,,,0.0044,0.0057,dagger in team table
+Depth sweep (best; 2),0.877,0.067,,,0.0038,0.0052,asterisk in team table
+Shared Z100,,,,,,,blank in team table
+Shared Z200,0.9627,0.001,,,0.0013,0.0,
+Hybrid Encoder (Attention) + Cosine Similarity Shift,0.920,0.051,0.957,0.035,0.173,0.208,
+Hybrid Encoder (Attention) + Attention Shift,0.857,0.099,0.936,0.058,0.304,0.362,

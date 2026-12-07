@@ -1,0 +1,9 @@
+key,model,r_all,r_all_sd,r_top100,r_top100_sd,mse,mse_sd,note
+attention_cosine,Hybrid Encoder (Attention) + Cosine Similarity Shift,0.771,0.110,0.920,0.051,0.173,0.208,no results file; MSE scale ~11x other CD14 Mono rows
+attention_shift,Hybrid Encoder (Attention) + Attention Shift,0.691,0.144,0.857,0.099,0.304,0.362,no results file; MSE scale ~20x other CD14 Mono rows
+shared_Z100,Shared Z100,0.710,0.098,0.863,0.056,0.0150,0.0109,
+shared_Z200,Shared Z200,0.703,0.099,0.858,0.063,0.0152,0.0108,
+scgen_default,"scGen (default, 800)",0.704,0.079,0.847,0.054,0.0155,0.0113,
+naive,Naive baseline,0.461,0.071,0.608,0.061,0.0179,0.0123,
+width_800,"Width sweep (best, 800)",0.746,0.111,0.888,0.059,0.0044,0.0057,"dagger: 180 runs, one held-out cell type per run, r over 7,000 genes (naive = 0.607 here); no results file"
+depth_2,"Depth sweep (best, 2)",0.731,0.115,0.877,0.067,0.0038,0.0052,asterisk
