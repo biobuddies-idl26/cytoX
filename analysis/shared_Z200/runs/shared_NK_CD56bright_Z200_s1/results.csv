@@ -1,0 +1,19 @@
+cytokine,holdout,model,r_all,mse,r_top100
+"IFN-beta","NK CD56bright",scGen,0.8296,0.001405,0.9310
+"IFN-beta","NK CD56bright",scGen_vs_real_ctrl,0.8124,0.001569,0.9311
+"IFN-beta","NK CD56bright",naive,0.7647,0.002162,0.8818
+"IFN-gamma","NK CD56bright",scGen,0.6070,0.001095,0.7641
+"IFN-gamma","NK CD56bright",scGen_vs_real_ctrl,0.5825,0.001239,0.7753
+"IFN-gamma","NK CD56bright",naive,0.5703,0.001429,0.7104
+"IL-1-beta","NK CD56bright",scGen,0.5119,0.001380,0.7023
+"IL-1-beta","NK CD56bright",scGen_vs_real_ctrl,0.4796,0.001571,0.6704
+"IL-1-beta","NK CD56bright",naive,0.5500,0.001352,0.7400
+"IL-15","NK CD56bright",scGen,0.7769,0.009031,0.8950
+"IL-15","NK CD56bright",scGen_vs_real_ctrl,0.7692,0.008770,0.8997
+"IL-15","NK CD56bright",naive,0.5707,0.011369,0.7016
+"IL-32-beta","NK CD56bright",scGen,0.7472,0.002929,0.8581
+"IL-32-beta","NK CD56bright",scGen_vs_real_ctrl,0.7264,0.002981,0.8530
+"IL-32-beta","NK CD56bright",naive,0.5251,0.004447,0.7214
+"IL-4","NK CD56bright",scGen,0.5713,0.005752,0.8048
+"IL-4","NK CD56bright",scGen_vs_real_ctrl,0.5427,0.005883,0.7942
+"IL-4","NK CD56bright",naive,0.5424,0.005826,0.7500

@@ -1,0 +1,19 @@
+cytokine,holdout,model,r_all,mse,r_top100
+"IFN-beta","CD14 Mono",scGen,0.7620,0.019305,0.8575
+"IFN-beta","CD14 Mono",scGen_vs_real_ctrl,0.6509,0.020983,0.8008
+"IFN-beta","CD14 Mono",naive,0.5004,0.023370,0.5922
+"IFN-gamma","CD14 Mono",scGen,0.7468,0.009743,0.9144
+"IFN-gamma","CD14 Mono",scGen_vs_real_ctrl,0.5637,0.011117,0.8388
+"IFN-gamma","CD14 Mono",naive,0.4936,0.011645,0.6628
+"IL-1-beta","CD14 Mono",scGen,0.4777,0.005092,0.7383
+"IL-1-beta","CD14 Mono",scGen_vs_real_ctrl,0.3465,0.005717,0.6783
+"IL-1-beta","CD14 Mono",naive,0.4740,0.005032,0.5876
+"IL-15","CD14 Mono",scGen,0.7126,0.007934,0.9052
+"IL-15","CD14 Mono",scGen_vs_real_ctrl,0.6293,0.008923,0.8539
+"IL-15","CD14 Mono",naive,0.4745,0.010758,0.5407
+"IL-32-beta","CD14 Mono",scGen,0.7855,0.033671,0.9163
+"IL-32-beta","CD14 Mono",scGen_vs_real_ctrl,0.7629,0.034303,0.9337
+"IL-32-beta","CD14 Mono",naive,0.5040,0.039487,0.6997
+"IL-4","CD14 Mono",scGen,0.6677,0.013467,0.8435
+"IL-4","CD14 Mono",scGen_vs_real_ctrl,0.6491,0.013315,0.8484
+"IL-4","CD14 Mono",naive,0.3170,0.016918,0.5623

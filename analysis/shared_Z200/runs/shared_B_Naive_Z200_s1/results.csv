@@ -1,0 +1,19 @@
+cytokine,holdout,model,r_all,mse,r_top100
+"IFN-beta","B Naive",scGen,0.7684,0.002977,0.8766
+"IFN-beta","B Naive",scGen_vs_real_ctrl,0.7684,0.002869,0.8693
+"IFN-beta","B Naive",naive,0.5578,0.005252,0.7318
+"IFN-gamma","B Naive",scGen,0.6455,0.000948,0.8105
+"IFN-gamma","B Naive",scGen_vs_real_ctrl,0.6100,0.001146,0.8180
+"IFN-gamma","B Naive",naive,0.5049,0.001607,0.6787
+"IL-1-beta","B Naive",scGen,0.6095,0.001114,0.6896
+"IL-1-beta","B Naive",scGen_vs_real_ctrl,0.6059,0.001200,0.6941
+"IL-1-beta","B Naive",naive,0.4689,0.001541,0.7924
+"IL-15","B Naive",scGen,0.7750,0.001542,0.9196
+"IL-15","B Naive",scGen_vs_real_ctrl,0.7687,0.001749,0.9174
+"IL-15","B Naive",naive,0.5500,0.003565,0.8406
+"IL-32-beta","B Naive",scGen,0.5723,0.001708,0.7656
+"IL-32-beta","B Naive",scGen_vs_real_ctrl,0.5247,0.002147,0.7283
+"IL-32-beta","B Naive",naive,0.4341,0.002825,0.6991
+"IL-4","B Naive",scGen,0.7716,0.008613,0.8978
+"IL-4","B Naive",scGen_vs_real_ctrl,0.6974,0.008514,0.8672
+"IL-4","B Naive",naive,0.4088,0.011256,0.5716

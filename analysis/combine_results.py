@@ -18,7 +18,7 @@ Or import it:
 import argparse
 import glob
 import os
-
+import re
 import pandas as pd
 
 DEFAULT_PATTERN = "scgen_runs_L*_H800_Z100/task_*/results.csv"
@@ -67,6 +67,21 @@ def summarize(df, expected_tasks=84):
         print(f"{run}: {n} tasks{flag}")
     print(f"total rows: {len(df)}, columns: {list(df.columns)}")
 
+def seed_summary(df, metrics=("r_all", "mse", "r_top100")):
+    # mean and sd across seeds for each config x cytokine x held-out x model
+    # the results.csv folder is the task column for nested runs (task_000) and
+    # the run name for flat runs (data/shared_CD16_Mono_Z200_s0/results.csv)
+    nested = df["task"].str.match(r"task_\d+$")
+    folder = df["run"].where(nested, df["task"])
+    df = df.assign(config=folder.str.replace(r"_s\d+$", "", regex=True),
+                   seed=folder.str.extract(r"_s(\d+)$")[0].fillna("unseeded"))
+    keys = ["config", "cytokine", "holdout", "model"]
+    out = df.groupby(keys)[list(metrics)].agg(["mean", "std"]).round(4)
+    out.columns = [f"{m}_{s}" for m, s in out.columns]
+    out.insert(0, "n_seeds", df.groupby(keys).size())
+    out.insert(1, "seeds", df.groupby(keys)["seed"].agg(lambda s: ",".join(sorted(s))))
+    return out.reset_index()
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
@@ -76,12 +91,19 @@ def main():
     parser.add_argument("--out", default=DEFAULT_OUT,
                         help=f"where to save the combined CSV (default: {DEFAULT_OUT})")
     parser.add_argument("--expected-tasks", type=int, default=84)
+    parser.add_argument("--seed-summary", default=None,
+                        help="also save mean and SD across seeds per task to this CSV")
     args = parser.parse_args()
 
     df = combine_results(args.pattern)
     summarize(df, args.expected_tasks)
     df.to_csv(args.out, index=False)
     print(f"saved {args.out}")
+    if args.seed_summary:
+        summ = seed_summary(df)
+        summ.to_csv(args.seed_summary, index=False)
+        print(f"saved {args.seed_summary}: {len(summ)} rows, "
+              f"seeds per task {summ.n_seeds.min()}-{summ.n_seeds.max()}")
 
 
 if __name__ == "__main__":

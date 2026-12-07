@@ -1,0 +1,19 @@
+cytokine,holdout,model,r_all,mse,r_top100
+"IFN-beta","B Intermediate/Memory",scGen,0.7505,0.002006,0.8667
+"IFN-beta","B Intermediate/Memory",scGen_vs_real_ctrl,0.7103,0.002367,0.8623
+"IFN-beta","B Intermediate/Memory",naive,0.6230,0.003526,0.7423
+"IFN-gamma","B Intermediate/Memory",scGen,0.5446,0.001004,0.7087
+"IFN-gamma","B Intermediate/Memory",scGen_vs_real_ctrl,0.5075,0.001205,0.6900
+"IFN-gamma","B Intermediate/Memory",naive,0.4978,0.001520,0.7105
+"IL-1-beta","B Intermediate/Memory",scGen,0.5296,0.001047,0.6997
+"IL-1-beta","B Intermediate/Memory",scGen_vs_real_ctrl,0.5083,0.001225,0.6826
+"IL-1-beta","B Intermediate/Memory",naive,0.5135,0.001230,0.7708
+"IL-15","B Intermediate/Memory",scGen,0.8130,0.000894,0.9344
+"IL-15","B Intermediate/Memory",scGen_vs_real_ctrl,0.7891,0.001035,0.9289
+"IL-15","B Intermediate/Memory",naive,0.6160,0.002729,0.8223
+"IL-32-beta","B Intermediate/Memory",scGen,0.5771,0.001907,0.8114
+"IL-32-beta","B Intermediate/Memory",scGen_vs_real_ctrl,0.5363,0.002121,0.7973
+"IL-32-beta","B Intermediate/Memory",naive,0.4558,0.002988,0.7150
+"IL-4","B Intermediate/Memory",scGen,0.7817,0.002588,0.8784
+"IL-4","B Intermediate/Memory",scGen_vs_real_ctrl,0.7442,0.002763,0.8788
+"IL-4","B Intermediate/Memory",naive,0.4901,0.004639,0.6850

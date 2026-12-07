@@ -1,0 +1,19 @@
+cytokine,holdout,model,r_all,mse,r_top100
+"IFN-beta","CD8 Naive",scGen,0.9013,0.001244,0.9622
+"IFN-beta","CD8 Naive",scGen_vs_real_ctrl,0.8889,0.001294,0.9608
+"IFN-beta","CD8 Naive",naive,0.7623,0.002642,0.9157
+"IFN-gamma","CD8 Naive",scGen,0.7975,0.001014,0.9280
+"IFN-gamma","CD8 Naive",scGen_vs_real_ctrl,0.7500,0.001055,0.9158
+"IFN-gamma","CD8 Naive",naive,0.6700,0.001374,0.9224
+"IL-1-beta","CD8 Naive",scGen,0.8044,0.000931,0.9231
+"IL-1-beta","CD8 Naive",scGen_vs_real_ctrl,0.7468,0.000962,0.9029
+"IL-1-beta","CD8 Naive",naive,0.6761,0.001180,0.8832
+"IL-15","CD8 Naive",scGen,0.8776,0.002139,0.9412
+"IL-15","CD8 Naive",scGen_vs_real_ctrl,0.8713,0.001940,0.9467
+"IL-15","CD8 Naive",naive,0.7187,0.003501,0.8527
+"IL-32-beta","CD8 Naive",scGen,0.6872,0.000927,0.8312
+"IL-32-beta","CD8 Naive",scGen_vs_real_ctrl,0.6858,0.001009,0.8503
+"IL-32-beta","CD8 Naive",naive,0.4302,0.002570,0.6778
+"IL-4","CD8 Naive",scGen,0.8918,0.003351,0.9500
+"IL-4","CD8 Naive",scGen_vs_real_ctrl,0.8771,0.003215,0.9468
+"IL-4","CD8 Naive",naive,0.5916,0.006406,0.8505

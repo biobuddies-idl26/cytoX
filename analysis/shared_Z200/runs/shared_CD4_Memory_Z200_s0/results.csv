@@ -1,0 +1,19 @@
+cytokine,holdout,model,r_all,mse,r_top100
+"IFN-beta","CD4 Memory",scGen,0.9037,0.001718,0.9556
+"IFN-beta","CD4 Memory",scGen_vs_real_ctrl,0.8978,0.001597,0.9586
+"IFN-beta","CD4 Memory",naive,0.8306,0.002084,0.9311
+"IFN-gamma","CD4 Memory",scGen,0.8095,0.001147,0.9073
+"IFN-gamma","CD4 Memory",scGen_vs_real_ctrl,0.7920,0.001052,0.8893
+"IFN-gamma","CD4 Memory",naive,0.7105,0.001335,0.9128
+"IL-1-beta","CD4 Memory",scGen,0.7771,0.001281,0.8715
+"IL-1-beta","CD4 Memory",scGen_vs_real_ctrl,0.7424,0.001241,0.8630
+"IL-1-beta","CD4 Memory",naive,0.6929,0.001336,0.8619
+"IL-15","CD4 Memory",scGen,0.8642,0.001413,0.9293
+"IL-15","CD4 Memory",scGen_vs_real_ctrl,0.8656,0.001331,0.9276
+"IL-15","CD4 Memory",naive,0.7708,0.002165,0.8993
+"IL-32-beta","CD4 Memory",scGen,0.7582,0.000883,0.8770
+"IL-32-beta","CD4 Memory",scGen_vs_real_ctrl,0.7421,0.000967,0.8529
+"IL-32-beta","CD4 Memory",naive,0.5896,0.001948,0.8441
+"IL-4","CD4 Memory",scGen,0.8459,0.004108,0.9327
+"IL-4","CD4 Memory",scGen_vs_real_ctrl,0.8500,0.003809,0.9400
+"IL-4","CD4 Memory",naive,0.6828,0.005513,0.8602
