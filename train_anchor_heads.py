@@ -157,6 +157,8 @@ def main():
     p.add_argument('--cytokines', nargs='+', default=CYTOKINES)
     p.add_argument('--keep-rare', action='store_true')
     p.add_argument('--variants', nargs='+', choices=['none', 'mean', 'cosine'], default=['none', 'mean', 'cosine'])
+    p.add_argument('--head-variants', nargs='+', choices=['none', 'mean', 'cosine'], default=None,
+                   help='variants to train heads for (default: all of --variants); the others are scored as anchors only')
     p.add_argument('--seeds', nargs='+', type=int, default=[42, 43, 44])
     p.add_argument('--val-types', nargs='+', default=['B Naive', 'NKT'])
     p.add_argument('--epochs', type=int, default=100)
@@ -175,6 +177,8 @@ def main():
     args = p.parse_args()
     if args.outdir.exists() and any(args.outdir.iterdir()):
         p.error('use a new or empty --outdir')
+    if args.head_variants is None:
+        args.head_variants = args.variants
 
     data, ct, cc, train, tc, c0, z, sources, model, checkpoint = load_data(args)
     module = model.module
@@ -224,6 +228,8 @@ def main():
                 add(f'anchor_only_{variant}', None, c,
                     predict_mean(module, None, target_z, ci, tensor(a_target[ci], args.device),
                                  args.eval_batch_size).cpu().numpy())
+        if variant not in args.head_variants:
+            continue
         groups = []
         for i, t in enumerate(sources):
             pz = tensor(z[(tc == t) & (c0 == 'PBS')], args.device)
