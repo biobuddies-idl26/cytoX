@@ -1,0 +1,4 @@
+cytokine,holdout,model,r_all,mse,r_top100,n_hidden,n_latent,n_layers,dropout,seed
+"IL-4","Treg",scGen,0.6805,0.001409,0.8624,800,100,2,0.2,1
+"IL-4","Treg",scGen_vs_real_ctrl,0.6723,0.001689,0.8676,800,100,2,0.2,1
+"IL-4","Treg",naive,0.6421,0.001704,0.8549,800,100,2,0.2,1

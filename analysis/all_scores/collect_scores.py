@@ -5,6 +5,7 @@ Sources
   attention_all_results.csv    main: attention runs (CD14 + NK)
   shared_Z200_results.csv      scgen-shared-VAE: shared Z200, 14 cell types x seeds
   delta_scores.csv (optional)  every results.csv found on Delta (see collect_delta.py)
+  data/sweeps/width_3seed      width sweep, 3 seeds (Mac run, copied from the Passport drive)
 
 One row = one model's prediction for one (cell type, cytokine) pair in one run.
 Columns that a source doesn't report are left empty.
@@ -247,6 +248,27 @@ def from_blend(paths):
     return rows
 
 
+def from_width_sweep(paths):
+    # run_width_sweep.sh on the Mac (Nov 18-19): 4 cell types x 3 cytokines x 5 widths x 3 seeds,
+    # one VAE per cytokine. Copied from the Passport drive (cytox-local/width_sweep) to
+    # data/sweeps/width_3seed/<cytokine>__<cell type>/h<width>_s<seed>/results.csv
+    rows = []
+    for p in paths:
+        h, seed = re.search(r"/h(\d+)_s(\d+)/results\.csv$", p).groups()
+        for r in pd.read_csv(p).to_dict("records"):
+            model, ref = split_model(r["model"])
+            rows.append(dict(source="local:data/sweeps/width_3seed", owner="neha",
+                             run=f"width_sweep_3seed_h{h}", family="scgen_per_cytokine",
+                             n_layers=int(r["n_layers"]), n_hidden=int(h), n_latent=int(r["n_latent"]),
+                             variant="width_sweep", seed=int(seed),
+                             trained_without=f"{r['holdout']} x {r['cytokine']}",
+                             cell_type=r["holdout"], cytokine=r["cytokine"],
+                             model="scgen" if model == "scGen" else model, delta_vs=ref,
+                             r_all=r["r_all"], mse=r["mse"], r_top100=r["r_top100"],
+                             has_preds_on_delta=False))
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results-all", default="results_all.csv")
@@ -258,6 +280,7 @@ def main():
     ap.add_argument("--anchor-heads", nargs="*", default=[])
     ap.add_argument("--local-shared", nargs="*", default=[])
     ap.add_argument("--blend", nargs="*", default=[])
+    ap.add_argument("--width-sweep", nargs="*", default=[])
     ap.add_argument("--out", default="all_scores.csv")
     a = ap.parse_args()
 
@@ -270,6 +293,7 @@ def main():
     rows += from_anchor_heads(a.anchor_heads)
     rows += from_local_shared(a.local_shared)
     rows += from_blend(a.blend)
+    rows += from_width_sweep(a.width_sweep)
     df = pd.DataFrame(rows).reindex(columns=COLS)
     df = df.replace({np.nan: None})
     df.to_csv(a.out, index=False)

@@ -1,0 +1,29 @@
+\begin{table}[t]
+  \centering
+  \caption{Prediction of the cytokine response in held-out cell types (14 cell types $\times$ 6 cytokines = 84 tasks).
+  $\Delta$ is taken against the real PBS mean of the held-out cell type; metrics use all 7{,}000 genes.
+  Values are mean $\pm$ s.d. over tasks (top-100 $r_\Delta$: mean); the learned head and blend are averaged over 3 seeds within each task first.
+  Each method is compared with the method it builds on: mean difference in $r_\Delta$, number of held-out cell types
+  in which it has the higher mean $r_\Delta$, and a paired Wilcoxon signed-rank test over the 84 tasks.
+  The bottom five rows share one VAE per held-out cell type.}
+  \label{tab:main}
+  \small
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular}{lccc lccc}
+    \toprule
+    & & & & \multicolumn{4}{c}{Paired comparison ($r_\Delta$)} \\
+    \cmidrule(l){5-8}
+    Method & $r_\Delta$ & $r_\Delta$ (top 100) & $\mathrm{MSE}_\Delta$ ($\times10^{-3}$) & vs. & Diff. & Cell types & $p$ \\
+    \midrule
+Naive mean shift & 0.597 $\pm$ 0.12 & 0.773 & 4.72 $\pm$ 5.7 &  &  &  &  \\
+scGen & 0.679 $\pm$ 0.13 & 0.863 & 4.04 $\pm$ 5.3 & naive & +0.083 & 13/14 & $<10^{-4}$ \\
+\addlinespace
+Shared scGen & 0.679 $\pm$ 0.16 & 0.841 & 3.91 $\pm$ 4.9 & scGen & 0.000 & 7/14 & 0.55 \\
+Uniform weights & 0.692 $\pm$ 0.16 & 0.839 & 3.90 $\pm$ 5.0 & shared scGen & +0.013 & 12/14 & $<10^{-4}$ \\
+\addlinespace
+Cosine attention & 0.758 $\pm$ 0.13 & 0.889 & 2.90 $\pm$ 3.4 & uniform & +0.066 & 13/14 & $<10^{-4}$ \\
+Learned shift head & 0.778 $\pm$ 0.12 & 0.891 & 2.82 $\pm$ 3.0 & shared scGen & +0.099 & 14/14 & $<10^{-4}$ \\
+Blend & 0.783 $\pm$ 0.11 & 0.899 & 2.64 $\pm$ 3.0 & head & +0.006 & 11/14 & 0.006 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

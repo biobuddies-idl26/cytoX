@@ -1,0 +1,4 @@
+cytokine,holdout,model,r_all,mse,r_top100,n_hidden,n_latent,n_layers,dropout,seed
+"IFN-beta","CD4 Naive",scGen,0.9059,0.001259,0.9747,800,100,2,0.2,1
+"IFN-beta","CD4 Naive",scGen_vs_real_ctrl,0.8744,0.001379,0.9699,800,100,2,0.2,1
+"IFN-beta","CD4 Naive",naive,0.7855,0.002250,0.8864,800,100,2,0.2,1

@@ -1,0 +1,362 @@
+\documentclass{article}
+
+% \usepackage{natbib}
+% if you need to pass options to natbib, use, e.g.:
+   % \PassOptionsToPackage{numbers, compress}{natbib}
+   \PassOptionsToPackage{numbers,sort&compress}{natbib}
+% before loading neurips_2019
+
+% ready for submission
+% \usepackage{neurips_2019}
+
+% to compile a preprint version, e.g., for submission to arXiv, add add the
+% [preprint] option:
+%     \usepackage[preprint]{neurips_2019}
+
+% to compile a camera-ready version, add the [final] option, e.g.:
+     \usepackage[final]{neurips_2019}
+
+% to avoid loading the natbib package, add option nonatbib:
+    % \usepackage[nonatbib]{neurips_2019}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{tabularx}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.85}
+\setlength{\textfloatsep}{12pt plus 2pt minus 4pt}
+
+\title{Borrow Wisely: Predicting Cytokine Responses in Unseen Immune Cell Types}
+
+\author{%
+  Alfred Liu\textsuperscript{1}, Neha Thakar\textsuperscript{1}, Vedika Sridhar\textsuperscript{1}, \\ Sriya Veeramachaneni\textsuperscript{1}, Ahmed S.\ Abouhashem\textsuperscript{1} \\
+  \textsuperscript{1}Mellon College of Science\\
+  Carnegie Mellon University\\
+  Pittsburgh, PA 15213 \\
+  \texttt{\{alfredl, nthakar, vedikas, sveerama\}@andrew.cmu.edu} \\
+}
+% TODO: add Ahmed's Andrew ID to the email line and check his affiliation.
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Cytokines are secreted proteins that bind to surface receptors on nearby cells, driving transcriptional responses \citep{zhang2007cytokines}. We constructed models that predict a cell type's response to a cytokine when that cell type was never seen treated, using single-cell RNA-sequencing (scRNA-seq) data from the Human Cytokine Dictionary (HCD), which profiles 90 cytokine perturbations across 12 donors in over 9.69 million peripheral blood mononuclear cells (PBMCs) \citep{oesinghaus2025cytokine}. Our architecture is inspired by scGen, which combines a variational autoencoder (VAE) with latent-space vector arithmetic \citep{lotfollahi2019scgen}. Holding out each of 14 cell types in turn and predicting its response to 6 cytokines (84 tasks), scGen reaches a mean Pearson correlation of 0.679 between predicted and observed expression changes. Larger VAEs and a VAE shared across cytokines did not improve this, but choosing which training cell types to borrow the response from did: weighting each training cell type by its similarity to the held-out one (attention over cell types) raised the correlation to 0.758 without additional training or an attention encoder. A learned shift network on the frozen VAE reached 0.778 and improved on scGen in all 14 cell types, and averaging the two predictions gave 0.783. Transcription factor (TF) activity inferred from predicted expression tracked observed TF changes (mean $r = 0.76$) more closely than a VAE trained on TF activity directly ($r = 0.72$).
+\end{abstract}
+
+\section{Motivation \& Objectives}
+
+Cytokines are proteins that mediate inflammatory responses and have significant downstream effects in diseases such as rheumatoid arthritis and cancer \citep{zhang2007cytokines}. All cells in a blood sample share the same genome, but each cell type (monocytes, T cells, B cells, natural killer cells) uses a different set of genes, so the same cytokine switches different genes on and off in different cell types. Measuring the effect of each cytokine per cell type is experimentally impractical, and prior to the publication of the HCD, large-scale datasets profiling cellular responses to cytokine perturbations were not available. However, the HCD is still limited to PBMCs, leaving cytokine responses in other cell types largely unexplored. A model that generalizes cytokine-induced transcriptional responses across cell types could extend the utility of this dataset beyond the cell types profiled, and inferring cytokine-induced TF activity could help identify cytokines that activate disease-relevant TFs.
+
+To investigate these capabilities, our primary objective is to accurately predict a cell type's transcriptional response to a cytokine when that cell type's response is withheld from the training set. Specifically, we aim to achieve a Pearson correlation of \(r \geq 0.5\) between predicted and experimentally observed transcriptional responses. Our secondary objective is to determine whether these predicted responses can be used to infer TF activity from the expression of downstream target genes. We consider this successful if it achieves a Spearman correlation of at least 0.5 and recovers at least 5 of the top 10 experimentally inferred TFs on held-out cell types.
+
+\section{Related Work \& Background}
+
+\subsection{Literature Review}
+The rise of large-scale single-cell atlases and large language models has inspired single-cell foundation models (scFMs), pretrained on vast datasets to learn biological patterns shared across tissues, cell types, and conditions \citep{baek2025single}. A fundamental goal for scFMs is cell state transfer, the ability to generalize the effect of a perturbation measured in one cell type to unencountered cell types \citep{li2026systematic}.
+
+As of 2026, many of the best performing models for this task are VAE-based. scGen is an early VAE model for perturbation-response prediction and continues to be evaluated alongside newer diffusion-based approaches like Squidiff \citep{li2026systematic}. trVAE conditions the VAE on experimental conditions and aligns cell distributions with a maximum mean discrepancy penalty \citep{lotfollahi2020conditional}. scVIDR uses linear regression on control-cell latent codes to make perturbation effects cell-type specific, including at unobserved doses \citep{kana2023generative}, and our learned shift follows it in making the shift depend on the control cell. scPRAM combines a VAE with optimal transport and attention to weight training cells by their similarity to the query cells \citep{jiang2024scpram}; our attention over training cell types applies this idea to whole cell types. VAEs suit this task because they compress expression into a low-dimensional latent space where perturbation effects are easier to transfer, consistent with the Sparse Mechanism Shift hypothesis that a perturbation affects only a subset of biological mechanisms \citep{scholkopf2021towards}.
+
+\subsection{Background}
+
+We adopt the out-of-sample evaluation design of scGen \citep{lotfollahi2019scgen}: one cell type's cytokine-treated cells are left out of training while its control cells are retained, and the model predicts that cell type's expression under treatment from its control cells. scGen evaluated a single perturbation per model; we cover six cytokines and repeat the hold-out for each of 14 cell types, giving 84 (cell type, cytokine) test pairs, with one held-out cell type per model.
+
+Our baselines follow recent benchmarks, which find that deep perturbation models often fail to outperform simple linear approaches \citep{ahlmann2025deep}: an unchanged-control baseline that predicts no response, and a gene-space vector arithmetic baseline used in several cell state transfer studies, which found latent-space arithmetic more accurate \citep{li2026systematic, lotfollahi2019scgen}. Our primary metric is the Pearson correlation ($r_\Delta$) between predicted and observed expression changes (treated minus control), which measures the cytokine response itself rather than baseline expression \citep{li2026systematic}.
+
+\section{Methodology}
+
+\subsection{Dataset}
+
+We use the Human Cytokine Dictionary (HCD) \citep{oesinghaus2025cytokine}, which contains over 9.69 million PBMCs from 12 donors treated for 24 hours with 90 cytokines or PBS (no treatment), annotated into 18 cell types. We drew a balanced subset of up to 500 cells per (cytokine, cell type) group, selected the top 7,000 highly variable genes on raw counts (Seurat v3 method), normalized each cell to $10^4$ total counts, and applied $\log(1+x)$. Four rare cell types (pDC, HSPC, ILC, plasmablasts) have too few cells per condition and were excluded, leaving 14. Cytokines were prioritized by response magnitude and DEG count: IFN-$\beta$, IFN-$\gamma$, IL-4, IL-15, IL-1$\beta$, and IL-32$\beta$, plus PBS, for 54,035 cells. To infer TF activity, we use the CollecTRI regulon network, a literature-based set of signed TF-to-target edges \citep{mullerdott2023expanding}, scored with the univariate linear model (ULM) in decoupleR \citep{badia2022decoupler}, which regresses each cell's expression on a TF's regulon weights; 526 TFs have enough targets among our genes.
+
+\subsection{Model Description}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{fig_workflow.pdf}
+    \caption{Prediction and evaluation workflow. For each held-out cell type $k$, its treated cells are removed from training. The VAE (one per cytokine for scGen; otherwise one shared across cytokines, frozen when the learned head is trained) encodes the control cells of $k$, shifts them in latent space, decodes them, and averages the result. The blend averages the decoded head and cosine-attention predictions. scGen's predictions are also converted to TF activity with ULM.}
+    \label{fig:workflows}
+\end{figure}
+
+Our models (Fig.~\ref{fig:workflows}) are a baseline with no learned parameters and a VAE in gene space (Model A). The encoder maps a cell's 7,000-dimensional expression vector through two hidden layers of 800 units (linear, batch normalization, leaky ReLU, dropout 0.2) to the mean and log-variance of a 100-dimensional latent code, sampled with the reparameterization trick; a mirrored decoder reconstructs the cell. To predict a cytokine's effect on a held-out cell type, we shift its encoded control cells by a latent vector estimated from the training cell types, decode them, and average. \emph{scGen} trains one VAE per cytokine on PBS cells and cells treated with that cytokine; \emph{shared scGen} trains one VAE on PBS and all six cytokines, and our extensions (Section~\ref{sec:extensions}) build on it. Model B, a VAE on TF activity scores planned in the midterm report, did not improve on inferring TF activity from Model A (Section~\ref{sec:tf}), so later experiments vary Model A. Table~\ref{tab:arch} lists shapes and parameter counts.
+
+\begin{table}[t]
+  \centering
+  \caption{Inputs, outputs, and trainable parameters of each component. $B$ is the number of cells in a batch; arrows list layer widths. Parameter counts are for our PyTorch implementations of the scGen architecture (batch-normalization scale and shift included).}
+  \label{tab:arch}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{l X r}
+    \toprule
+    Component & Input $\to$ output & Parameters \\
+    \midrule
+    Naive mean shift & $\bar{x}_{k,\text{PBS}}$ (7{,}000) $\to$ $\hat{x}_{k,c}$ (7{,}000) & 0 \\
+    VAE encoder & $x$ ($B{\times}7{,}000$) $\to$ 800 $\to$ 800 $\to$ $\mu, \log\sigma^2$ ($B{\times}100$ each) & 6.40M \\
+    VAE decoder & $z$ ($B{\times}100$) $\to$ 800 $\to$ 800 $\to$ $\hat{x}$ ($B{\times}7{,}000$) & 6.33M \\
+    Attention encoder & $x$ ($B{\times}7{,}000$) $\to$ tokens ($B{\times}65{\times}64$) $\to$ 2 transformer blocks $\to$ pooled ($B{\times}128$), joined with the 800-unit MLP trunk $\to$ $\mu, \log\sigma^2$ ($B{\times}100$) & 7.47M \\
+    Uniform / cosine attention & $m_k$ (100), $m_t$ ($13{\times}100$), $\delta^z_{t,c}$ ($13{\times}6{\times}100$) $\to$ $\delta^z_{k,c}$ ($6{\times}100$) & 0 ($\tau$ chosen) \\
+    Learned head (hybrid) & $z$ ($B{\times}100$), cytokine $c$ $\to$ $e_c$ (32) $\to$ $z'$ ($B{\times}100$) & 129{,}032 \\
+    \quad global / affine / nonlinear & same shapes & 3{,}492 / 13{,}492 / 125{,}732 \\
+    Blend & $\hat{x}^{\text{head}}_{k,c}$, $\hat{x}^{\text{cosine}}_{k,c}$ (7{,}000 each) $\to$ $\hat{x}_{k,c}$ (7{,}000) & 0 ($\alpha$ chosen) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Evaluation Metric}
+\label{sec:metrics}
+
+All models are evaluated on the same held-out (cell type $k$, cytokine $c$) pairs. Let $\bar{x}^{\text{obs}}_{k,c}$ and $\bar{x}^{\text{pred}}_{k,c}$ be the observed and predicted mean expression of cell type $k$ under cytokine $c$, and $\bar{x}_{k,\text{PBS}}$ its observed control mean. The observed and predicted responses are
+\[
+\Delta^{\text{obs}}_{k,c} = \bar{x}^{\text{obs}}_{k,c} - \bar{x}_{k,\text{PBS}}, \qquad
+\Delta^{\text{pred}}_{k,c} = \bar{x}^{\text{pred}}_{k,c} - \bar{x}_{k,\text{PBS}}.
+\]
+
+\textbf{Gene-Expression Metrics}\\
+We compute (1) $r_\Delta$, the Pearson correlation between $\Delta^{\text{pred}}_{k,c}$ and $\Delta^{\text{obs}}_{k,c}$ over all $G = 7{,}000$ genes; (2) $r_\Delta$ (top 100), the same on the 100 genes with the largest $|\Delta^{\text{obs}}_{k,c}|$; and (3) $\mathrm{MSE}_\Delta = \frac{1}{G}\sum_{g}(\Delta^{\text{pred}}_{k,c,g} - \Delta^{\text{obs}}_{k,c,g})^2$. Every model is scored against the real control mean. Because VAE decoders output smoother profiles than real cells, we also score each VAE against the mean of its own reconstructed control cells (\emph{decoded} reference), which separates shift error from decoder error.\\
+
+\textbf{TF-Activity Metrics}\\
+We apply ULM to the observed and predicted mean profiles and take $\Delta_{\text{TF}}$ as treated minus control activity, with the predicted change taken against decoded controls. We report the Pearson and Spearman correlations of predicted and observed $\Delta_{\text{TF}}$ over 526 TFs, top-10 recovery (overlap of the 10 TFs with largest observed and predicted $|\Delta_{\text{TF}}|$), and sign agreement.\\
+
+\textbf{Summary Statistics}\\
+Each metric is computed once per test pair, averaging over seeds first. We report mean $\pm$ standard deviation across pairs and compare models with a paired Wilcoxon signed-rank test over pairs and by the number of held-out cell types in which each has the higher mean $r_\Delta$; because pairs from one cell type share a VAE, the cell-type count is the more conservative check, and confidence intervals resample cell types.
+
+\subsection{Loss Function}
+The VAE minimizes a loss combining a reconstruction error term with a Kullback-Leibler (KL) divergence penalty:
+\begin{equation}
+\mathcal{L}
+=\mathcal{L}_{\mathrm{recon}}
++\lambda_{\mathrm{KL}}\mathcal{L}_{\mathrm{KL}},
+\qquad \lambda_{\mathrm{KL}}=5\times10^{-5}
+\label{eq:loss}
+\end{equation}
+\begin{equation}
+\mathcal{L}_{\mathrm{recon}}
+=\frac{1}{2N}\sum_{i=1}^{N}
+\sum_{g=1}^{G}(x_{ig}-\hat{x}_{ig})^2,
+\qquad
+\mathcal{L}_{\mathrm{KL}}
+=\frac{1}{2N}\sum_{i=1}^{N}
+D_{\mathrm{KL}}\!\left(
+q_\phi(z\mid x_i)\,\|\,\mathcal{N}(0,I)
+\right)
+\label{eq:recon}
+\end{equation}
+where $N$ is the minibatch size, $x_{ig}$ and $\hat{x}_{ig}$ are observed and reconstructed values, $q_{\phi}(z\mid x_i)$ is the encoder's latent distribution, and $\lambda_{\mathrm{KL}}$ is the scgen package default. This loss only asks the VAE to reconstruct cells; scGen's shift is computed after training. The learned shift head $h_\theta$ (Section~\ref{sec:extensions}) is the one component trained on responses: with the VAE frozen, it minimizes $\mathrm{MSE}_\Delta$ over training cell types $t \in \mathcal{T}$ and cytokines $c \in \mathcal{C}$,
+\begin{equation}
+\mathcal{L}_{\mathrm{head}}
+=\frac{1}{|\mathcal{T}||\mathcal{C}|}\sum_{t,c}
+\frac{1}{G}\Big\| \frac{1}{n}\sum_{i=1}^{n} f_{\mathrm{dec}}\big(h_\theta(z_{i,t,\text{PBS}}, c)\big) - \bar{x}_{t,\text{PBS}} - \Delta^{\text{obs}}_{t,c} \Big\|_2^2,
+\label{eq:head}
+\end{equation}
+where $z_{i,t,\text{PBS}}$ are $n$ encoded control cells of type $t$ and $f_{\mathrm{dec}}$ is the decoder.
+
+\textbf{Optimization and batch sampling.} VAEs use Adam (learning rate $10^{-3}$) on minibatches of 32 cells drawn uniformly from all training cells, with 10\% held out for early stopping (patience 25, at most 100 epochs). The head uses AdamW (learning rate $10^{-3}$, weight decay $10^{-4}$, gradient clipping at 5); each step takes one (training cell type, cytokine) group in shuffled order with up to 128 of its control cells sampled without replacement. Its epoch count is chosen with two training cell types (naive B and NKT cells, or a related type when one of them is held out) as validation (patience 15, at most 100), and the head is then refit on all training cell types. The held-out type's treated cells are used only for evaluation.
+
+\subsection{Experimental Depth \& Iteration}
+We compared the original TensorFlow scGen code with the scvi-tools reimplementation at two training budgets; varied encoder and decoder depth and width (2 or 4 layers of 256 to 2048 units); trained a shared VAE with latent size 100 or 200; trained a VAE on TF activity (Model B), four learned shift heads, an attention encoder, and attention over cell types alone, inside the head, and blended with it, using 3 seeds wherever training is involved. Finally, we reran shared scGen, both weightings, the head, and the blend on all 14 held-out cell types with one VAE per held-out type shared by all of them, so that differences among these methods come only from the shift.
+
+\section{Baseline \& Extensions}
+\subsection{Baseline Selection \& Evaluation}
+
+We compare against three baselines of increasing complexity: (i) the \emph{unchanged baseline} ($\Delta^{\text{pred}} = 0$); (ii) the \emph{gene-space vector arithmetic baseline}; and (iii) \emph{scGen} with its recommended architecture and hyperparameters, chosen because our task is the one scGen was designed for and it remains the standard VAE comparison \citep{li2026systematic}. For cytokine $c$ and held-out cell type $k$, the gene-space baseline averages the training cell types' responses,
+\begin{equation}
+\delta_c = \frac{1}{|\mathcal{T}|} \sum_{t \in \mathcal{T}} \left( \bar{x}_{t,c} - \bar{x}_{t,\text{PBS}} \right),
+\qquad
+\hat{x}_{k,c} = \bar{x}_{k,\text{PBS}} + \delta_c,
+\label{eq:meanshift}
+\end{equation}
+giving each cell type equal weight so abundant cell types do not dominate. scGen applies the same arithmetic in latent space:
+\begin{equation}
+\hat{x}_{i,k,c} = f_{\text{dec}}\!\left(z_{i,k,\text{PBS}} + \delta^{z}_c\right),
+\qquad
+\delta^{z}_c = \frac{1}{|\mathcal{T}|} \sum_{t \in \mathcal{T}} \delta^z_{t,c}, \qquad \delta^z_{t,c} = \bar{z}_{t,c} - m_t,
+\label{eq:latent}
+\end{equation}
+where $m_t$ and $\bar{z}_{t,c}$ are the mean latent codes of control and treated cells of type $t$. Under Eq.~\ref{eq:meanshift} every held-out cell type receives the same gene-level shift; under Eq.~\ref{eq:latent} the nonlinear decoder can turn one latent shift into cell-type-specific changes, so comparing them tests whether the latent space adds anything.
+
+\subsection{Implemented Extensions/Experiments}
+\label{sec:extensions}
+
+\textbf{TF-activity pipeline.} We validated the pipeline on the Kang et al.\ IFN-$\beta$ data, where STAT1, STAT2, IRF9, and IRF1 show positive $\Delta_{\text{TF}}$ in all seven cell types, as expected from JAK--STAT signaling, and then applied it to scGen's predicted expression on the HCD.
+
+\textbf{Attention over training cell types.} Eq.~\ref{eq:latent} weights all training cell types equally, so a monocyte receives a shift dominated by the more numerous lymphocyte types; an earlier run that averaged only the two cell types closest to CD14 monocytes improved its prediction substantially. We generalize this as attention with the held-out type's mean control code $m_k$ as query, the training types' $m_t$ as keys, and their shifts $\delta^z_{t,c}$ as values. \emph{Cosine attention} has no learned parameters:
+\begin{equation}
+w_{k,t} = \frac{\exp\left(\cos(m_k, m_t)/\tau\right)}{\sum_{t' \in \mathcal{T}} \exp\left(\cos(m_k, m_{t'})/\tau\right)},
+\qquad
+\delta^{z}_{k,c} = \sum_{t \in \mathcal{T}} w_{k,t}\, \delta^{z}_{t,c}.
+\label{eq:cosine}
+\end{equation}
+Uniform weights recover Eq.~\ref{eq:latent} on the same VAE, so comparing the two isolates the weighting. $m_k$ uses only control cells, and $\tau \in \{0.01, \dots, 3\}$ minimizes the error of predicting each training type's shift from the others. \emph{Learned attention} adds learned query and key projections and a cytokine embedding, trained by leaving out one training type at a time.
+
+\textbf{Attention encoder.} The \emph{attention model} adds a transformer branch to the scGen encoder (genes softly assigned to 64 learned gene-module tokens plus a [CLS] token, two blocks of width 64 with 4 heads) and uses cosine or learned attention over cell types. It uses its own implementation and training loop for the scGen VAE (up to 200 epochs), so we compare it with the same pipeline run with scGen's MLP encoder and uniform weights.
+
+\textbf{Learned shift head.} The head replaces the fixed shift by $h_\theta(z, c) = z + g(e_c) + f([z; e_c])$, where $e_c \in \mathbb{R}^{32}$ is a learned cytokine embedding, $g$ is linear, and $f$ is an MLP (132$\to$256$\to$256$\to$100, GELU, dropout 0.1); the last layers start at zero, so training starts from the unperturbed VAE. We call this the \emph{hybrid} head and also tested $g$ alone (global), a linear map of $[z; e_c]$ (affine), and $f$ alone (nonlinear).
+
+\textbf{Combining attention and the head.} We added the cosine-attention shift inside the head, $h_\theta(z,c) = z + \delta^z_{k,c} + g(e_c) + f([z;e_c])$, and averaged the decoded predictions, $\hat{x}_{k,c} = \alpha\,\hat{x}^{\text{head}}_{k,c} + (1-\alpha)\,\hat{x}^{\text{cos}}_{k,c}$ (the \emph{blend}), with $\alpha \in \{0, 0.1, \dots, 1\}$ chosen by training heads with each training cell type left out and minimizing its $\mathrm{MSE}_\Delta$.
+
+\section{Results \& Analysis}
+\subsection{Baseline Results}
+
+\begin{table}[t]
+    \centering
+    \caption{Reproduction of scGen on held-out CD14 monocytes, IFN-$\beta$ only (single runs). Kang rows use the paper's settings (up to 300 epochs); HCD rows use a matched budget (up to 100 epochs).}
+    \label{tab:model-performance}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\linewidth}{ll l c c c}
+        \toprule
+        Dataset & Held-out cell type & Model & $r_\Delta$ (all genes) & $\mathrm{MSE}_\Delta$ & $r_\Delta$ (top 100) \\
+        \midrule
+        PBMC (Kang IFN-$\beta$) & CD14 Mono & scGen & 0.8719 & 0.0053 & 0.8921 \\
+        & CD14 Mono & Naive & 0.8857 & 0.0056 & 0.8852 \\
+        HCD (IFN-$\beta$ cytokine) & CD14 Mono & scGen & 0.6159 & 0.0217 & 0.8051 \\
+        & CD14 Mono & scvi-tools scGen & 0.4950 & 0.0239 & 0.8640 \\
+        & CD14 Mono & Naive & 0.5007 & 0.0235 & 0.5968 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+We reproduced the original scGen study on the Kang et al.\ PBMC data (seven cell types, IFN-$\beta$) with the authors' code and settings, then ran that code and the scvi-tools package on the HCD with a matched budget (Table~\ref{tab:model-performance}). On the Kang data scGen predicted the CD14 monocyte response well ($r_\Delta = 0.87$) but no better than the naive baseline (0.89). On the HCD both implementations beat naive on the top 100 genes (0.81 and 0.86 vs.\ 0.60), and the original code beat naive for 12 of 14 held-out cell types but only 4 of 7 Kang cell types. Over all 84 pairs (Table~\ref{tab:main}, Fig.~\ref{fig:main}), scGen improves on the naive baseline ($r_\Delta$ 0.679 vs.\ 0.597, higher in 13 of 14 cell types) and reaches $r_\Delta \geq 0.5$ in 75 of 84 pairs, against 64 for naive; both meet the primary objective on average. Sharing one VAE across cytokines leaves $r_\Delta$ unchanged (0.679). Larger VAEs did not help: all five larger configurations (4 layers, or 1024 to 2048 units) scored lower on the 84 pairs, the largest lowest (0.649), in a width sweep from 256 to 1536 units (12 pairs, 3 seeds) no width differed significantly from 800 ($p \geq 0.06$), and a 200-dimensional shared latent space scored 0.668.
+
+\begin{table}[t]
+  \centering
+  \caption{Prediction of the cytokine response in held-out cell types (14 cell types $\times$ 6 cytokines = 84 tasks).
+  $\Delta$ is taken against the real PBS mean of the held-out cell type; metrics use all 7{,}000 genes.
+  Values are mean $\pm$ s.d. over tasks (top-100 $r_\Delta$: mean); the learned head and blend are averaged over 3 seeds within each task first.
+  Each method is compared with the method it builds on: mean difference in $r_\Delta$, number of held-out cell types
+  in which it has the higher mean $r_\Delta$, and a paired Wilcoxon signed-rank test over the 84 tasks.
+  The bottom five rows share one VAE per held-out cell type.}
+  \label{tab:main}
+  \small
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular}{lccc lccc}
+    \toprule
+    & & & & \multicolumn{4}{c}{Paired comparison ($r_\Delta$)} \\
+    \cmidrule(l){5-8}
+    Method & $r_\Delta$ & $r_\Delta$ (top 100) & $\mathrm{MSE}_\Delta$ ($\times10^{-3}$) & vs. & Diff. & Cell types & $p$ \\
+    \midrule
+Naive mean shift & 0.597 $\pm$ 0.12 & 0.773 & 4.72 $\pm$ 5.7 &  &  &  &  \\
+scGen & 0.679 $\pm$ 0.13 & 0.863 & 4.04 $\pm$ 5.3 & naive & +0.083 & 13/14 & $<10^{-4}$ \\
+\addlinespace
+Shared scGen & 0.679 $\pm$ 0.16 & 0.841 & 3.91 $\pm$ 4.9 & scGen & 0.000 & 7/14 & 0.55 \\
+Uniform weights & 0.692 $\pm$ 0.16 & 0.839 & 3.90 $\pm$ 5.0 & shared scGen & +0.013 & 12/14 & $<10^{-4}$ \\
+\addlinespace
+Cosine attention & 0.758 $\pm$ 0.13 & 0.889 & 2.90 $\pm$ 3.4 & uniform & +0.066 & 13/14 & $<10^{-4}$ \\
+Learned shift head & 0.778 $\pm$ 0.12 & 0.891 & 2.82 $\pm$ 3.0 & shared scGen & +0.099 & 14/14 & $<10^{-4}$ \\
+Blend & 0.783 $\pm$ 0.11 & 0.899 & 2.64 $\pm$ 3.0 & head & +0.006 & 11/14 & 0.006 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_main_84.pdf}
+  \caption{Prediction of the cytokine response in held-out cell types (84 tasks, $\Delta$ against real PBS). Gray dots: held-out cell types (mean over cytokines and seeds). Large markers and bars: mean over cell types with 95\% bootstrap interval (cell types resampled); blue methods share one VAE per held-out cell type with shared scGen. \textbf{(a)} $r_\Delta$. \textbf{(b)} $\mathrm{MSE}_\Delta$ relative to shared scGen in the same cell type (geometric mean).}
+  \label{fig:main}
+\end{figure}
+
+\subsection{Extension Results}
+
+\textbf{Attention over cell types.} On the same VAE, cosine attention raises $r_\Delta$ from 0.692 (uniform weights) to 0.758, is better in 67 of 84 pairs and 13 of 14 cell types, and lowers $\mathrm{MSE}_\Delta$ by 26\%, with no training. The weights follow lineage: CD14 and CD16 monocytes borrow from each other (weights 0.78 and 0.99), naive and memory B cells from each other, and NKT cells from CD8 memory T cells. The gain is largest for CD16 monocytes (+0.23), CD4 memory T cells (+0.15), and CD14 monocytes (+0.11).
+
+\textbf{Learned shift head.} The head is the best single model: $r_\Delta = 0.778$, 0.099 above shared scGen on the same VAE, better in 79 of 84 pairs and all 14 cell types, and $r_\Delta \geq 0.5$ in 83 of 84 pairs. Validation error falls with training error for about 20 epochs and then flattens while training error keeps falling (Fig.~\ref{fig:training}); early stopping selected 14 to 74 epochs. The head and cosine attention make different errors: the head is much better for CD14 monocytes (0.821 vs.\ 0.702), while cosine attention matches or beats it for naive B, B intermediate/memory, and naive CD8 T cells. Among head forms (CD14 and NK), the hybrid head is best (0.809) and the affine head worst (0.760).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_training.pdf}
+  \caption{Learned shift head training (14 held-out cell types $\times$ 3 seeds). \textbf{(a)} $\mathrm{MSE}_\Delta$ per epoch on training and validation cell types during epoch selection (median and interquartile range). \textbf{(b)} Epochs selected.}
+  \label{fig:training}
+\end{figure}
+
+\textbf{Combining attention and the head.} Adding the attention shift inside the head did not help: unchanged with uniform weights (0.813 vs.\ 0.815 on CD14 and NK) and worse with cosine attention (0.765), for which early stopping chose 1 to 2 epochs for CD14 monocytes. Averaging the finished predictions (blend) gives the highest score, $r_\Delta = 0.783$, better than the head in 59 of 84 pairs and 11 of 14 cell types ($p = 0.006$), with lower $\mathrm{MSE}_\Delta$ (2.64 vs.\ $2.82 \times 10^{-3}$). The gain is small: against a 3-seed ensemble of the head it shrinks to 0.002 ($p = 0.34$), although the lower $\mathrm{MSE}_\Delta$ remains significant ($p = 0.004$). The selected $\alpha$ ranged from 0.1 to 0.8, and a fixed $\alpha = 0.5$ gives 0.782.
+
+\begin{table}[t]
+  \centering
+  \caption{Attention components on the CD14 Mono and NK tasks (12 tasks, one held-out cell type per model), the
+  setting in which the attention encoder was run. Mean $\pm$ s.d. over tasks. Cosine attention on the shared VAE is
+  the attention model's similarity shift without its attention encoder. The MLP-encoder row is the attention model's
+  own training pipeline with scGen's encoder and uniform weights. $^{*}$CD14 Mono and NK held out together in one
+  model; decoded controls were not saved for these runs.}
+  \label{tab:cd14nk}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{$\Delta$ vs real PBS} & \multicolumn{2}{c}{$\Delta$ vs decoded PBS} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    Method & $r_\Delta$ & $\mathrm{MSE}_\Delta$ ($\times10^{-3}$) & $r_\Delta$ & $\mathrm{MSE}_\Delta$ ($\times10^{-3}$) \\
+    \midrule
+scGen & 0.651 $\pm$ 0.13 & 9.29 $\pm$ 10.4 & 0.744 $\pm$ 0.09 & 8.82 $\pm$ 10.4 \\
+Shared scGen & 0.671 $\pm$ 0.17 & 8.77 $\pm$ 9.6 & 0.737 $\pm$ 0.12 & 8.49 $\pm$ 9.7 \\
+\addlinespace
+Uniform weights (shared VAE) & 0.687 $\pm$ 0.17 & 8.93 $\pm$ 9.9 & 0.764 $\pm$ 0.11 & 8.70 $\pm$ 10.1 \\
+Cosine attention (shared VAE) & 0.755 $\pm$ 0.14 & 5.91 $\pm$ 5.4 & 0.798 $\pm$ 0.10 & 5.70 $\pm$ 5.6 \\
+Attention encoder + cosine attention & 0.769 $\pm$ 0.11 & 6.29 $\pm$ 7.3 & 0.812 $\pm$ 0.09 & 5.92 $\pm$ 7.0 \\
+Attention encoder + learned attention$^{*}$ & 0.691 $\pm$ 0.13 & 8.82 $\pm$ 10.2 & -- & -- \\
+MLP encoder + uniform weights$^{*}$ & 0.737 $\pm$ 0.11 & 8.30 $\pm$ 9.6 & -- & -- \\
+\addlinespace
+Learned shift head & 0.815 $\pm$ 0.09 & 4.21 $\pm$ 4.1 & 0.814 $\pm$ 0.08 & 4.50 $\pm$ 4.6 \\
+Blend & 0.818 $\pm$ 0.09 & 4.28 $\pm$ 4.3 & 0.827 $\pm$ 0.07 & 4.43 $\pm$ 4.8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Attention model.} The attention model was run with CD14 monocytes and NK cells held out, so Table~\ref{tab:cd14nk} compares methods on those 12 pairs. It beats scGen ($r_\Delta$ 0.769 vs.\ 0.651), but its own pipeline with scGen's MLP encoder and uniform weights already reaches 0.737; the attention encoder and cosine attention together add 0.034 over that run (10 of 12 pairs, $p = 0.09$), and the two cannot be separated within that pipeline. On the shared scGen VAE, cosine attention alone adds 0.068 over uniform weights ($p = 0.001$), so attending over cell types helps without an attention encoder. Learned attention was worse than cosine attention (0.691). Against decoded controls, the attention model and the learned head are level (0.812 vs.\ 0.814): the VAE-only models gain 0.04 to 0.09 when decoder error is removed while the head does not change, so the head's lead under the real reference comes mostly from correcting decoder smoothing.
+
+\subsection{TF-Activity Results}
+\label{sec:tf}
+
+TF activity inferred from scGen's predicted expression tracks the observed TF changes (mean Pearson $r = 0.76$ over the 84 pairs, sign agreement 0.73) better than the TF-space naive baseline ($r = 0.69$). Model B, trained directly on TF activity scores, reached $r = 0.72$, above naive but below inferring TF activity from predicted expression, so we focused our ablations on the gene-space model. Model B met the secondary objective on average (Spearman 0.62, top-10 recovery 5.6), and for held-out CD14 monocytes the scGen route recovers 7.0 of the top 10 TFs against 4.8 for naive, including IRF9, STAT1, and STAT2 for IFN-$\beta$, NFKB1 for IL-1$\beta$, and the MHC class II regulators (RFXAP, RFXANK, RFX5, CIITA) and STAT6 for IL-4. scGen's gain over naive in $r_\Delta$ correlates with its gain in TF space across pairs ($r = 0.72$).
+
+\section{Discussion}
+
+Which training cell types the response is borrowed from mattered more than how the VAE was built: architecture changes stayed within run-to-run variation, while cosine attention over cell types added 0.066 with no training, four fifths of the learned head's gain over shared scGen. We use the real control as the main reference because it is common to all models and is what a user of a prediction would compare against; the decoded reference shows that the head's advantage over VAE-only models is largely correction of decoder smoothing.
+
+\textbf{Failure modes.} Equal-weight shifts fail for cell types unlike the lymphocyte majority: scGen's worst are CD16 (0.51) and CD14 monocytes (0.58). Attention cannot help cDC, which has no close relative (largest weight 0.10), and IL-4 in cDC is the head's only pair below 0.5 (0.48); the gain is not significantly related to the largest weight (Spearman $\rho = 0.18$, $p = 0.53$). IL-1$\beta$ is the hardest cytokine for every model (head 0.65), and the blend's gain comes from the interferons and is slightly negative for IL-4. Predicted TF changes are compressed (for IL-4 in CD14 monocytes about 0.5 vs.\ 3 for the top TFs) because averaging decoded cells under-predicts large changes.
+
+\textbf{Sensitivity.} Rerunning the default scGen lowered mean $r_\Delta$ by 0.026 ($p = 0.03$), and single cytokines vary widely across seeds (IL-32$\beta$ in NK cells: 0.84, 0.14, 0.59 for three seeds of the latent-200 shared VAE), so we treat single-run differences below 0.03 as noise and rely on comparisons that share a VAE. The head's lead over the attention model depends on the reference; its lower $\mathrm{MSE}_\Delta$ does not.
+
+\section{Future Directions}
+
+(1) Score the learned head and blend in TF space; the gene-to-TF correlation suggests their gains would carry over. (2) Train several VAE seeds per held-out cell type to measure VAE-level variance directly. (3) Scale beyond 6 of 90 cytokines and 500 cells per group, which the memory available to us did not allow. (4) Test unseen donors and cytokines absent from training, and a generative model that does not average shifted cells, such as a diffusion model.
+
+\section{Administrative Details}
+\subsection{Team Contributions}
+% TODO: each member should check their own line.
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+  \item Alfred Liu: Researched baselines and metrics and wrote the code to compute them; designed and implemented the attention VAE with cosine and learned attention and ran its experiments; wrote the ACCESS allocation proposal.
+  \item Neha Thakar: Downloaded the HCD and drew the subset; built the CollecTRI\slash decoupleR pipeline, the TF-space evaluation, and Model B; ran the scvi-tools scGen package, the width sweep, the NK runs, the single-hold-out attention reruns, cosine attention on the shared VAE, blending, and the full hold-out experiment; collected all scores and produced the figures and tables.
+  \item Vedika Sridhar: Reproduced the original scGen paper and compared it with the package; ran the scGen depth and width grid on all 84 pairs and the latent-200 shared VAE on all 14 cell types with 3 seeds.
+  \item Sriya Veeramachaneni: Sourced the HCD and analyzed its composition; contributed to data subsetting, replicated the learned-head runs, and ran pseudobulk experiments.
+  \item Ahmed S.\ Abouhashem: Built the shared VAE and the learned shift heads, ran the latent-size sweep and the nearest-cell-type experiment that motivated attention over cell types, and produced the latent-space visualizations.
+\end{itemize}
+
+\subsection{GitHub}
+\url{https://github.com/biobuddies-idl26/cytoX}
+
+The results file and the scripts that produce every figure and table are in the folder \path{analysis/all_scores/} on the branch \texttt{analysis-final}.
+
+\subsection{Role of AI}
+% TODO: other members should add how they used AI tools, if at all.
+One member (Neha) used Claude (Anthropic) as a coding and analysis assistant in the final two weeks. It wrote or extended the scripts for attention on the shared VAE, the head with attention inside, the blend, the full hold-out run, rescoring of the attention runs, score collection, and the figures and tables; audited the team's result files; and drafted parts of this report, which we revised. New scripts were first run on synthetic data, and reloaded models had to reproduce their saved scores before new scores were trusted (reloaded heads: $r_\Delta$ 0.8171 in both; rescored attention runs identical to four decimals). Every number in the text was checked against the results file. The audit found that our earlier attention results used MSE on 100 Wilcoxon-selected genes while other models used all genes, a 20-fold difference in scale. Errors made by the assistant included a device mismatch that crashed one script, recording a result in the wrong row of our tracking spreadsheet, misreading the cluster GPU balance, and two wrong statements in a draft of this report; a hypothesis it proposed (that gains follow each cell type's closest relative) was not supported by the data.
+
+\section*{Acknowledgements}
+Computations used the NCSA Delta cluster through an ACCESS allocation. % TODO: add the allocation number and any course staff or others to thank.
+
+\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

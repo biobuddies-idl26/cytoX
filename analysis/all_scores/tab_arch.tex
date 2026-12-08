@@ -1,0 +1,21 @@
+\begin{table}[t]
+  \centering
+  \caption{Inputs, outputs, and trainable parameters of each component. $B$ is the number of cells in a batch; arrows list layer widths. Parameter counts are for our PyTorch implementations of the scGen architecture (batch-normalization scale and shift included).}
+  \label{tab:arch}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{l X r}
+    \toprule
+    Component & Input $\to$ output & Parameters \\
+    \midrule
+    Naive mean shift & $\bar{x}_{k,\text{PBS}}$ (7{,}000) $\to$ $\hat{x}_{k,c}$ (7{,}000) & 0 \\
+    VAE encoder & $x$ ($B{\times}7{,}000$) $\to$ 800 $\to$ 800 $\to$ $\mu, \log\sigma^2$ ($B{\times}100$ each) & 6.40M \\
+    VAE decoder & $z$ ($B{\times}100$) $\to$ 800 $\to$ 800 $\to$ $\hat{x}$ ($B{\times}7{,}000$) & 6.33M \\
+    Attention encoder & $x$ ($B{\times}7{,}000$) $\to$ tokens ($B{\times}65{\times}64$) $\to$ 2 transformer blocks $\to$ pooled ($B{\times}128$), joined with the 800-unit MLP trunk $\to$ $\mu, \log\sigma^2$ ($B{\times}100$) & 7.47M \\
+    Uniform / cosine attention & $m_k$ (100), $m_t$ ($13{\times}100$), $\delta^z_{t,c}$ ($13{\times}6{\times}100$) $\to$ $\delta^z_{k,c}$ ($6{\times}100$) & 0 ($\tau$ chosen) \\
+    Learned head (hybrid) & $z$ ($B{\times}100$), cytokine $c$ $\to$ $e_c$ (32) $\to$ $z'$ ($B{\times}100$) & 129{,}032 \\
+    \quad global / affine / nonlinear & same shapes & 3{,}492 / 13{,}492 / 125{,}732 \\
+    Blend & $\hat{x}^{\text{head}}_{k,c}$, $\hat{x}^{\text{cosine}}_{k,c}$ (7{,}000 each) $\to$ $\hat{x}_{k,c}$ (7{,}000) & 0 ($\alpha$ chosen) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

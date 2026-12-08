@@ -19,6 +19,8 @@ Task sets
   all_84        14 held-out cell types x 6 cytokines
   CD14+NK, CD14 Mono, NK   subsets of the above, plus models run only there
   width_sweep_12           CD14 Mono, CD4 Naive, NK, Treg x IFN-beta, IL-1-beta, IL-4
+                           (R05: 3-seed Mac sweep; the single-seed Delta sweep stays in all_scores.csv
+                           as sweep_n_hidden_h*)
 
 A row with complete = False doesn't have every task of its set yet.
 """
@@ -62,11 +64,11 @@ MODELS = [
     ('R04d', 'scGen 4x1024', runs('scgen_runs_L4_H1024_Z100'), 'scgen', 'R03', ''),
     ('R04e', 'scGen 4x2048', runs('scgen_runs_L4_H2048_Z100'), 'scgen', 'R03', ''),
     ('R04f', 'scGen 4x800, older loss', runs('scgen_runs_L4_H800_Z100_old_elbo'), 'scgen', 'R03', ''),
-    ('R05_h256', 'scGen width 256', runs('sweep_n_hidden_h256'), 'scgen', 'R05_h800', 'width sweep'),
-    ('R05_h512', 'scGen width 512', runs('sweep_n_hidden_h512'), 'scgen', 'R05_h800', 'width sweep'),
-    ('R05_h800', 'scGen width 800', runs('sweep_n_hidden_h800'), 'scgen', 'R03', 'width sweep'),
-    ('R05_h1024', 'scGen width 1024', runs('sweep_n_hidden_h1024'), 'scgen', 'R05_h800', 'width sweep'),
-    ('R05_h1536', 'scGen width 1536', runs('sweep_n_hidden_h1536'), 'scgen', 'R05_h800', 'width sweep'),
+    ('R05_h256', 'scGen width 256', runs('width_sweep_3seed_h256'), 'scgen', 'R05_h800', 'width sweep, 3 seeds'),
+    ('R05_h512', 'scGen width 512', runs('width_sweep_3seed_h512'), 'scgen', 'R05_h800', 'width sweep, 3 seeds'),
+    ('R05_h800', 'scGen width 800', runs('width_sweep_3seed_h800'), 'scgen', 'R03', 'width sweep, 3 seeds'),
+    ('R05_h1024', 'scGen width 1024', runs('width_sweep_3seed_h1024'), 'scgen', 'R05_h800', 'width sweep, 3 seeds'),
+    ('R05_h1536', 'scGen width 1536', runs('width_sweep_3seed_h1536'), 'scgen', 'R05_h800', 'width sweep, 3 seeds'),
     ('R06', 'Shared scGen Z100 (team runs)',
      runs('scgen_shared_L2_H800_Z100', 'scgen_shared_L2_H800_Z100_seed1', 'scgen_shared_L2_H800_Z100_seed2',
           'shared_NK'), 'scgen', 'R03', 'CD14 seeds 0-2, NK seed 0'),

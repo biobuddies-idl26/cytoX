@@ -1,0 +1,36 @@
+\begin{table}[t]
+  \centering
+  \caption{Ablations, $\Delta$ against real PBS, mean over tasks. Blocks (i)--(ii) use all 84 tasks; blocks
+  (iii)--(iv) use the 12 CD14 Mono and NK tasks. $^{a}$83 of 84 tasks finished. $^{b}$3 seeds (a different run from
+  the latent-100 VAE). $^{c}$Heads trained on an earlier shared VAE; CD14 Mono has 3 head seeds, NK one.}
+  \label{tab:ablation}
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Variant & $r_\Delta$ & $r_\Delta$ (top 100) & $\mathrm{MSE}_\Delta$ ($\times10^{-3}$) \\
+    \midrule
+    \multicolumn{4}{l}{\emph{(i) scGen encoder/decoder size, one VAE per cytokine (84 tasks)}} \\
+    \quad 2 layers $\times$ 800 (default) & 0.679 & 0.863 & 4.04 \\
+    \quad 4 $\times$ 800 & 0.667 & 0.824 & 3.90 \\
+    \quad 2 $\times$ 1024$^{a}$ & 0.677 & 0.861 & 3.98 \\
+    \quad 2 $\times$ 2048 & 0.662 & 0.850 & 4.05 \\
+    \quad 4 $\times$ 1024 & 0.670 & 0.831 & 3.86 \\
+    \quad 4 $\times$ 2048 & 0.649 & 0.822 & 4.07 \\
+    \addlinespace
+    \multicolumn{4}{l}{\emph{(ii) Shared VAE latent size (84 tasks)}} \\
+    \quad Shared VAE, latent 100 & 0.679 & 0.841 & 3.91 \\
+    \quad Shared VAE, latent 200$^{b}$ & 0.668 & 0.837 & 4.11 \\
+    \addlinespace
+    \multicolumn{4}{l}{\emph{(iii) Learned head form, team runs$^{c}$ (CD14 Mono + NK, 12 tasks)}} \\
+    \quad Global (cytokine only) & 0.778 & 0.894 & 6.48 \\
+    \quad Affine in $z$ & 0.760 & 0.883 & 5.84 \\
+    \quad Nonlinear MLP & 0.774 & 0.887 & 5.65 \\
+    \quad Hybrid (global + MLP) & 0.809 & 0.914 & 4.37 \\
+    \addlinespace
+    \multicolumn{4}{l}{\emph{(iv) Similarity-weighted shift inside the head (CD14 Mono + NK)}} \\
+    \quad Head alone & 0.815 & 0.912 & 4.21 \\
+    \quad Head + uniform-weight shift & 0.813 & 0.910 & 4.35 \\
+    \quad Head + cosine-attention shift & 0.765 & 0.904 & 5.59 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

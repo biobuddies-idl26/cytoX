@@ -1,0 +1,30 @@
+\begin{table}[t]
+  \centering
+  \caption{Attention components on the CD14 Mono and NK tasks (12 tasks, one held-out cell type per model), the
+  setting in which the attention encoder was run. Mean $\pm$ s.d. over tasks. Cosine attention on the shared VAE is
+  the attention model's similarity shift without its attention encoder. The MLP-encoder row is the attention model's
+  own training pipeline with scGen's encoder and uniform weights. $^{*}$CD14 Mono and NK held out together in one
+  model; decoded controls were not saved for these runs.}
+  \label{tab:cd14nk}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{$\Delta$ vs real PBS} & \multicolumn{2}{c}{$\Delta$ vs decoded PBS} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    Method & $r_\Delta$ & $\mathrm{MSE}_\Delta$ ($\times10^{-3}$) & $r_\Delta$ & $\mathrm{MSE}_\Delta$ ($\times10^{-3}$) \\
+    \midrule
+scGen & 0.651 $\pm$ 0.13 & 9.29 $\pm$ 10.4 & 0.744 $\pm$ 0.09 & 8.82 $\pm$ 10.4 \\
+Shared scGen & 0.671 $\pm$ 0.17 & 8.77 $\pm$ 9.6 & 0.737 $\pm$ 0.12 & 8.49 $\pm$ 9.7 \\
+\addlinespace
+Uniform weights (shared VAE) & 0.687 $\pm$ 0.17 & 8.93 $\pm$ 9.9 & 0.764 $\pm$ 0.11 & 8.70 $\pm$ 10.1 \\
+Cosine attention (shared VAE) & 0.755 $\pm$ 0.14 & 5.91 $\pm$ 5.4 & 0.798 $\pm$ 0.10 & 5.70 $\pm$ 5.6 \\
+Attention encoder + cosine attention & 0.769 $\pm$ 0.11 & 6.29 $\pm$ 7.3 & 0.812 $\pm$ 0.09 & 5.92 $\pm$ 7.0 \\
+Attention encoder + learned attention$^{*}$ & 0.691 $\pm$ 0.13 & 8.82 $\pm$ 10.2 & -- & -- \\
+MLP encoder + uniform weights$^{*}$ & 0.737 $\pm$ 0.11 & 8.30 $\pm$ 9.6 & -- & -- \\
+\addlinespace
+Learned shift head & 0.815 $\pm$ 0.09 & 4.21 $\pm$ 4.1 & 0.814 $\pm$ 0.08 & 4.50 $\pm$ 4.6 \\
+Blend & 0.818 $\pm$ 0.09 & 4.28 $\pm$ 4.3 & 0.827 $\pm$ 0.07 & 4.43 $\pm$ 4.8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

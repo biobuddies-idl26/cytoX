@@ -1,0 +1,20 @@
+\begin{table}[h]
+  \centering
+  \caption{Hidden-layer width sweep (2 layers, latent 100, one VAE per cytokine) on its own task set: CD14 Mono,
+  CD4 Naive, NK and Treg held out, IFN-$\beta$, IL-1$\beta$ and IL-4 (12 tasks); $\Delta$ against real PBS.}
+  \label{tab:width}
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Model & $r_\Delta$ & $r_\Delta$ (top 100) & $\mathrm{MSE}_\Delta$ ($\times10^{-3}$) \\
+    \midrule
+Naive mean shift & 0.607 $\pm$ 0.14 & 0.781 $\pm$ 0.12 & 5.65 $\pm$ 7.1 \\
+scGen default (84-task run) & 0.695 $\pm$ 0.13 & 0.864 $\pm$ 0.08 & 4.69 $\pm$ 6.1 \\
+Width 256 & 0.630 $\pm$ 0.19 & 0.820 $\pm$ 0.14 & 4.95 $\pm$ 6.0 \\
+Width 512 & 0.670 $\pm$ 0.18 & 0.851 $\pm$ 0.12 & 4.78 $\pm$ 6.3 \\
+Width 800 & 0.663 $\pm$ 0.15 & 0.844 $\pm$ 0.11 & 4.85 $\pm$ 6.2 \\
+Width 1024 & 0.662 $\pm$ 0.17 & 0.844 $\pm$ 0.11 & 4.83 $\pm$ 6.3 \\
+Width 1536 & 0.629 $\pm$ 0.20 & 0.813 $\pm$ 0.16 & 5.28 $\pm$ 6.8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

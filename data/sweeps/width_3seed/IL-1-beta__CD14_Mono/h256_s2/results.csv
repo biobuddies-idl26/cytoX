@@ -1,0 +1,4 @@
+cytokine,holdout,model,r_all,mse,r_top100,n_hidden,n_latent,n_layers,dropout,seed
+"IL-1-beta","CD14 Mono",scGen,0.5982,0.004595,0.8034,256,100,2,0.2,2
+"IL-1-beta","CD14 Mono",scGen_vs_real_ctrl,0.3388,0.005817,0.6242,256,100,2,0.2,2
+"IL-1-beta","CD14 Mono",naive,0.4740,0.005032,0.5876,256,100,2,0.2,2

@@ -1,0 +1,4 @@
+cytokine,holdout,model,r_all,mse,r_top100,n_hidden,n_latent,n_layers,dropout,seed
+"IL-4","CD4 Naive",scGen,0.8587,0.002693,0.9577,256,100,2,0.2,2
+"IL-4","CD4 Naive",scGen_vs_real_ctrl,0.8317,0.002841,0.9481,256,100,2,0.2,2
+"IL-4","CD4 Naive",naive,0.5653,0.006128,0.8496,256,100,2,0.2,2

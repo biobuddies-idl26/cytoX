@@ -18,11 +18,13 @@ python3 collect_scores.py \
   --attn-decoded data/attn_single/*/results_decoded.csv \  # same runs vs decoded PBS (score_attention_decoded.py)
   --anchor-heads data/anchor_heads_*/results.csv \  # hybrid heads on a none / mean / cosine anchor (Dec 7)
   --local-shared data/shared_*/results.csv \       # shared Z100 VAE per held-out type (Dec 7-8 run)
-  --blend data/blend_*/results.csv                 # head / cosine-anchor blend (Dec 7-8 run)
+  --blend data/blend_*/results.csv \                # head / cosine-anchor blend (Dec 7-8 run)
+  --width-sweep data/sweeps/width_3seed/*/*/results.csv  # width sweep, 3 seeds (Mac run, Nov 18-19)
 
 # the results table everything in the report comes from, and the two report figures
 python3 build_final_results.py
-python3 make_figures.py   # fig_main_84 (84 tasks, real PBS), fig_cd14_nk (with attention, both references); captions in figure_captions.tex
+python3 make_tables.py    # tab_main, tab_ablation, tab_cd14_nk, tab_width (LaTeX)
+python3 make_figures.py ../../data   # fig_main_84, fig_cd14_nk, fig_training, fig_weights (data dir holds anchor_heads_*); fig_main_84 (84 tasks, real PBS), fig_cd14_nk (with attention, both references); captions in figure_captions.tex
 ```
 
 ## final_results.csv
@@ -108,7 +110,8 @@ The Wilcoxon gene lists come from the real cells alone. So once a run's predicte
 | scGen L2 H800, 84 pairs (separate run of the same config) | Delta | Delta (`nthakar/cytox-repo/data/scgen_runs`) |
 | scGen L2/L4 × H1024/H2048, 84 pairs each | Delta | Delta (`data/scgen_runs_*`) |
 | scGen L4 H800 `old_elbo` | Delta | Delta |
-| Width sweep: 3 cytokines × 4 cell types × 5 widths | Delta | Delta |
+| Width sweep: 3 cytokines × 4 cell types × 5 widths, 1 seed (`sweep_n_hidden_h*`, not used in final_results) | Delta | Delta |
+| Width sweep: same tasks × 3 seeds (`width_3seed_h*`, R05 rows; source of the video's 0.746) | Passport drive `cytox-local/width_sweep` | copied to `data/sweeps/width_3seed` (results.csv + run.log) |
 | Shared Z100/Z200, CD14 Mono, 3 seeds | git | not found |
 | Shared Z200, 14 cell types × 3 seeds (Vedika) | git | Vedika's laptop |
 | Shared Z100/Z200, NK | Delta | Delta |

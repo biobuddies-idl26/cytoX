@@ -1,0 +1,4 @@
+cytokine,holdout,model,r_all,mse,r_top100,n_hidden,n_latent,n_layers,dropout,seed
+"IL-4","NK",scGen,0.6464,0.002123,0.8741,256,100,2,0.2,1
+"IL-4","NK",scGen_vs_real_ctrl,0.6907,0.001912,0.8971,256,100,2,0.2,1
+"IL-4","NK",naive,0.5169,0.002950,0.8018,256,100,2,0.2,1
