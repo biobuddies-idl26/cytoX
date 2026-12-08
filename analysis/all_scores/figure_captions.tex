@@ -1,0 +1,26 @@
+% Captions for make_figures.py output. Numbers come from final_results.csv.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_main_84.pdf}
+  \caption{\textbf{Prediction of cytokine response in held-out cell types.} Each of 14 cell types is held out in
+  turn and its response to 6 cytokines is predicted (84 tasks); $\Delta$ is the predicted minus the real PBS mean
+  expression, compared with the observed $\Delta$ over all 7{,}000 genes. Dots are cell-type means (over
+  cytokines, and over 3 seeds for the learned head and blend); lines join the same cell type. Black markers are
+  means over cell types with 95\% bootstrap intervals (cell types resampled). Shared scGen, the mean and cosine
+  anchors, the learned head and the blend use the same shared VAE within each held-out cell type.
+  \textbf{(a)} Pearson correlation of predicted and observed $\Delta$.
+  \textbf{(b)} MSE of $\Delta$ relative to shared scGen (log scale; geometric mean).}
+  \label{fig:main}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_cd14_nk.pdf}
+  \caption{\textbf{Effect of the reference used to compute $\Delta$.} CD14 monocytes and NK cells held out (12
+  tasks), one held-out cell type per model. Circles: $\Delta$ relative to the real PBS mean; squares: relative to
+  the model's own reconstruction of the held-out PBS cells, which removes decoder error. VAE-only models
+  (scGen, attention) gain substantially from the decoded reference; the learned head, trained to match observed
+  responses, is unchanged. \textbf{(a)} Pearson correlation of $\Delta$. \textbf{(b)} MSE of $\Delta$.}
+  \label{fig:reference}
+\end{figure}
