@@ -36,6 +36,7 @@ def parse():
     p.add_argument("--shift-epochs", type=int, default=200)
     p.add_argument("--shift-lr", type=float, default=1e-3, help="learning rate for the learned shift attention")
     p.add_argument("--n-latent", type=int, default=100)
+    p.add_argument("--kl-weight", type=float, default=5e-5, help="weight on the KL term (scGen default 5e-5)")
     p.add_argument("--n-tokens", type=int, default=64)
     p.add_argument("--d-model", type=int, default=64)
     p.add_argument("--n-heads", type=int, default=4)
@@ -98,7 +99,7 @@ def main():
         encoder_type=args.encoder, space=args.space, n_latent=args.n_latent, n_tokens=args.n_tokens,
         d_model=args.d_model, n_heads=args.n_heads, n_attn_layers=args.n_attn_layers, n_hidden=args.n_hidden,
         n_enc_layers=args.n_enc_layers, n_dec_layers=args.n_dec_layers, ff_mult=args.ff_mult,
-        dropout=args.dropout, attn_dropout=args.attn_dropout,
+        dropout=args.dropout, attn_dropout=args.attn_dropout, kl_weight=args.kl_weight,
     )
     model.fit(max_epochs=args.epochs, batch_size=args.batch_size, lr=args.lr, patience=args.patience, seed=args.seed)
     info = model.fit_shift(decoded_weight=args.decoded_weight, epochs=args.shift_epochs, lr=args.shift_lr,
