@@ -21,6 +21,9 @@ python3 collect_scores.py \
   --blend data/blend_*/results.csv \                # head / cosine-anchor blend (Dec 7-8 run)
   --width-sweep data/sweeps/width_3seed/*/*/results.csv  # width sweep, 3 seeds (Mac run, Nov 18-19)
 
+# TF space: scGen and naive on all 84 tasks (Pearson, Spearman, top-10, sign agreement)
+python3 score_tf.py ~/cytox-repo    # -> tf_results.csv (needs data/scgen_runs, data/hcd_subset_allgenes.h5ad)
+
 # the results table everything in the report comes from, and the two report figures
 python3 build_final_results.py
 python3 make_tables.py    # tab_main, tab_ablation, tab_cd14_nk, tab_width (LaTeX)
