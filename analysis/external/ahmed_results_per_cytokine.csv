@@ -1,0 +1,91 @@
+model_label,cytokine,holdout,family,reference,origin,r_all,r_top100,mse
+Mean cytokine shift,IFN-beta,CD14 Mono,original_naive,real_PBS,computed,0.5003688393,0.5922210135,0.02337004617
+Original scGen (Z100),IFN-beta,CD14 Mono,original_scgen_Z100,real_PBS,historical,0.7435,0.855,0.019842
+Original scGen (Z100),IFN-beta,CD14 Mono,original_scgen_Z100,reconstructed_PBS,historical,0.7481,0.8386,0.019943
+Shared scGen (Z100),IFN-beta,CD14 Mono,shared_scgen_Z100,real_PBS,saved,0.6353,0.8484,0.022104
+Shared scGen (Z100),IFN-beta,CD14 Mono,shared_scgen_Z100,reconstructed_PBS,saved,0.7283,0.8334,0.020427
+Shared scGen (Z200),IFN-beta,CD14 Mono,shared_scgen_Z200,real_PBS,saved,0.7062,0.8828,0.020449
+Shared scGen (Z200),IFN-beta,CD14 Mono,shared_scgen_Z200,reconstructed_PBS,saved,0.7615,0.8545,0.020586
+Cytokine global,IFN-beta,CD14 Mono,learned_global,real_PBS,computed,0.8179115809,0.8782336706,0.01459316257
+Cytokine global,IFN-beta,CD14 Mono,learned_global,reconstructed_PBS,computed,0.7802045653,0.8454912813,0.01550828759
+Cytokine linear concat,IFN-beta,CD14 Mono,learned_affine,real_PBS,computed,0.8114792519,0.9181670805,0.01074723806
+Cytokine linear concat,IFN-beta,CD14 Mono,learned_affine,reconstructed_PBS,computed,0.8140360769,0.9059202826,0.01065318845
+Cytokine nonlinear concat,IFN-beta,CD14 Mono,learned_nonlinear,real_PBS,computed,0.8803314449,0.9568771879,0.006916726939
+Cytokine nonlinear concat,IFN-beta,CD14 Mono,learned_nonlinear,reconstructed_PBS,computed,0.8664170315,0.9448966126,0.007636767812
+Cytokine nonlinear concat + global,IFN-beta,CD14 Mono,learned_hybrid,real_PBS,computed,0.8796004499,0.9570614405,0.007382098585
+Cytokine nonlinear concat + global,IFN-beta,CD14 Mono,learned_hybrid,reconstructed_PBS,computed,0.8722389462,0.9457778301,0.007782774977
+Mean cytokine shift,IFN-gamma,CD14 Mono,original_naive,real_PBS,computed,0.4936287839,0.6628049365,0.01164517179
+Original scGen (Z100),IFN-gamma,CD14 Mono,original_scgen_Z100,real_PBS,historical,0.6024,0.9079,0.010674
+Original scGen (Z100),IFN-gamma,CD14 Mono,original_scgen_Z100,reconstructed_PBS,historical,0.7687,0.9016,0.009589
+Shared scGen (Z100),IFN-gamma,CD14 Mono,shared_scgen_Z100,real_PBS,saved,0.4758,0.8437,0.011906
+Shared scGen (Z100),IFN-gamma,CD14 Mono,shared_scgen_Z100,reconstructed_PBS,saved,0.7181,0.899,0.010006
+Shared scGen (Z200),IFN-gamma,CD14 Mono,shared_scgen_Z200,real_PBS,saved,0.5364,0.8871,0.011171
+Shared scGen (Z200),IFN-gamma,CD14 Mono,shared_scgen_Z200,reconstructed_PBS,saved,0.6979,0.9047,0.010473
+Cytokine global,IFN-gamma,CD14 Mono,learned_global,real_PBS,computed,0.8371542278,0.9479692368,0.007097503636
+Cytokine global,IFN-gamma,CD14 Mono,learned_global,reconstructed_PBS,computed,0.8312758253,0.929469602,0.007097673602
+Cytokine linear concat,IFN-gamma,CD14 Mono,learned_affine,real_PBS,computed,0.6819981151,0.900350336,0.008758303709
+Cytokine linear concat,IFN-gamma,CD14 Mono,learned_affine,reconstructed_PBS,computed,0.7156627003,0.9002693555,0.007685010787
+Cytokine nonlinear concat,IFN-gamma,CD14 Mono,learned_nonlinear,real_PBS,computed,0.8725856962,0.9588922702,0.003512320574
+Cytokine nonlinear concat,IFN-gamma,CD14 Mono,learned_nonlinear,reconstructed_PBS,computed,0.8542864507,0.9479105975,0.004029753618
+Cytokine nonlinear concat + global,IFN-gamma,CD14 Mono,learned_hybrid,real_PBS,computed,0.8650910609,0.956238103,0.003710116725
+Cytokine nonlinear concat + global,IFN-gamma,CD14 Mono,learned_hybrid,reconstructed_PBS,computed,0.8578385943,0.9480428767,0.00391668221
+Mean cytokine shift,IL-1-beta,CD14 Mono,original_naive,real_PBS,computed,0.4739897088,0.5875723618,0.005031635985
+Original scGen (Z100),IL-1-beta,CD14 Mono,original_scgen_Z100,real_PBS,historical,0.4732,0.7642,0.005009
+Original scGen (Z100),IL-1-beta,CD14 Mono,original_scgen_Z100,reconstructed_PBS,historical,0.6223,0.8162,0.004239
+Shared scGen (Z100),IL-1-beta,CD14 Mono,shared_scgen_Z100,real_PBS,saved,0.236,0.561,0.006398
+Shared scGen (Z100),IL-1-beta,CD14 Mono,shared_scgen_Z100,reconstructed_PBS,saved,0.482,0.7458,0.005041
+Shared scGen (Z200),IL-1-beta,CD14 Mono,shared_scgen_Z200,real_PBS,saved,0.356,0.7075,0.005772
+Shared scGen (Z200),IL-1-beta,CD14 Mono,shared_scgen_Z200,reconstructed_PBS,saved,0.4518,0.7279,0.005217
+Cytokine global,IL-1-beta,CD14 Mono,learned_global,real_PBS,computed,0.6878898336,0.848354249,0.00370987365
+Cytokine global,IL-1-beta,CD14 Mono,learned_global,reconstructed_PBS,computed,0.7322315531,0.8341636541,0.003659330308
+Cytokine linear concat,IL-1-beta,CD14 Mono,learned_affine,real_PBS,computed,0.5236435765,0.7581454699,0.008382281289
+Cytokine linear concat,IL-1-beta,CD14 Mono,learned_affine,reconstructed_PBS,computed,0.5500816948,0.7633945348,0.007114167325
+Cytokine nonlinear concat,IL-1-beta,CD14 Mono,learned_nonlinear,real_PBS,computed,0.5722370438,0.7029825956,0.005076048896
+Cytokine nonlinear concat,IL-1-beta,CD14 Mono,learned_nonlinear,reconstructed_PBS,computed,0.5401724807,0.665200351,0.005540390965
+Cytokine nonlinear concat + global,IL-1-beta,CD14 Mono,learned_hybrid,real_PBS,computed,0.7295304424,0.8277576304,0.003058064496
+Cytokine nonlinear concat + global,IL-1-beta,CD14 Mono,learned_hybrid,reconstructed_PBS,computed,0.7029666962,0.8076789584,0.003343576333
+Mean cytokine shift,IL-15,CD14 Mono,original_naive,real_PBS,computed,0.474513185,0.5407148885,0.01075787749
+Original scGen (Z100),IL-15,CD14 Mono,original_scgen_Z100,real_PBS,historical,0.4421,0.7938,0.011337
+Original scGen (Z100),IL-15,CD14 Mono,original_scgen_Z100,reconstructed_PBS,historical,0.6489,0.8499,0.009518
+Shared scGen (Z100),IL-15,CD14 Mono,shared_scgen_Z100,real_PBS,saved,0.5034,0.844,0.010596
+Shared scGen (Z100),IL-15,CD14 Mono,shared_scgen_Z100,reconstructed_PBS,saved,0.7009,0.9008,0.008351
+Shared scGen (Z200),IL-15,CD14 Mono,shared_scgen_Z200,real_PBS,saved,0.5386,0.8508,0.010039
+Shared scGen (Z200),IL-15,CD14 Mono,shared_scgen_Z200,reconstructed_PBS,saved,0.691,0.9025,0.008604
+Cytokine global,IL-15,CD14 Mono,learned_global,real_PBS,computed,0.7628262301,0.9032107796,0.006271648221
+Cytokine global,IL-15,CD14 Mono,learned_global,reconstructed_PBS,computed,0.8246873172,0.9158411461,0.005384153221
+Cytokine linear concat,IL-15,CD14 Mono,learned_affine,real_PBS,computed,0.7046782561,0.9153166147,0.009132326581
+Cytokine linear concat,IL-15,CD14 Mono,learned_affine,reconstructed_PBS,computed,0.7495071707,0.9243672008,0.007493573707
+Cytokine nonlinear concat,IL-15,CD14 Mono,learned_nonlinear,real_PBS,computed,0.8607263255,0.9539036451,0.004615144804
+Cytokine nonlinear concat,IL-15,CD14 Mono,learned_nonlinear,reconstructed_PBS,computed,0.868540543,0.9542616393,0.004492528737
+Cytokine nonlinear concat + global,IL-15,CD14 Mono,learned_hybrid,real_PBS,computed,0.8518895429,0.9475402714,0.004179384559
+Cytokine nonlinear concat + global,IL-15,CD14 Mono,learned_hybrid,reconstructed_PBS,computed,0.8640216451,0.9476178115,0.003878985299
+Mean cytokine shift,IL-32-beta,CD14 Mono,original_naive,real_PBS,computed,0.5040238262,0.6996524241,0.03948670998
+Original scGen (Z100),IL-32-beta,CD14 Mono,original_scgen_Z100,real_PBS,historical,0.64,0.8528,0.036124
+Original scGen (Z100),IL-32-beta,CD14 Mono,original_scgen_Z100,reconstructed_PBS,historical,0.8034,0.9121,0.03601
+Shared scGen (Z100),IL-32-beta,CD14 Mono,shared_scgen_Z100,real_PBS,saved,0.7835,0.9282,0.031058
+Shared scGen (Z100),IL-32-beta,CD14 Mono,shared_scgen_Z100,reconstructed_PBS,saved,0.7993,0.9115,0.032935
+Shared scGen (Z200),IL-32-beta,CD14 Mono,shared_scgen_Z200,real_PBS,saved,0.7822,0.9367,0.030301
+Shared scGen (Z200),IL-32-beta,CD14 Mono,shared_scgen_Z200,reconstructed_PBS,saved,0.7867,0.9154,0.033085
+Cytokine global,IL-32-beta,CD14 Mono,learned_global,real_PBS,computed,0.8751587392,0.9346595169,0.01761089638
+Cytokine global,IL-32-beta,CD14 Mono,learned_global,reconstructed_PBS,computed,0.8527907728,0.9242386927,0.0200162176
+Cytokine linear concat,IL-32-beta,CD14 Mono,learned_affine,real_PBS,computed,0.7936899558,0.8811960176,0.01801103726
+Cytokine linear concat,IL-32-beta,CD14 Mono,learned_affine,reconstructed_PBS,computed,0.7732905448,0.8701590697,0.01937276311
+Cytokine nonlinear concat,IL-32-beta,CD14 Mono,learned_nonlinear,real_PBS,computed,0.8835227342,0.9350023776,0.01079523563
+Cytokine nonlinear concat,IL-32-beta,CD14 Mono,learned_nonlinear,reconstructed_PBS,computed,0.8745016392,0.9302120327,0.01190934237
+Cytokine nonlinear concat + global,IL-32-beta,CD14 Mono,learned_hybrid,real_PBS,computed,0.8487423725,0.914648058,0.01429104153
+Cytokine nonlinear concat + global,IL-32-beta,CD14 Mono,learned_hybrid,reconstructed_PBS,computed,0.8353207259,0.9066104433,0.01579210721
+Mean cytokine shift,IL-4,CD14 Mono,original_naive,real_PBS,computed,0.3169887841,0.5622844268,0.01691814139
+Original scGen (Z100),IL-4,CD14 Mono,original_scgen_Z100,real_PBS,historical,0.5504,0.7305,0.014551
+Original scGen (Z100),IL-4,CD14 Mono,original_scgen_Z100,reconstructed_PBS,historical,0.632,0.7659,0.013807
+Shared scGen (Z100),IL-4,CD14 Mono,shared_scgen_Z100,real_PBS,saved,0.5988,0.7865,0.013289
+Shared scGen (Z100),IL-4,CD14 Mono,shared_scgen_Z100,reconstructed_PBS,saved,0.6046,0.7534,0.013878
+Shared scGen (Z200),IL-4,CD14 Mono,shared_scgen_Z200,real_PBS,saved,0.6386,0.8231,0.012754
+Shared scGen (Z200),IL-4,CD14 Mono,shared_scgen_Z200,reconstructed_PBS,saved,0.697,0.8413,0.012963
+Cytokine global,IL-4,CD14 Mono,learned_global,real_PBS,computed,0.7318394683,0.8570131587,0.009940687567
+Cytokine global,IL-4,CD14 Mono,learned_global,reconstructed_PBS,computed,0.7179034685,0.8457238458,0.01045699324
+Cytokine linear concat,IL-4,CD14 Mono,learned_affine,real_PBS,computed,0.6407453333,0.7904077686,0.01306340005
+Cytokine linear concat,IL-4,CD14 Mono,learned_affine,reconstructed_PBS,computed,0.6439489119,0.794210251,0.01244185958
+Cytokine nonlinear concat,IL-4,CD14 Mono,learned_nonlinear,real_PBS,computed,0.7740758394,0.8841349686,0.007594149094
+Cytokine nonlinear concat,IL-4,CD14 Mono,learned_nonlinear,reconstructed_PBS,computed,0.7505310664,0.873396318,0.008266226389
+Cytokine nonlinear concat + global,IL-4,CD14 Mono,learned_hybrid,real_PBS,computed,0.795788964,0.892540414,0.007515583653
+Cytokine nonlinear concat + global,IL-4,CD14 Mono,learned_hybrid,reconstructed_PBS,computed,0.769941513,0.8774427744,0.008199174888
